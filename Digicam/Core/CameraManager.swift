@@ -63,6 +63,15 @@ final class CameraManager: NSObject, ObservableObject {
     }
     @Published var dateStampEnabled = true
 
+    // Monitoring overlays (preview-only aids; never baked into captures)
+    @Published var monitor = MonitorState() {
+        didSet { previewFrame.setMonitor(monitor) }
+    }
+    @Published var histogramEnabled = true {
+        didSet { previewFrame.setHistogramEnabled(histogramEnabled) }
+    }
+    @Published var histogramBins: [Float] = Array(repeating: 0, count: 32)
+
     // Device capability ranges (for dial bounds)
     @Published var isoRange: ClosedRange<Float> = 32...3200
     @Published var shutterRange: ClosedRange<Double> = (1.0 / 8000)...(1.0 / 3)
@@ -81,6 +90,8 @@ final class CameraManager: NSObject, ObservableObject {
     private var kvoObservations: [NSKeyValueObservation] = []
     private let captureEngine = LookEngine()
     private let captureContext = CIContext(options: [.cacheIntermediates: false])
+    private let monitorContext = CIContext(options: [.cacheIntermediates: false])
+    private var frameCounter = 0 // videoQueue only
 
     /// Latest filtered preview frame, consumed by the Metal viewfinder.
     let previewFrame = FrameBox()
@@ -357,14 +368,28 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         let image = CIImage(cvPixelBuffer: pixelBuffer)
         let (look, intensity) = previewFrame.lookState
         let filtered = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
-        previewFrame.store(filtered)
 
+        // Recorder gets the clean look — monitoring overlays are preview-only.
         if recorderArmed {
             if recorder == nil {
                 recorder = try? VideoRecorder(videoSize: filtered.extent.size)
             }
             let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
             recorder?.appendVideo(filtered, at: time)
+        }
+
+        var preview = filtered
+        let m = previewFrame.monitorSnapshot
+        if m.zebra { preview = MonitorRender.zebra(over: preview) }
+        if m.peaking { preview = MonitorRender.peaking(over: preview) }
+        previewFrame.store(preview)
+
+        // Histogram: a small extra render, throttled to every 6th frame.
+        frameCounter += 1
+        if previewFrame.histogramOn, frameCounter % 6 == 0 {
+            let small = filtered.transformed(by: CGAffineTransform(scaleX: 0.2, y: 0.2))
+            let bins = MonitorRender.histogram(of: small, context: monitorContext)
+            onMain { self.histogramBins = bins }
         }
     }
 }
@@ -442,5 +467,21 @@ final class FrameBox: @unchecked Sendable {
     }
     func setLook(_ look: Look, intensity: CGFloat) {
         lock.lock(); _look = look; _intensity = intensity; lock.unlock()
+    }
+
+    // Monitoring state, mirrored in from the main thread for the video queue.
+    private var _monitor = MonitorState()
+    private var _histogramOn = true
+    var monitorSnapshot: MonitorState {
+        lock.lock(); defer { lock.unlock() }; return _monitor
+    }
+    var histogramOn: Bool {
+        lock.lock(); defer { lock.unlock() }; return _histogramOn
+    }
+    func setMonitor(_ m: MonitorState) {
+        lock.lock(); _monitor = m; lock.unlock()
+    }
+    func setHistogramEnabled(_ on: Bool) {
+        lock.lock(); _histogramOn = on; lock.unlock()
     }
 }

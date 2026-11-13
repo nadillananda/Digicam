@@ -5,10 +5,18 @@ import CoreGraphics
 /// white balance shift → color response → tone curve → bloom → sharpen → grain → vignette.
 /// `intensity` scales every parameter toward neutral so the recipe weakens
 /// coherently instead of cross-fading with the original image.
+/// Looks are grouped by shooting condition: film stocks and sensors behave
+/// differently in the dark, so the drawer answers "what works right now?"
+enum LookCategory: String, CaseIterable {
+    case daylight = "DAYLIGHT"
+    case lowLight = "LOW LIGHT"
+}
+
 struct Look: Identifiable, Equatable {
     let id: String
     let name: String          // chip label, e.g. "CCD03"
-    let subtitle: String      // era reference shown in the carousel
+    let subtitle: String      // era reference shown in the drawer
+    var category: LookCategory = .daylight
 
     // Tone curve: five (x, y) points for CIToneCurve. Identity = x == y.
     var curve: [CGPoint]
@@ -54,7 +62,7 @@ extension Look {
         .init(x: 0.75, y: 0.75), .init(x: 1, y: 1),
     ]
 
-    /// The six launch looks. Order defines the carousel.
+    /// The launch looks. Order defines each category's row in the drawer.
     static let all: [Look] = [
         // Straight-through reference
         Look(id: "off", name: "CLEAN", subtitle: "no look",
@@ -71,7 +79,7 @@ extension Look {
 
         // Color negative stock: lifted blacks, soft highlight rolloff,
         // muted greens / warm skin, mid-weighted grain.
-        Look(id: "n400", name: "N400", subtitle: "color negative",
+        Look(id: "n400", name: "N400", subtitle: "pushed negative", category: .lowLight,
              curve: [.init(x: 0, y: 0.06), .init(x: 0.25, y: 0.26), .init(x: 0.5, y: 0.52),
                      .init(x: 0.75, y: 0.76), .init(x: 1, y: 0.94)],
              saturation: 0.88, temperature: 6100, tint: 6,
@@ -87,7 +95,7 @@ extension Look {
              grainAmount: 0.14, vignetteIntensity: 0.14),
 
         // B&W 400: strong S-curve, coarse grain, vignette.
-        Look(id: "mono", name: "MONO", subtitle: "b&w 400",
+        Look(id: "mono", name: "MONO", subtitle: "b&w 1600", category: .lowLight,
              curve: [.init(x: 0, y: 0.02), .init(x: 0.25, y: 0.18), .init(x: 0.5, y: 0.5),
                      .init(x: 0.75, y: 0.83), .init(x: 1, y: 0.98)],
              saturation: 0, temperature: 6500, tint: 0, isMono: true,
@@ -102,8 +110,17 @@ extension Look {
              bloomIntensity: 0.25, bloomRadius: 14,
              grainAmount: 0.12, vignetteIntensity: 0.45, vignetteRadius: 1.9),
 
+        // Night CCD: what a 2003 point-and-shoot did in the dark — heavy
+        // grain, strong bloom on light sources, cool cast, soft detail.
+        Look(id: "nite", name: "NITE", subtitle: "night ccd", category: .lowLight,
+             curve: [.init(x: 0, y: 0.05), .init(x: 0.25, y: 0.3), .init(x: 0.5, y: 0.58),
+                     .init(x: 0.75, y: 0.82), .init(x: 1, y: 0.96)],
+             saturation: 0.92, temperature: 7400, tint: -4,
+             bloomIntensity: 0.6, bloomRadius: 10, sharpness: 0.3,
+             grainAmount: 0.5, vignetteIntensity: 0.3),
+
         // Camcorder: crushed low contrast, blue-green shift, bloom, desat.
-        Look(id: "vhs", name: "VHS", subtitle: "camcorder",
+        Look(id: "vhs", name: "VHS", subtitle: "camcorder", category: .lowLight,
              curve: [.init(x: 0, y: 0.08), .init(x: 0.25, y: 0.28), .init(x: 0.5, y: 0.5),
                      .init(x: 0.75, y: 0.72), .init(x: 1, y: 0.9)],
              saturation: 0.72, temperature: 7600, tint: -8,

@@ -40,12 +40,17 @@ struct ContentView: View {
         .task {
             await camera.start()
             UIDevice.current.isBatteryMonitoringEnabled = true
+            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
             freeGigabytes = Self.freeDiskGigabytes()
         }
         .onAppear { if levelOn { motion.start() } }
         .onChange(of: levelOn) { _, on in on ? motion.start() : motion.stop() }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
-            camera.setInterfaceRotation(Self.rotationAngle(for: UIDevice.current.orientation))
+            // Face-up/face-down are not interface orientations; reacting to
+            // them would snap a landscape shot back to portrait mid-frame.
+            let orientation = UIDevice.current.orientation
+            guard orientation.isValidInterfaceOrientation else { return }
+            camera.setInterfaceRotation(Self.rotationAngle(for: orientation))
         }
         .fullScreenCover(isPresented: $showEditor) {
             EditView()

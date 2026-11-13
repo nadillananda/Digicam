@@ -55,3 +55,8 @@ open Digicam.xcodeproj
 ```
 
 Select your device, set your signing team, and run.
+
+## Design
+
+UI mockup in Figma: https://www.figma.com/design/7NVl2Kv310u11H6xfhD4Hh
+The analysis of the reference apps that shaped the design is in [docs/REA.md](docs/REA.md).

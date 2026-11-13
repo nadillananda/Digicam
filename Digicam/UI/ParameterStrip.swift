@@ -79,8 +79,10 @@ struct ParameterDial: View {
 
     private static let isoStops: [Float] = [32, 50, 64, 100, 125, 160, 200, 250, 320, 400,
                                             500, 640, 800, 1000, 1250, 1600, 2000, 2500, 3200]
-    private static let shutterStops: [Double] = [1/4000, 1/2000, 1/1000, 1/500, 1/250, 1/125,
-                                                 1/100, 1/60, 1/50, 1/30, 1/15, 1/8, 1/4].map { Double($0) }
+    private static let shutterStops: [Double] = [
+        1.0 / 4000, 1.0 / 2000, 1.0 / 1000, 1.0 / 500, 1.0 / 250, 1.0 / 125,
+        1.0 / 100, 1.0 / 60, 1.0 / 50, 1.0 / 30, 1.0 / 15, 1.0 / 8, 1.0 / 4,
+    ]
 
     var body: some View {
         HStack(spacing: 10) {

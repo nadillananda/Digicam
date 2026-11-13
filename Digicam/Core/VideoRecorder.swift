@@ -78,14 +78,18 @@ final class VideoRecorder {
         audioInput.append(sampleBuffer)
     }
 
+    /// Flips the finished flag under the lock; returns whether a session had
+    /// started. Split out because NSLock cannot be held across await.
+    private func beginFinish() -> Bool? {
+        lock.lock(); defer { lock.unlock() }
+        guard !finished else { return nil }
+        finished = true
+        return sessionStarted
+    }
+
     /// Returns the finished file URL, or nil if nothing was written.
     func finish() async -> URL? {
-        lock.lock()
-        guard !finished else { lock.unlock(); return nil }
-        finished = true
-        let started = sessionStarted
-        lock.unlock()
-
+        guard let started = beginFinish() else { return nil }
         guard started else {
             writer.cancelWriting()
             return nil

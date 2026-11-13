@@ -366,7 +366,10 @@ final class CameraManager: NSObject, ObservableObject {
     }
 }
 
-// MARK: - Live preview frames (videoQueue)
+// MARK: - Live preview frames (videoQueue) + audio frames (audioQueue)
+// Both delegate protocols share the same callback; output type disambiguates.
+
+extension CameraManager: AVCaptureAudioDataOutputSampleBufferDelegate {}
 
 extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(_ output: AVCaptureOutput,

@@ -1,0 +1,27 @@
+name: Digicam
+options:
+  bundleIdPrefix: com.nadilla
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  Digicam:
+    type: application
+    platform: iOS
+    sources:
+      - Digicam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.nadilla.digicam
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Digicam uses the camera to shoot photos with film looks."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Digicam saves your photos to your photo library."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_UIViewControllerBasedStatusBarAppearance: NO
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark

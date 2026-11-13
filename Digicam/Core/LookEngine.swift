@@ -1,0 +1,142 @@
+import CoreImage
+import CoreImage.CIFilterBuiltins
+import UIKit
+
+/// Applies a Look recipe to a CIImage. One instance per render path
+/// (preview / capture); not thread-safe across paths.
+final class LookEngine {
+
+    /// Cached grain tile (expensive to generate, reused and tiled per frame).
+    private lazy var grainTile: CIImage = {
+        let noise = CIFilter.randomGenerator().outputImage!
+        // Desaturate so grain is luminance-only, like silver halide.
+        let mono = noise.applyingFilter("CIColorControls", parameters: [
+            kCIInputSaturationKey: 0,
+            kCIInputContrastKey: 1.6,
+        ])
+        return mono.cropped(to: CGRect(x: 0, y: 0, width: 1024, height: 1024))
+    }()
+
+    /// Full recipe, applied in Chromagraph stack order.
+    func apply(_ look: Look, to input: CIImage, dateStamp: String? = nil) -> CIImage {
+        var image = input
+
+        // 1. White-balance shift (output rendering, not sensor WB)
+        if look.temperature != 6500 || look.tint != 0 {
+            image = image.applyingFilter("CITemperatureAndTint", parameters: [
+                "inputNeutral": CIVector(x: 6500, y: 0),
+                "inputTargetNeutral": CIVector(x: look.temperature, y: look.tint),
+            ])
+        }
+
+        // 2. Color response
+        if look.saturation != 1 {
+            image = image.applyingFilter("CIColorControls", parameters: [
+                kCIInputSaturationKey: look.saturation,
+            ])
+        }
+
+        // 3. Tone curve
+        if look.curve != Look.identityCurve {
+            image = image.applyingFilter("CIToneCurve", parameters: [
+                "inputPoint0": CIVector(cgPoint: look.curve[0]),
+                "inputPoint1": CIVector(cgPoint: look.curve[1]),
+                "inputPoint2": CIVector(cgPoint: look.curve[2]),
+                "inputPoint3": CIVector(cgPoint: look.curve[3]),
+                "inputPoint4": CIVector(cgPoint: look.curve[4]),
+            ])
+        }
+
+        // 4. Highlight bloom (CCD glow / halation)
+        if look.bloomIntensity > 0 {
+            image = image.applyingFilter("CIBloom", parameters: [
+                kCIInputIntensityKey: look.bloomIntensity,
+                kCIInputRadiusKey: look.bloomRadius,
+            ]).cropped(to: input.extent)
+        }
+
+        // 5. Early-digicam oversharpening
+        if look.sharpness > 0 {
+            image = image.applyingFilter("CISharpenLuminance", parameters: [
+                kCIInputSharpnessKey: look.sharpness,
+            ])
+        }
+
+        // 6. Grain, scaled to output size so it stays resolution-independent
+        if look.grainAmount > 0 {
+            image = blendGrain(over: image, amount: look.grainAmount)
+        }
+
+        // 7. Vignette
+        if look.vignetteIntensity > 0 {
+            image = image.applyingFilter("CIVignette", parameters: [
+                kCIInputIntensityKey: look.vignetteIntensity,
+                kCIInputRadiusKey: look.vignetteRadius,
+            ])
+        }
+
+        // 8. Baked date stamp (capture path only)
+        if let stamp = dateStamp {
+            image = bakeDateStamp(stamp, over: image)
+        }
+
+        return image.cropped(to: input.extent)
+    }
+
+    private func blendGrain(over image: CIImage, amount: CGFloat) -> CIImage {
+        let extent = image.extent
+        // ~1.5px grain on a 12MP frame, proportionally larger on preview frames.
+        let scale = max(extent.width, extent.height) / 2500.0 * 1.5
+        let tiled = grainTile
+            .transformed(by: CGAffineTransform(scaleX: max(scale, 0.5), y: max(scale, 0.5)))
+            .applyingFilter("CIAffineTile")
+            .cropped(to: extent)
+        // Center grain around mid-gray, weight by amount, soft-light over the image.
+        let weighted = tiled.applyingFilter("CIColorMatrix", parameters: [
+            "inputRVector": CIVector(x: amount, y: 0, z: 0, w: 0),
+            "inputGVector": CIVector(x: 0, y: amount, z: 0, w: 0),
+            "inputBVector": CIVector(x: 0, y: 0, z: amount, w: 0),
+            "inputBiasVector": CIVector(x: 0.5 * (1 - amount), y: 0.5 * (1 - amount), z: 0.5 * (1 - amount), w: 0),
+        ])
+        return weighted.applyingFilter("CISoftLightBlendMode", parameters: [
+            kCIInputBackgroundImageKey: image,
+        ])
+    }
+
+    /// Classic orange 7-segment-style date stamp, bottom-right like a '98 compact.
+    private func bakeDateStamp(_ text: String, over image: CIImage) -> CIImage {
+        let extent = image.extent
+        let fontSize = max(extent.width, extent.height) * 0.028
+        guard let textFilter = CIFilter(name: "CITextImageGenerator") else { return image }
+        textFilter.setValue(text, forKey: "inputText")
+        textFilter.setValue("Menlo-Bold", forKey: "inputFontName")
+        textFilter.setValue(fontSize, forKey: "inputFontSize")
+        textFilter.setValue(1.0, forKey: "inputScaleFactor")
+        guard var stamp = textFilter.outputImage else { return image }
+
+        // Tint the white text the classic amber-orange, slight glow.
+        stamp = stamp.applyingFilter("CIColorMatrix", parameters: [
+            "inputRVector": CIVector(x: 1.0, y: 0, z: 0, w: 0),
+            "inputGVector": CIVector(x: 0, y: 0.55, z: 0, w: 0),
+            "inputBVector": CIVector(x: 0, y: 0, z: 0.1, w: 0),
+        ])
+        stamp = stamp.applyingFilter("CIBloom", parameters: [
+            kCIInputIntensityKey: 0.8, kCIInputRadiusKey: fontSize * 0.12,
+        ])
+
+        let margin = fontSize * 1.2
+        let offset = CGAffineTransform(
+            translationX: extent.maxX - stamp.extent.width - margin,
+            y: extent.minY + margin)
+        return stamp.transformed(by: offset)
+            .composited(over: image)
+    }
+}
+
+extension LookEngine {
+    /// "'26 11 13" — the classic quote-decade stamp format.
+    static func dateStampString(for date: Date = Date()) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "'%02d %2d %2d", (c.year ?? 0) % 100, c.month ?? 0, c.day ?? 0)
+    }
+}

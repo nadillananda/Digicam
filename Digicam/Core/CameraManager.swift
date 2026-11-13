@@ -1,0 +1,351 @@
+import AVFoundation
+import CoreImage
+import ImageIO
+import UIKit
+import Photos
+import Combine
+
+/// Which parameters are under manual control (Blackmagic-style per-parameter A/M).
+struct ManualState {
+    var iso = false
+    var shutter = false
+    var whiteBalance = false
+    var focus = false
+}
+
+/// Session work runs on `sessionQueue`; all @Published state is written on the
+/// main thread (UI bindings also mutate it there). Preview frames flow through
+/// `previewFrame`, a lock-guarded mailbox, to the Metal viewfinder.
+final class CameraManager: NSObject, ObservableObject {
+
+    // MARK: Published state (drives the parameter chips)
+    @Published var isAuthorized = false
+    @Published var isSessionRunning = false
+    @Published var manual = ManualState()
+
+    @Published var iso: Float = 100                  // manual target
+    @Published var shutterSeconds: Double = 1.0 / 60 // manual target
+    @Published var evBias: Float = 0                 // auto-exposure bias
+    @Published var wbTemperature: Float = 5600       // manual target, Kelvin
+    @Published var lensPosition: Float = 0.5         // manual target, 0...1
+
+    // Live auto values read from the device (shown on chips while in A)
+    @Published var currentISO: Float = 100
+    @Published var currentShutterSeconds: Double = 1.0 / 60
+
+    @Published var position: AVCaptureDevice.Position = .back
+    @Published var isCapturing = false
+    @Published var lastCapture: UIImage?
+    @Published var focusPoint: CGPoint?              // normalized, for the reticle
+
+    // Look state (drives both preview and capture render)
+    @Published var look: Look = Look.all[1] {        // CCD03 by default
+        didSet { previewFrame.setLook(look, intensity: lookIntensity) }
+    }
+    @Published var lookIntensity: CGFloat = 1.0 {
+        didSet { previewFrame.setLook(look, intensity: lookIntensity) }
+    }
+    @Published var dateStampEnabled = true
+
+    // Device capability ranges (for dial bounds)
+    @Published var isoRange: ClosedRange<Float> = 32...3200
+    @Published var shutterRange: ClosedRange<Double> = (1.0 / 8000)...(1.0 / 3)
+
+    // MARK: Internals
+    let session = AVCaptureSession()
+    private let sessionQueue = DispatchQueue(label: "digicam.session")
+    private let videoQueue = DispatchQueue(label: "digicam.video")
+    private var device: AVCaptureDevice?
+    private var videoInput: AVCaptureDeviceInput?
+    private let photoOutput = AVCapturePhotoOutput()
+    private let videoOutput = AVCaptureVideoDataOutput()
+    private var kvoObservations: [NSKeyValueObservation] = []
+    private let captureEngine = LookEngine()
+    private let captureContext = CIContext(options: [.cacheIntermediates: false])
+
+    /// Latest filtered preview frame, consumed by the Metal viewfinder.
+    let previewFrame = FrameBox()
+
+    private func onMain(_ body: @escaping () -> Void) {
+        if Thread.isMainThread { body() } else { DispatchQueue.main.async(execute: body) }
+    }
+
+    // MARK: Lifecycle
+
+    func start() async {
+        let granted = await AVCaptureDevice.requestAccess(for: .video)
+        onMain { self.isAuthorized = granted }
+        guard granted else { return }
+        sessionQueue.async { [weak self] in
+            guard let self else { return }
+            self.configureSession()
+            self.session.startRunning()
+            self.onMain { self.isSessionRunning = true }
+        }
+    }
+
+    /// sessionQueue only.
+    private func configureSession() {
+        let position = DispatchQueue.main.sync { self.position }
+        session.beginConfiguration()
+        session.sessionPreset = .photo
+
+        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position),
+              let input = try? AVCaptureDeviceInput(device: device)
+        else {
+            session.commitConfiguration()
+            return
+        }
+        self.device = device
+
+        if let old = videoInput { session.removeInput(old) }
+        if session.canAddInput(input) {
+            session.addInput(input)
+            videoInput = input
+        }
+        if !session.outputs.contains(photoOutput), session.canAddOutput(photoOutput) {
+            session.addOutput(photoOutput)
+        }
+        if !session.outputs.contains(videoOutput), session.canAddOutput(videoOutput) {
+            videoOutput.videoSettings = [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+            ]
+            videoOutput.alwaysDiscardsLateVideoFrames = true
+            videoOutput.setSampleBufferDelegate(self, queue: videoQueue)
+            session.addOutput(videoOutput)
+        }
+        orientConnections(position: position)
+        session.commitConfiguration()
+        observeDevice(device)
+
+        let fmt = device.activeFormat
+        let minShutter = max(fmt.minExposureDuration.seconds, 1.0 / 8000)
+        let maxShutter = min(fmt.maxExposureDuration.seconds, 1.0 / 3)
+        let isoRange = fmt.minISO...fmt.maxISO
+        onMain {
+            self.isoRange = isoRange
+            self.shutterRange = minShutter...maxShutter
+        }
+    }
+
+    private func orientConnections(position: AVCaptureDevice.Position) {
+        for connection in [videoOutput.connection(with: .video), photoOutput.connection(with: .video)] {
+            guard let connection else { continue }
+            if connection.isVideoRotationAngleSupported(90) {
+                connection.videoRotationAngle = 90 // portrait
+            }
+            if connection.isVideoMirroringSupported {
+                connection.automaticallyAdjustsVideoMirroring = false
+                connection.isVideoMirrored = (position == .front)
+            }
+        }
+    }
+
+    /// Surface the device's live auto values so chips show real state in A mode.
+    private func observeDevice(_ device: AVCaptureDevice) {
+        kvoObservations = []
+        kvoObservations.append(device.observe(\.iso, options: [.initial, .new]) { [weak self] d, _ in
+            let value = d.iso
+            self?.onMain { self?.currentISO = value }
+        })
+        kvoObservations.append(device.observe(\.exposureDuration, options: [.initial, .new]) { [weak self] d, _ in
+            let value = d.exposureDuration.seconds
+            self?.onMain { self?.currentShutterSeconds = value }
+        })
+    }
+
+    func flipCamera() {
+        position = (position == .back) ? .front : .back
+        manual = ManualState() // new sensor, back to full auto
+        sessionQueue.async { [weak self] in self?.configureSession() }
+    }
+
+    // MARK: Manual control application (called from the main thread / UI)
+
+    private func withDevice(_ body: @escaping (AVCaptureDevice) -> Void) {
+        sessionQueue.async { [weak self] in
+            guard let device = self?.device else { return }
+            do {
+                try device.lockForConfiguration()
+                body(device)
+                device.unlockForConfiguration()
+            } catch {
+                print("Digicam: device lock failed: \(error)")
+            }
+        }
+    }
+
+    /// AVFoundation ties ISO and shutter in custom exposure mode, so if either
+    /// is manual we run custom exposure; the auto one holds its last live value.
+    func applyExposure() {
+        let m = manual
+        let iso = m.iso ? iso : currentISO
+        let shutter = m.shutter ? shutterSeconds : currentShutterSeconds
+        let bias = evBias
+        let isoRange = isoRange
+        let shutterRange = shutterRange
+        withDevice { device in
+            if m.iso || m.shutter {
+                let clampedISO = min(max(iso, isoRange.lowerBound), isoRange.upperBound)
+                let clampedShutter = min(max(shutter, shutterRange.lowerBound), shutterRange.upperBound)
+                let duration = CMTime(seconds: clampedShutter, preferredTimescale: 1_000_000)
+                device.setExposureModeCustom(duration: duration, iso: clampedISO)
+            } else if device.isExposureModeSupported(.continuousAutoExposure) {
+                device.exposureMode = .continuousAutoExposure
+                device.setExposureTargetBias(bias)
+            }
+        }
+    }
+
+    func applyWhiteBalance() {
+        let isManual = manual.whiteBalance
+        let kelvin = wbTemperature
+        withDevice { device in
+            if isManual {
+                let tt = AVCaptureDevice.WhiteBalanceTemperatureAndTintValues(temperature: kelvin, tint: 0)
+                var gains = device.deviceWhiteBalanceGains(for: tt)
+                let maxGain = device.maxWhiteBalanceGain
+                gains.redGain = min(max(gains.redGain, 1), maxGain)
+                gains.greenGain = min(max(gains.greenGain, 1), maxGain)
+                gains.blueGain = min(max(gains.blueGain, 1), maxGain)
+                device.setWhiteBalanceModeLocked(with: gains)
+            } else if device.isWhiteBalanceModeSupported(.continuousAutoWhiteBalance) {
+                device.whiteBalanceMode = .continuousAutoWhiteBalance
+            }
+        }
+    }
+
+    func applyFocus() {
+        let isManual = manual.focus
+        let lens = lensPosition
+        withDevice { device in
+            if isManual, device.isLockingFocusWithCustomLensPositionSupported {
+                device.setFocusModeLocked(lensPosition: lens)
+            } else if device.isFocusModeSupported(.continuousAutoFocus) {
+                device.focusMode = .continuousAutoFocus
+            }
+        }
+    }
+
+    /// Tap-to-focus/expose with reticle feedback; drops focus back to auto.
+    func focusAndExpose(at devicePoint: CGPoint) {
+        manual.focus = false
+        withDevice { device in
+            if device.isFocusPointOfInterestSupported {
+                device.focusPointOfInterest = devicePoint
+                device.focusMode = .continuousAutoFocus
+            }
+            if device.isExposurePointOfInterestSupported, device.exposureMode != .custom {
+                device.exposurePointOfInterest = devicePoint
+                device.exposureMode = .continuousAutoExposure
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
+            self?.focusPoint = nil
+        }
+    }
+
+    // MARK: Capture
+
+    func capturePhoto() {
+        guard !isCapturing else { return }
+        isCapturing = true
+        let settings = AVCapturePhotoSettings(format: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+        ])
+        sessionQueue.async { [weak self] in
+            guard let self else { return }
+            self.photoOutput.capturePhoto(with: settings, delegate: self)
+        }
+    }
+}
+
+// MARK: - Live preview frames (videoQueue)
+
+extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
+    func captureOutput(_ output: AVCaptureOutput,
+                       didOutput sampleBuffer: CMSampleBuffer,
+                       from connection: AVCaptureConnection) {
+        guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        let image = CIImage(cvPixelBuffer: pixelBuffer)
+        let (look, intensity) = previewFrame.lookState
+        let filtered = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
+        previewFrame.store(filtered)
+    }
+}
+
+// MARK: - Photo capture → full-res render → Photos
+
+extension CameraManager: AVCapturePhotoCaptureDelegate {
+    func photoOutput(_ output: AVCapturePhotoOutput,
+                     didFinishProcessingPhoto photo: AVCapturePhoto,
+                     error: Error?) {
+        guard error == nil, let pixelBuffer = photo.pixelBuffer else {
+            onMain { self.isCapturing = false }
+            return
+        }
+
+        // Snapshot render inputs, then do the heavy render off the main thread.
+        var position: AVCaptureDevice.Position = .back
+        var look = self.look
+        var intensity: CGFloat = 1
+        var stampEnabled = true
+        DispatchQueue.main.sync {
+            position = self.position
+            look = self.look
+            intensity = self.lookIntensity
+            stampEnabled = self.dateStampEnabled
+        }
+
+        var image = CIImage(cvPixelBuffer: pixelBuffer)
+        // Photo buffers arrive sensor-oriented; rotate to upright portrait.
+        image = image.oriented(position == .front ? .leftMirrored : .right)
+
+        let stamp = stampEnabled ? LookEngine.dateStampString() : nil
+        let rendered = captureEngine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)
+
+        guard let jpeg = captureContext.jpegRepresentation(
+            of: rendered,
+            colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
+            options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.92]
+        ) else {
+            onMain { self.isCapturing = false }
+            return
+        }
+
+        let thumbnail = UIImage(data: jpeg)
+        onMain {
+            self.lastCapture = thumbnail
+            self.isCapturing = false
+        }
+        PHPhotoLibrary.shared().performChanges({
+            let request = PHAssetCreationRequest.forAsset()
+            request.addResource(with: .photo, data: jpeg, options: nil)
+        }, completionHandler: { success, error in
+            if !success { print("Digicam: save failed: \(String(describing: error))") }
+        })
+    }
+}
+
+/// Lock-guarded mailbox between the video queue and the Metal draw loop,
+/// carrying both the latest filtered frame and the look state to render with.
+final class FrameBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var frame: CIImage?
+    private var _look: Look = Look.all[1]
+    private var _intensity: CGFloat = 1
+    let engine = LookEngine() // only ever used on the video queue
+
+    func store(_ image: CIImage) {
+        lock.lock(); frame = image; lock.unlock()
+    }
+    func take() -> CIImage? {
+        lock.lock(); defer { lock.unlock() }; return frame
+    }
+    var lookState: (Look, CGFloat) {
+        lock.lock(); defer { lock.unlock() }; return (_look, _intensity)
+    }
+    func setLook(_ look: Look, intensity: CGFloat) {
+        lock.lock(); _look = look; _intensity = intensity; lock.unlock()
+    }
+}

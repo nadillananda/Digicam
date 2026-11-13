@@ -23,7 +23,7 @@ targets:
         INFOPLIST_KEY_NSCameraUsageDescription: "Digicam uses the camera to shoot photos with film looks."
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Digicam saves your photos to your photo library."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UIStatusBarHidden: YES
         INFOPLIST_KEY_UIViewControllerBasedStatusBarAppearance: NO
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark

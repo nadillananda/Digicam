@@ -174,17 +174,32 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
+    /// Current interface rotation in AVFoundation terms (90 = portrait).
+    /// Written on main, read on sessionQueue; worst case is one stale frame.
+    private var rotationAngle: CGFloat = 90
+
     private func orientConnections(position: AVCaptureDevice.Position) {
+        let angle = rotationAngle
         for connection in [videoOutput.connection(with: .video), photoOutput.connection(with: .video)] {
             guard let connection else { continue }
-            if connection.isVideoRotationAngleSupported(90) {
-                connection.videoRotationAngle = 90 // portrait
+            if connection.isVideoRotationAngleSupported(angle) {
+                connection.videoRotationAngle = angle
             }
             if connection.isVideoMirroringSupported {
                 connection.automaticallyAdjustsVideoMirroring = false
                 connection.isVideoMirrored = (position == .front)
             }
         }
+    }
+
+    /// Called by the UI when the device rotates. Portrait = 90,
+    /// landscape = 0 or 180, upside down = 270. Locked while recording so
+    /// one clip keeps one orientation.
+    func setInterfaceRotation(_ angle: CGFloat) {
+        guard !isRecording, angle != rotationAngle else { return }
+        rotationAngle = angle
+        let position = position
+        sessionQueue.async { [weak self] in self?.orientConnections(position: position) }
     }
 
     /// Surface the device's live auto values so chips show real state in A mode.
@@ -418,8 +433,14 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
         }
 
         var image = CIImage(cvPixelBuffer: pixelBuffer)
-        // Photo buffers arrive sensor-oriented; rotate to upright portrait.
-        image = image.oriented(position == .front ? .leftMirrored : .right)
+        // Photo buffers arrive sensor-oriented; the capture metadata carries
+        // the upright orientation for whatever rotation was active.
+        if let raw = photo.metadata[String(kCGImagePropertyOrientation)] as? UInt32,
+           let orientation = CGImagePropertyOrientation(rawValue: raw) {
+            image = image.oriented(orientation)
+        } else {
+            image = image.oriented(position == .front ? .leftMirrored : .right)
+        }
 
         let stamp = stampEnabled ? LookEngine.dateStampString() : nil
         let rendered = captureEngine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)

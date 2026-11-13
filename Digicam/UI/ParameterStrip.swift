@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Which parameter's dial is open (Blackmagic ephemeral-dial pattern).
 enum Parameter: String, CaseIterable, Identifiable {
+    case fps = "FPS"
     case iso = "ISO"
     case shutter = "SHTR"
     case ev = "EV"
@@ -17,10 +18,17 @@ struct ParameterStrip: View {
     @Binding var active: Parameter?
 
     var body: some View {
+        let shutterSeconds = camera.manual.shutter ? camera.shutterSeconds : camera.currentShutterSeconds
         HStack(spacing: 6) {
+            if camera.isVideoMode {
+                chip(.fps, value: "30", isManual: false)
+            }
             chip(.iso, value: Format.iso(camera.manual.iso ? camera.iso : camera.currentISO),
                  isManual: camera.manual.iso)
-            chip(.shutter, value: Format.shutter(camera.manual.shutter ? camera.shutterSeconds : camera.currentShutterSeconds),
+            // Video shows shutter as an angle (Blackmagic-style); photo as 1/n.
+            chip(.shutter,
+                 value: camera.isVideoMode ? Format.shutterAngle(shutterSeconds, fps: 30)
+                                           : Format.shutter(shutterSeconds),
                  isManual: camera.manual.shutter)
             chip(.ev, value: Format.ev(camera.evBias), isManual: camera.evBias != 0)
             chip(.wb, value: camera.manual.whiteBalance ? Format.kelvin(camera.wbTemperature) : "AUTO",
@@ -33,6 +41,7 @@ struct ParameterStrip: View {
 
     private func chip(_ p: Parameter, value: String, isManual: Bool) -> some View {
         Button {
+            guard p != .fps else { return } // display-only in v2
             withAnimation(.snappy(duration: 0.18)) {
                 active = (active == p) ? nil : p
             }
@@ -88,7 +97,7 @@ struct ParameterDial: View {
         .padding(.vertical, 6)
     }
 
-    private var showsAuto: Bool { parameter != .ev }
+    private var showsAuto: Bool { parameter != .ev && parameter != .fps }
 
     private var isAuto: Bool {
         switch parameter {
@@ -96,7 +105,7 @@ struct ParameterDial: View {
         case .shutter: return !camera.manual.shutter
         case .wb: return !camera.manual.whiteBalance
         case .focus: return !camera.manual.focus
-        case .ev: return false
+        case .ev, .fps: return false
         }
     }
 
@@ -132,6 +141,9 @@ struct ParameterDial: View {
                         get: { camera.lensPosition },
                         set: { camera.lensPosition = $0; camera.manual.focus = true; camera.applyFocus() }),
                        format: { String(format: "%.2f", $0) })
+        case .fps:
+            // Display-only in v2; the dial never opens for this chip.
+            DetentDial(values: [Float(30)], selection: .constant(30), format: { "\(Int($0))" })
         }
     }
 
@@ -142,6 +154,7 @@ struct ParameterDial: View {
         case .ev: camera.evBias = 0; camera.applyExposure()
         case .wb: camera.manual.whiteBalance = false; camera.applyWhiteBalance()
         case .focus: camera.manual.focus = false; camera.applyFocus()
+        case .fps: break
         }
     }
 }

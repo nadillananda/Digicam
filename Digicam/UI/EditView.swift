@@ -1,0 +1,293 @@
+import SwiftUI
+import PhotosUI
+import AVFoundation
+import Photos
+
+/// Edit mode (the Chromagraph / Dazz synthesis): import a photo or video from
+/// the system gallery, apply the same look recipes the camera uses, compare
+/// before/after, and export a copy. The original is never touched.
+struct EditView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var pickerItem: PhotosPickerItem?
+    @State private var sourceImage: CIImage?        // photo path
+    @State private var sourceVideoURL: URL?         // video path
+    @State private var videoPosterImage: CIImage?   // first frame, for preview
+
+    @State private var look: Look = Look.all[1]
+    @State private var intensity: CGFloat = 1.0
+    @State private var category: LookCategory = .daylight
+    @State private var stampOn = false
+    @State private var showOriginal = false         // press-and-hold compare
+    @State private var isExporting = false
+    @State private var exportMessage: String?
+
+    private let engine = LookEngine()
+    private let context = CIContext(options: [.cacheIntermediates: false])
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VStack(spacing: 0) {
+                topBar
+                if sourceImage == nil && sourceVideoURL == nil {
+                    importPrompt
+                } else {
+                    canvas
+                    controls
+                }
+            }
+            if isExporting {
+                exportingOverlay
+            }
+        }
+        .statusBarHidden()
+        .onChange(of: pickerItem) { _, item in
+            guard let item else { return }
+            Task { await load(item) }
+        }
+    }
+
+    // MARK: Import
+
+    private var importPrompt: some View {
+        VStack {
+            Spacer()
+            PhotosPicker(selection: $pickerItem, matching: .any(of: [.images, .videos])) {
+                VStack(spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundStyle(Theme.amber)
+                    Text("IMPORT")
+                        .font(Theme.label(11)).foregroundStyle(Theme.amber).kerning(1.5)
+                    Text("Pick a photo or video from your gallery.\nLooks apply non-destructively; export saves a copy.")
+                        .font(Theme.label(9)).foregroundStyle(Theme.textDim)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(width: 240, height: 170)
+                .background(
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(Theme.chip.opacity(0.5))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(Theme.amber.opacity(0.9), style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
+                )
+            }
+            Spacer()
+        }
+    }
+
+    private func load(_ item: PhotosPickerItem) async {
+        sourceImage = nil; sourceVideoURL = nil; videoPosterImage = nil
+        exportMessage = nil
+        if let movie = try? await item.loadTransferable(type: EditMovie.self) {
+            sourceVideoURL = movie.url
+            videoPosterImage = await Self.firstFrame(of: movie.url)
+            return
+        }
+        if let data = try? await item.loadTransferable(type: Data.self),
+           let image = CIImage(data: data, options: [.applyOrientationProperty: true]) {
+            sourceImage = image
+        }
+    }
+
+    static func firstFrame(of url: URL) async -> CIImage? {
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        generator.appliesPreferredTrackTransform = true
+        guard let cg = try? await generator.image(at: .zero).image else { return nil }
+        return CIImage(cgImage: cg)
+    }
+
+    // MARK: Preview canvas
+
+    private var renderedPreview: UIImage? {
+        guard let base = sourceImage ?? videoPosterImage else { return nil }
+        // Downscale for interactive preview speed; export renders full-res.
+        let maxDim = max(base.extent.width, base.extent.height)
+        let scale = min(1, 1600 / maxDim)
+        let small = base.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        let out: CIImage
+        if showOriginal {
+            out = small
+        } else {
+            let stamp = (stampOn && sourceVideoURL == nil) ? LookEngine.dateStampString() : nil
+            out = engine.apply(look.scaled(by: intensity), to: small, dateStamp: stamp)
+        }
+        guard let cg = context.createCGImage(out, from: out.extent) else { return nil }
+        return UIImage(cgImage: cg)
+    }
+
+    private var canvas: some View {
+        ZStack(alignment: .topLeading) {
+            if let preview = renderedPreview {
+                Image(uiImage: preview)
+                    .resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ProgressView().tint(Theme.amber)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            HStack(spacing: 8) {
+                Text(showOriginal ? "BEFORE" : look.name)
+                    .font(Theme.label(8))
+                    .foregroundStyle(showOriginal ? .white : Theme.amber)
+                    .kerning(1)
+                if sourceVideoURL != nil {
+                    Text("VIDEO")
+                        .font(Theme.label(8)).foregroundStyle(Theme.textDim)
+                }
+            }
+            .padding(10)
+        }
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: .infinity, pressing: { pressing in
+            showOriginal = pressing
+        }, perform: {})
+    }
+
+    // MARK: Controls
+
+    private var controls: some View {
+        VStack(spacing: 14) {
+            // Category segmented control
+            HStack(spacing: 0) {
+                ForEach(LookCategory.allCases, id: \.self) { cat in
+                    Button(cat.rawValue) { category = cat }
+                        .font(Theme.label(9))
+                        .foregroundStyle(category == cat ? .black : Theme.textDim)
+                        .padding(.horizontal, 16).padding(.vertical, 6)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6)
+                                .fill(category == cat ? Theme.amber : .clear)
+                        )
+                }
+            }
+            .padding(3)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Look.all.filter { $0.category == category }) { candidate in
+                        LookChipButton(look: candidate, selected: look == candidate) {
+                            look = candidate
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+
+            if look.id != "off" {
+                DetentDial(
+                    values: stride(from: CGFloat(0.2), through: 1.0, by: 0.05).map { $0 },
+                    selection: $intensity,
+                    format: { "\(Int(($0 * 100).rounded()))%" }
+                )
+                .padding(.horizontal, 16)
+            }
+
+            if sourceVideoURL == nil {
+                HStack {
+                    Text("DATE STAMP")
+                        .font(Theme.label(9)).foregroundStyle(Theme.textDim).kerning(1.5)
+                    Spacer()
+                    Toggle("", isOn: $stampOn).labelsHidden().tint(Theme.amber)
+                }
+                .padding(.horizontal, 16)
+            }
+
+            if let message = exportMessage {
+                Text(message)
+                    .font(Theme.label(9)).foregroundStyle(Theme.amber)
+            }
+        }
+        .padding(.vertical, 14)
+        .background(Theme.surface)
+    }
+
+    private var topBar: some View {
+        HStack {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+            }
+            Spacer()
+            Text("EDIT")
+                .font(Theme.label(12)).foregroundStyle(Theme.amber).kerning(2)
+            Spacer()
+            if sourceImage != nil || sourceVideoURL != nil {
+                PhotosPicker(selection: $pickerItem, matching: .any(of: [.images, .videos])) {
+                    Image(systemName: "plus.rectangle.on.rectangle")
+                        .font(.system(size: 14))
+                        .foregroundStyle(Theme.textDim)
+                }
+                Button("EXPORT") { Task { await exportCurrent() } }
+                    .font(Theme.label(10))
+                    .foregroundStyle(Theme.amber)
+                    .padding(.leading, 14)
+                    .disabled(isExporting)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(Theme.surface)
+    }
+
+    private var exportingOverlay: some View {
+        VStack(spacing: 10) {
+            ProgressView().tint(Theme.amber)
+            Text("EXPORTING")
+                .font(Theme.label(9)).foregroundStyle(Theme.textDim).kerning(1.5)
+        }
+        .padding(28)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.surface))
+    }
+
+    // MARK: Export
+
+    private func exportCurrent() async {
+        isExporting = true
+        defer { isExporting = false }
+        exportMessage = nil
+        do {
+            if let image = sourceImage {
+                let stamp = stampOn ? LookEngine.dateStampString() : nil
+                let rendered = engine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)
+                guard let jpeg = context.jpegRepresentation(
+                    of: rendered,
+                    colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
+                    options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.92]
+                ) else { throw VideoExporter.ExportError.exportFailed("render failed") }
+                try await PHPhotoLibrary.shared().performChanges {
+                    PHAssetCreationRequest.forAsset().addResource(with: .photo, data: jpeg, options: nil)
+                }
+            } else if let url = sourceVideoURL {
+                let outURL = try await VideoExporter.export(url: url, look: look, intensity: intensity)
+                try await PHPhotoLibrary.shared().performChanges {
+                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: outURL)
+                }
+                try? FileManager.default.removeItem(at: outURL)
+            }
+            exportMessage = "Saved a copy to Photos"
+        } catch {
+            exportMessage = "Export failed: \(error.localizedDescription)"
+        }
+    }
+}
+
+/// PhotosPicker transferable that lands an imported video as a temp file.
+struct EditMovie: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(contentType: .movie) { movie in
+            SentTransferredFile(movie.url)
+        } importing: { received in
+            let copy = FileManager.default.temporaryDirectory
+                .appendingPathComponent("digicam-import-\(UUID().uuidString).mov")
+            try FileManager.default.copyItem(at: received.file, to: copy)
+            return EditMovie(url: copy)
+        }
+    }
+}

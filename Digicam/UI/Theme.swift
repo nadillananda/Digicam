@@ -25,4 +25,11 @@ enum Format {
     static func iso(_ iso: Float) -> String { "\(Int(iso.rounded()))" }
     static func ev(_ bias: Float) -> String { String(format: "%+.1f", bias) }
     static func kelvin(_ k: Float) -> String { "\(Int(k.rounded() / 100) * 100)K" }
+    /// Video shutter as an angle, Blackmagic-style: 1/60 at 30fps = 180°.
+    static func shutterAngle(_ seconds: Double, fps: Double) -> String {
+        "\(Int((seconds * fps * 360).rounded()))°"
+    }
+    static func timecode(_ totalSeconds: Int) -> String {
+        String(format: "%02d:%02d:%02d", totalSeconds / 3600, (totalSeconds / 60) % 60, totalSeconds % 60)
+    }
 }

@@ -7,6 +7,7 @@ struct ContentView: View {
     @State private var gridOn = false
     @State private var showLastCapture = false
     @State private var shutterFlash = false
+    @State private var pinchStartZoom: CGFloat = 1
 
     var body: some View {
         ZStack {
@@ -45,6 +46,17 @@ struct ContentView: View {
                 .font(Theme.label(12))
                 .foregroundStyle(Theme.amber)
                 .kerning(2)
+            if camera.isRecording {
+                HStack(spacing: 4) {
+                    Circle().fill(.red).frame(width: 8, height: 8)
+                    Text(String(format: "%02d:%02d",
+                                camera.recordingSeconds / 60,
+                                camera.recordingSeconds % 60))
+                        .font(Theme.value(12))
+                        .foregroundStyle(.red)
+                }
+                .padding(.leading, 10)
+            }
             Spacer()
             Button { gridOn.toggle() } label: {
                 Image(systemName: "grid")
@@ -110,6 +122,13 @@ struct ContentView: View {
                 // reticle uses view coordinates
                 camera.focusPoint = normalized
             }
+            .gesture(
+                MagnificationGesture()
+                    .onChanged { value in
+                        camera.setZoom(pinchStartZoom * value)
+                    }
+                    .onEnded { _ in pinchStartZoom = camera.zoomFactor }
+            )
         }
         .clipped()
     }
@@ -136,6 +155,18 @@ struct ContentView: View {
 
             LookCarousel(camera: camera, intensityOpen: $intensityOpen)
 
+            // Photo / video mode switch
+            HStack(spacing: 18) {
+                ForEach([false, true], id: \.self) { video in
+                    Button(video ? "VIDEO" : "PHOTO") {
+                        guard !camera.isRecording else { return }
+                        camera.isVideoMode = video
+                    }
+                    .font(Theme.label(10))
+                    .foregroundStyle(camera.isVideoMode == video ? Theme.amber : Theme.textDim)
+                }
+            }
+
             HStack {
                 galleryThumb
                 Spacer()
@@ -160,17 +191,29 @@ struct ContentView: View {
 
     private var shutterButton: some View {
         Button {
-            camera.capturePhoto()
             UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-            withAnimation(.easeIn(duration: 0.06)) { shutterFlash = true }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                withAnimation(.easeOut(duration: 0.12)) { shutterFlash = false }
+            if camera.isVideoMode {
+                camera.isRecording ? camera.stopRecording() : camera.startRecording()
+            } else {
+                camera.capturePhoto()
+                withAnimation(.easeIn(duration: 0.06)) { shutterFlash = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                    withAnimation(.easeOut(duration: 0.12)) { shutterFlash = false }
+                }
             }
         } label: {
             ZStack {
-                Circle().stroke(.white, lineWidth: 3).frame(width: 68, height: 68)
-                Circle().fill(camera.isCapturing ? Theme.amber : .white)
-                    .frame(width: 56, height: 56)
+                Circle().stroke(camera.isVideoMode ? .red : .white, lineWidth: 3)
+                    .frame(width: 68, height: 68)
+                if camera.isRecording {
+                    // Stop square, camcorder-style
+                    RoundedRectangle(cornerRadius: 6).fill(.red)
+                        .frame(width: 30, height: 30)
+                } else {
+                    Circle().fill(camera.isVideoMode ? .red
+                                  : camera.isCapturing ? Theme.amber : .white)
+                        .frame(width: 56, height: 56)
+                }
             }
         }
         .buttonStyle(.plain)

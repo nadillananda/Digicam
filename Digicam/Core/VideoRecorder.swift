@@ -1,0 +1,98 @@
+import AVFoundation
+import CoreImage
+
+/// Writes filtered camera frames plus microphone audio to an H.264 .mov file.
+/// Video frames arrive on the camera's video queue, audio on the audio queue;
+/// a lock guards the writer state. The recorded file shows exactly what the
+/// viewfinder showed — the look is baked in, like the photos.
+final class VideoRecorder {
+
+    let url: URL
+    private let writer: AVAssetWriter
+    private let videoInput: AVAssetWriterInput
+    private let audioInput: AVAssetWriterInput
+    private let adaptor: AVAssetWriterInputPixelBufferAdaptor
+    private let context = CIContext(options: [.cacheIntermediates: false])
+    private let lock = NSLock()
+    private var sessionStarted = false
+    private var finished = false
+
+    init(videoSize: CGSize) throws {
+        url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("digicam-\(UUID().uuidString).mov")
+        writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+
+        let width = Int(videoSize.width.rounded())
+        let height = Int(videoSize.height.rounded())
+        videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoWidthKey: width,
+            AVVideoHeightKey: height,
+        ])
+        videoInput.expectsMediaDataInRealTime = true
+        adaptor = AVAssetWriterInputPixelBufferAdaptor(
+            assetWriterInput: videoInput,
+            sourcePixelBufferAttributes: [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+                kCVPixelBufferWidthKey as String: width,
+                kCVPixelBufferHeightKey as String: height,
+            ])
+
+        audioInput = AVAssetWriterInput(mediaType: .audio, outputSettings: [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: 44_100,
+            AVNumberOfChannelsKey: 1,
+            AVEncoderBitRateKey: 96_000,
+        ])
+        audioInput.expectsMediaDataInRealTime = true
+
+        if writer.canAdd(videoInput) { writer.add(videoInput) }
+        if writer.canAdd(audioInput) { writer.add(audioInput) }
+        guard writer.startWriting() else {
+            throw writer.error ?? NSError(domain: "Digicam", code: 1)
+        }
+    }
+
+    /// Camera video queue. The first frame starts the writer's timeline.
+    func appendVideo(_ image: CIImage, at time: CMTime) {
+        lock.lock(); defer { lock.unlock() }
+        guard !finished else { return }
+        if !sessionStarted {
+            writer.startSession(atSourceTime: time)
+            sessionStarted = true
+        }
+        guard videoInput.isReadyForMoreMediaData,
+              let pool = adaptor.pixelBufferPool else { return }
+        var buffer: CVPixelBuffer?
+        CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
+        guard let buffer else { return }
+        context.render(image, to: buffer)
+        adaptor.append(buffer, withPresentationTime: time)
+    }
+
+    /// Camera audio queue. Audio before the first video frame is dropped so
+    /// the tracks stay aligned.
+    func appendAudio(_ sampleBuffer: CMSampleBuffer) {
+        lock.lock(); defer { lock.unlock() }
+        guard !finished, sessionStarted, audioInput.isReadyForMoreMediaData else { return }
+        audioInput.append(sampleBuffer)
+    }
+
+    /// Returns the finished file URL, or nil if nothing was written.
+    func finish() async -> URL? {
+        lock.lock()
+        guard !finished else { lock.unlock(); return nil }
+        finished = true
+        let started = sessionStarted
+        lock.unlock()
+
+        guard started else {
+            writer.cancelWriting()
+            return nil
+        }
+        videoInput.markAsFinished()
+        audioInput.markAsFinished()
+        await writer.finishWriting()
+        return writer.status == .completed ? url : nil
+    }
+}

@@ -22,6 +22,8 @@ struct Look: Identifiable, Equatable {
     // Texture
     var bloomIntensity: CGFloat = 0   // CCD highlight glow
     var bloomRadius: CGFloat = 8
+    var halationAmount: CGFloat = 0   // red-orange glow around bright lights
+    var halationRadius: CGFloat = 24  // relative to a 2500px frame
     var sharpness: CGFloat = 0        // early-digicam oversharpening
     var grainAmount: CGFloat = 0      // 0...1
     var vignetteIntensity: CGFloat = 0
@@ -36,6 +38,7 @@ struct Look: Identifiable, Equatable {
         l.temperature = lerp(temperature, 6500)
         l.tint = lerp(tint, 0)
         l.bloomIntensity = lerp(bloomIntensity, 0)
+        l.halationAmount = lerp(halationAmount, 0)
         l.sharpness = lerp(sharpness, 0)
         l.grainAmount = lerp(grainAmount, 0)
         l.vignetteIntensity = lerp(vignetteIntensity, 0)
@@ -72,6 +75,7 @@ extension Look {
              curve: [.init(x: 0, y: 0.06), .init(x: 0.25, y: 0.26), .init(x: 0.5, y: 0.52),
                      .init(x: 0.75, y: 0.76), .init(x: 1, y: 0.94)],
              saturation: 0.88, temperature: 6100, tint: 6,
+             halationAmount: 0.35, halationRadius: 22,
              grainAmount: 0.30, vignetteIntensity: 0.18),
 
         // Slide film: contrasty S-curve, warm, saturated, fine grain + halation.
@@ -79,7 +83,7 @@ extension Look {
              curve: [.init(x: 0, y: 0), .init(x: 0.25, y: 0.19), .init(x: 0.5, y: 0.52),
                      .init(x: 0.75, y: 0.84), .init(x: 1, y: 1)],
              saturation: 1.14, temperature: 5900, tint: -3,
-             bloomIntensity: 0.18, bloomRadius: 10,
+             halationAmount: 0.5, halationRadius: 28,
              grainAmount: 0.14, vignetteIntensity: 0.14),
 
         // B&W 400: strong S-curve, coarse grain, vignette.

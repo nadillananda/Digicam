@@ -47,7 +47,7 @@ final class LookEngine {
             ])
         }
 
-        // 4. Highlight bloom (CCD glow / halation)
+        // 4. Highlight bloom (CCD glow)
         if look.bloomIntensity > 0 {
             image = image.applyingFilter("CIBloom", parameters: [
                 kCIInputIntensityKey: look.bloomIntensity,
@@ -55,19 +55,26 @@ final class LookEngine {
             ]).cropped(to: input.extent)
         }
 
-        // 5. Early-digicam oversharpening
+        // 5. Halation: film's red-orange glow around bright lights.
+        // Extract highlights, blur them wide, tint warm, screen-blend back.
+        if look.halationAmount > 0 {
+            image = addHalation(to: image, amount: look.halationAmount,
+                                radius: look.halationRadius)
+        }
+
+        // 6. Early-digicam oversharpening
         if look.sharpness > 0 {
             image = image.applyingFilter("CISharpenLuminance", parameters: [
                 kCIInputSharpnessKey: look.sharpness,
             ])
         }
 
-        // 6. Grain, scaled to output size so it stays resolution-independent
+        // 7. Grain, scaled to output size so it stays resolution-independent
         if look.grainAmount > 0 {
             image = blendGrain(over: image, amount: look.grainAmount)
         }
 
-        // 7. Vignette
+        // 8. Vignette
         if look.vignetteIntensity > 0 {
             image = image.applyingFilter("CIVignette", parameters: [
                 kCIInputIntensityKey: look.vignetteIntensity,
@@ -75,12 +82,43 @@ final class LookEngine {
             ])
         }
 
-        // 8. Baked date stamp (capture path only)
+        // 9. Baked date stamp (capture path only)
         if let stamp = dateStamp {
             image = bakeDateStamp(stamp, over: image)
         }
 
         return image.cropped(to: input.extent)
+    }
+
+    private func addHalation(to image: CIImage, amount: CGFloat, radius: CGFloat) -> CIImage {
+        let extent = image.extent
+        // Keep only values above ~0.75; scale what remains back to full range.
+        let highlights = image
+            .applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": CIVector(x: 4, y: 0, z: 0, w: 0),
+                "inputGVector": CIVector(x: 0, y: 4, z: 0, w: 0),
+                "inputBVector": CIVector(x: 0, y: 0, z: 4, w: 0),
+                "inputBiasVector": CIVector(x: -3, y: -3, z: -3, w: 0),
+            ])
+            .applyingFilter("CIColorClamp", parameters: [
+                "inputMinComponents": CIVector(x: 0, y: 0, z: 0, w: 0),
+                "inputMaxComponents": CIVector(x: 1, y: 1, z: 1, w: 1),
+            ])
+        // Blur scaled to frame size so the glow is resolution-independent.
+        let blurRadius = radius * max(extent.width, extent.height) / 2500.0
+        let glow = highlights
+            .clampedToExtent()
+            .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: blurRadius])
+            .cropped(to: extent)
+            // Tint the glow warm: full red, some green, almost no blue.
+            .applyingFilter("CIColorMatrix", parameters: [
+                "inputRVector": CIVector(x: 1.0 * amount, y: 0, z: 0, w: 0),
+                "inputGVector": CIVector(x: 0, y: 0.35 * amount, z: 0, w: 0),
+                "inputBVector": CIVector(x: 0, y: 0, z: 0.08 * amount, w: 0),
+            ])
+        return glow.applyingFilter("CIScreenBlendMode", parameters: [
+            kCIInputBackgroundImageKey: image,
+        ]).cropped(to: extent)
     }
 
     private func blendGrain(over image: CIImage, amount: CGFloat) -> CIImage {

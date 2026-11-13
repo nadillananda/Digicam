@@ -17,7 +17,12 @@ Dazz Cam) lives in [`docs/REA.md`](docs/REA.md).
   balance, and focus each have their own auto/manual state, set on detented dials
   that snap to photographic stops.
 - **Classic date stamp**, amber 7-segment style, baked into the photo.
-- Tap-to-focus/expose, rule-of-thirds grid, front/back cameras, saves to Photos.
+- **Video recording** with the look baked in — the file matches the viewfinder,
+  with microphone audio, saved to Photos.
+- **Halation** — the warm glow film produces around bright lights, rendered as a
+  real highlight-extract → blur → warm-tint → screen-blend pass.
+- Tap-to-focus/expose, pinch-to-zoom, rule-of-thirds grid, front/back cameras,
+  saves to Photos.
 
 ## Architecture
 
@@ -27,6 +32,7 @@ Digicam/
     Look.swift           # film-look recipes as data
     LookEngine.swift     # Core Image rendering stack (shared by preview & capture)
     CameraManager.swift  # AVCaptureSession, manual controls, capture → Photos
+    VideoRecorder.swift  # AVAssetWriter: filtered frames + audio → .mov
   UI/
     ViewfinderView.swift # MTKView live render of filtered frames
     ContentView.swift    # single-surface layout

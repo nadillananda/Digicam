@@ -37,6 +37,22 @@ final class CameraManager: NSObject, ObservableObject {
     @Published var isCapturing = false
     @Published var lastCapture: UIImage?
     @Published var focusPoint: CGPoint?              // normalized, for the reticle
+    @Published var zoomFactor: CGFloat = 1.0
+
+    // Video recording
+    @Published var isVideoMode = false
+    @Published var isRecording = false
+    @Published var recordingSeconds = 0
+    // Recorder is created on the video queue but also read from the audio
+    // queue, so access goes through a lock.
+    private let recorderLock = NSLock()
+    private var _recorder: VideoRecorder?
+    private var recorder: VideoRecorder? {
+        get { recorderLock.lock(); defer { recorderLock.unlock() }; return _recorder }
+        set { recorderLock.lock(); _recorder = newValue; recorderLock.unlock() }
+    }
+    private var recorderArmed = false                // videoQueue only
+    private var recordingTimer: Timer?
 
     // Look state (drives both preview and capture render)
     @Published var look: Look = Look.all[1] {        // CCD03 by default
@@ -59,6 +75,9 @@ final class CameraManager: NSObject, ObservableObject {
     private var videoInput: AVCaptureDeviceInput?
     private let photoOutput = AVCapturePhotoOutput()
     private let videoOutput = AVCaptureVideoDataOutput()
+    private let audioOutput = AVCaptureAudioDataOutput()
+    private var audioInput: AVCaptureDeviceInput?
+    private let audioQueue = DispatchQueue(label: "digicam.audio")
     private var kvoObservations: [NSKeyValueObservation] = []
     private let captureEngine = LookEngine()
     private let captureContext = CIContext(options: [.cacheIntermediates: false])
@@ -76,6 +95,7 @@ final class CameraManager: NSObject, ObservableObject {
         let granted = await AVCaptureDevice.requestAccess(for: .video)
         onMain { self.isAuthorized = granted }
         guard granted else { return }
+        _ = await AVCaptureDevice.requestAccess(for: .audio) // for video sound
         sessionQueue.async { [weak self] in
             guard let self else { return }
             self.configureSession()
@@ -114,6 +134,21 @@ final class CameraManager: NSObject, ObservableObject {
             videoOutput.setSampleBufferDelegate(self, queue: videoQueue)
             session.addOutput(videoOutput)
         }
+        // Microphone (for video). If permission was denied, video records silent.
+        if audioInput == nil,
+           AVCaptureDevice.authorizationStatus(for: .audio) == .authorized,
+           let mic = AVCaptureDevice.default(for: .audio),
+           let micInput = try? AVCaptureDeviceInput(device: mic),
+           session.canAddInput(micInput) {
+            session.addInput(micInput)
+            audioInput = micInput
+        }
+        if audioInput != nil, !session.outputs.contains(audioOutput),
+           session.canAddOutput(audioOutput) {
+            audioOutput.setSampleBufferDelegate(self, queue: audioQueue)
+            session.addOutput(audioOutput)
+        }
+
         orientConnections(position: position)
         session.commitConfiguration()
         observeDevice(device)
@@ -155,6 +190,7 @@ final class CameraManager: NSObject, ObservableObject {
     }
 
     func flipCamera() {
+        guard !isRecording else { return } // can't swap sensors mid-file
         position = (position == .back) ? .front : .back
         manual = ManualState() // new sensor, back to full auto
         sessionQueue.async { [weak self] in self?.configureSession() }
@@ -245,7 +281,51 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
-    // MARK: Capture
+    func setZoom(_ factor: CGFloat) {
+        let clamped = min(max(factor, 1), 10)
+        onMain { self.zoomFactor = clamped }
+        withDevice { device in
+            device.videoZoomFactor = min(clamped, device.maxAvailableVideoZoomFactor)
+        }
+    }
+
+    // MARK: Video recording
+    // The recorder consumes the already-filtered frames from the preview path,
+    // so the file matches the viewfinder exactly.
+
+    func startRecording() {
+        guard !isRecording else { return }
+        isRecording = true
+        recordingSeconds = 0
+        recordingTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            self?.recordingSeconds += 1
+        }
+        videoQueue.async { [weak self] in self?.recorderArmed = true }
+    }
+
+    func stopRecording() {
+        guard isRecording else { return }
+        isRecording = false
+        recordingTimer?.invalidate()
+        recordingTimer = nil
+        videoQueue.async { [weak self] in
+            guard let self else { return }
+            self.recorderArmed = false
+            guard let recorder = self.recorder else { return }
+            self.recorder = nil
+            Task {
+                guard let url = await recorder.finish() else { return }
+                PHPhotoLibrary.shared().performChanges({
+                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
+                }, completionHandler: { success, error in
+                    if !success { print("Digicam: video save failed: \(String(describing: error))") }
+                    try? FileManager.default.removeItem(at: url)
+                })
+            }
+        }
+    }
+
+    // MARK: Photo capture
 
     func capturePhoto() {
         guard !isCapturing else { return }
@@ -266,11 +346,26 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(_ output: AVCaptureOutput,
                        didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
+        // Audio frames (audioQueue) go straight to the recorder.
+        if output is AVCaptureAudioDataOutput {
+            recorder?.appendAudio(sampleBuffer)
+            return
+        }
+
+        // Video frames (videoQueue): filter once, feed both preview and recorder.
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let image = CIImage(cvPixelBuffer: pixelBuffer)
         let (look, intensity) = previewFrame.lookState
         let filtered = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
         previewFrame.store(filtered)
+
+        if recorderArmed {
+            if recorder == nil {
+                recorder = try? VideoRecorder(videoSize: filtered.extent.size)
+            }
+            let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
+            recorder?.appendVideo(filtered, at: time)
+        }
     }
 }
 

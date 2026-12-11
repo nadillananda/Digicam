@@ -52,6 +52,7 @@ struct NoticeView: View {
                 Button("SETTINGS") { openSettings() }
                     .font(Theme.label(11))
                     .foregroundStyle(Theme.amber)
+                    .buttonStyle(TargetButtonStyle(horizontalPadding: 4, verticalPadding: 0))
                     .accessibilityHint("Opens Digicam's settings")
             }
         }

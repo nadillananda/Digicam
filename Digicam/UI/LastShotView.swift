@@ -44,7 +44,7 @@ struct LastShotView: View {
                     Button("EDIT", action: onEdit)
                         .font(Theme.label(12))
                         .foregroundStyle(Theme.amber)
-                        .frame(minWidth: 44, minHeight: 44)
+                        .buttonStyle(TargetButtonStyle())
                 }
                 .padding(.horizontal, 10)
                 .background(Theme.surface.opacity(0.85))

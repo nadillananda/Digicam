@@ -165,6 +165,18 @@ These came from running the app on the iPhone, not from reading the code.
 | D7 | Low | The histogram sat half outside the picture. | Screenshot | Fixed |
 | D8 | Info | In very dark scenes iOS chooses a 1/4 s exposure for the still and processes it, as the system Camera does. The preview's exposure limits don't apply to it. | Photo EXIF | Not a Digicam bug; left to iOS |
 
+### Found by the Simulator test runs
+
+| ID | Sev | Finding | Status |
+|---|---|---|---|
+| T1 | High | Text buttons were tappable only on their 12 pt text: the padding and background were outside the button. Affected PHOTO/VIDEO, the editor's tabs and categories, adjustment and crop chips, EXPORT, RESET, AUTO, COMPARE. | Fixed: one button style puts the padding inside and guarantees 44 pt targets |
+| T2 | High | Film grain showed faint straight lines across pictures: the grain texture was a repeated tile and its edges were visible. | Fixed: grain comes from endless noise, never tiled |
+| T3 | Low | In the editor's compare view, BEFORE printed on top of the look name. | Fixed: BEFORE moved to the bottom corner |
+| T4 | Low | The look name over the editor picture was hard to read on bright photos. | Fixed: dark backing |
+
+Simulator results: 28 unit tests and 6 UI smoke tests pass (the device
+walk-through test skips itself there).
+
 ### Measurements after the fixes (iPhone XR)
 
 | What | Result |
@@ -285,3 +297,4 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 | 4. Edit mode | Done; full Debug and Release device builds pass | E1–E14 |
 | 5. Polish and safety net | Done; app and unit-test bundle build for the device | C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6 |
 | Device fixes | Done; verified on the iPhone XR with `scripts/device-qa.sh` | D1–D7 (D8 is iOS behavior) |
+| Simulator test fixes | Done; all unit and UI tests pass | T1–T4 |

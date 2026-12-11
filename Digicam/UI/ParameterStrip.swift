@@ -144,9 +144,7 @@ struct ParameterDial: View {
                 Button(label) { releaseToAuto() }
                     .font(Theme.label(11))
                     .foregroundStyle(isAuto ? Theme.amber : Theme.textDim)
-                    .padding(.horizontal, 10).padding(.vertical, 8)
-                    .frame(minHeight: 44)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+                    .buttonStyle(TargetButtonStyle(fill: Theme.chip, horizontalPadding: 10, verticalPadding: 14))
                     .accessibilityLabel(parameter == .ev ? "Reset exposure compensation" : "Automatic \(parameter.spokenName.lowercased())")
             }
         }

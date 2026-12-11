@@ -172,11 +172,14 @@ final class SmokeTests: XCTestCase {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let allow = springboard.buttons["Allow"]
         if allow.waitForExistence(timeout: 5) { allow.tap() }
-        let notice = app.descendants(matching: .any)["notice"]
-        XCTAssertTrue(notice.waitForExistence(timeout: 30), "export showed no result")
+        // Share appears only after a successful save, and stays; the
+        // "Saved" notice is brief and can be gone before this check runs.
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 30), "export did not save a copy")
         shot("13-edit-exported")
-        XCTAssertTrue(notice.label.contains("Saved a copy"), "export did not report success: \(notice.label)")
-        XCTAssertTrue(app.buttons["Share"].exists, "no Share button after export")
+        let notice = app.descendants(matching: .any)["notice"]
+        if notice.exists {
+            XCTAssertFalse(notice.label.hasPrefix("Not saved"), "export reported: \(notice.label)")
+        }
         app.buttons["Back to library"].tap()
         app.buttons["Close edit mode"].tap()
     }

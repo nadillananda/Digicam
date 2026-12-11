@@ -112,10 +112,13 @@ struct EditView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             HStack(spacing: 8) {
+                // Dark backing keeps it readable over bright pictures.
                 Text(session.look.name)
                     .font(Theme.label(10))
                     .foregroundStyle(Theme.amber)
                     .kerning(1)
+                    .padding(.horizontal, 6).padding(.vertical, 3)
+                    .background(Capsule().fill(.black.opacity(0.55)))
                 if session.isVideo {
                     Text("VIDEO").font(Theme.label(10)).foregroundStyle(Theme.textDim)
                 }
@@ -126,9 +129,8 @@ struct EditView: View {
                     }
                     .font(Theme.label(10))
                     .foregroundStyle(comparing ? .black : Theme.amber)
-                    .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(Capsule().fill(comparing ? Theme.amber : .black.opacity(0.6)))
-                    .frame(minHeight: 44)
+                    .buttonStyle(TargetButtonStyle(fill: comparing ? Theme.amber : .black.opacity(0.6),
+                                                   capsule: true, horizontalPadding: 10, verticalPadding: 6))
                     .accessibilityHint("Shows the original beside the edited picture")
                 }
             }
@@ -143,15 +145,16 @@ struct EditView: View {
     private var controls: some View {
         VStack(spacing: 12) {
             segmented(Tab.allCases.map(\.rawValue), selected: tab.rawValue) { tab = Tab(rawValue: $0)! }
-            switch tab {
-            case .looks: looksPanel
-            case .adjust: adjustPanel
-            case .crop: cropPanel
+            ScrollView(.vertical, showsIndicators: false) {
+                switch tab {
+                case .looks: looksPanel
+                case .adjust: adjustPanel
+                case .crop: cropPanel
+                }
             }
-            Spacer(minLength: 0)
         }
-        .padding(.vertical, 12)
-        .frame(maxHeight: 250)
+        .padding(.vertical, 10)
+        .frame(maxHeight: 300)
         .background(Theme.surface)
     }
 
@@ -196,12 +199,13 @@ struct EditView: View {
         VStack(spacing: 12) {
             HStack(spacing: 6) {
                 ForEach(AdjustmentKind.allCases, id: \.self) { kind in
-                    Button(kind.rawValue) { adjustment = kind }
-                        .font(Theme.label(10))
-                        .foregroundStyle(adjustment == kind ? .black : (isAdjusted(kind) ? Theme.amber : .white))
-                        .frame(maxWidth: .infinity, minHeight: 36)
-                        .background(RoundedRectangle(cornerRadius: 8)
-                            .fill(adjustment == kind ? Theme.amber : Theme.chip))
+                    Button { adjustment = kind } label: {
+                        Text(kind.rawValue).frame(maxWidth: .infinity)
+                    }
+                    .font(Theme.label(10))
+                    .foregroundStyle(adjustment == kind ? .black : (isAdjusted(kind) ? Theme.amber : .white))
+                    .buttonStyle(TargetButtonStyle(fill: adjustment == kind ? Theme.amber : Theme.chip,
+                                                   horizontalPadding: 4, verticalPadding: 11))
                 }
             }
             .padding(.horizontal, 16)
@@ -210,9 +214,7 @@ struct EditView: View {
                 Button("RESET") { resetAdjustment() }
                     .font(Theme.label(10))
                     .foregroundStyle(isAdjusted(adjustment) ? Theme.amber : Theme.textDim)
-                    .padding(.horizontal, 10)
-                    .frame(minHeight: 44)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+                    .buttonStyle(TargetButtonStyle(fill: Theme.chip, horizontalPadding: 10, verticalPadding: 14))
             }
             .padding(.horizontal, 16)
         }
@@ -274,9 +276,8 @@ struct EditView: View {
                     Button(aspect.rawValue) { session.adjustments.crop = aspect }
                         .font(Theme.label(11))
                         .foregroundStyle(selected ? .black : .white)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 40)
-                        .background(Capsule().fill(selected ? Theme.amber : Theme.chip))
+                        .buttonStyle(TargetButtonStyle(fill: selected ? Theme.amber : Theme.chip, capsule: true,
+                                                       horizontalPadding: 14, verticalPadding: 12))
                         .accessibilityAddTraits(selected ? .isSelected : [])
                 }
             }
@@ -292,9 +293,8 @@ struct EditView: View {
                 Button(option) { select(option) }
                     .font(Theme.label(10))
                     .foregroundStyle(option == selected ? .black : Theme.textDim)
-                    .padding(.horizontal, 14).padding(.vertical, 7)
-                    .background(RoundedRectangle(cornerRadius: 6)
-                        .fill(option == selected ? Theme.amber : .clear))
+                    .buttonStyle(TargetButtonStyle(fill: option == selected ? Theme.amber : .clear,
+                                                   cornerRadius: 6, horizontalPadding: 14, verticalPadding: 7))
                     .accessibilityAddTraits(option == selected ? .isSelected : [])
             }
         }
@@ -348,7 +348,7 @@ struct EditView: View {
                 Button("EXPORT") { session.export() }
                     .font(Theme.label(11))
                     .foregroundStyle(Theme.amber)
-                    .frame(minHeight: 44)
+                    .buttonStyle(TargetButtonStyle(horizontalPadding: 6))
                     .disabled(session.isExporting)
             } else {
                 Color.clear.frame(width: 44, height: 44)
@@ -369,7 +369,7 @@ struct EditView: View {
                 Button("CANCEL") { session.cancelExport() }
                     .font(Theme.label(11))
                     .foregroundStyle(Theme.amber)
-                    .frame(minHeight: 44)
+                    .buttonStyle(TargetButtonStyle())
             } else {
                 ProgressView().tint(Theme.amber)
                 Text("EXPORTING")
@@ -417,9 +417,13 @@ struct CompareCanvas: View {
                         }
                     divider(height: rect.height)
                         .position(x: rect.width * split, y: rect.height / 2)
+                    // Bottom-left, clear of the look name at the top.
                     Text("BEFORE")
-                        .font(Theme.label(9)).foregroundStyle(.white.opacity(0.8))
+                        .font(Theme.label(9)).foregroundStyle(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(Capsule().fill(.black.opacity(0.55)))
                         .padding(8)
+                        .frame(width: rect.width, height: rect.height, alignment: .bottomLeading)
                 }
             }
             .frame(width: rect.width, height: rect.height)

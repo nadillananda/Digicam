@@ -43,3 +43,32 @@ enum Format {
         String(format: "%02d:%02d:%02d", totalSeconds / 3600, (totalSeconds / 60) % 60, totalSeconds % 60)
     }
 }
+
+/// Text buttons: the padding and background are part of the tappable area
+/// (styling applied outside a Button is not), and the touch target is at
+/// least 44 pt tall and wide even when the visible pill is smaller.
+/// Found on the device run: several buttons were only tappable on their
+/// 12 pt-tall text.
+struct TargetButtonStyle: ButtonStyle {
+    var fill: Color = .clear
+    var capsule = false
+    var cornerRadius: CGFloat = 8
+    var horizontalPadding: CGFloat = 12
+    var verticalPadding: CGFloat = 7
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, verticalPadding)
+            .background {
+                if capsule {
+                    Capsule().fill(fill)
+                } else {
+                    RoundedRectangle(cornerRadius: cornerRadius).fill(fill)
+                }
+            }
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}

@@ -456,6 +456,7 @@ struct ContentView: View {
         HStack(spacing: 18) {
             ForEach([false, true], id: \.self) { video in
                 Button(video ? "VIDEO" : "PHOTO") { camera.setVideoMode(video) }
+                    .buttonStyle(TargetButtonStyle(horizontalPadding: 8, verticalPadding: 0))
                     .font(Theme.label(10))
                     .foregroundStyle(camera.isVideoMode == video ? Theme.amber : Theme.textDim)
                     .accessibilityAddTraits(camera.isVideoMode == video ? .isSelected : [])
@@ -652,11 +653,12 @@ struct CameraAccessView: View {
             }
             .font(Theme.label(12))
             .foregroundStyle(.black)
-            .padding(.horizontal, 18).padding(.vertical, 10)
-            .background(Capsule().fill(Theme.amber))
+            .buttonStyle(TargetButtonStyle(fill: Theme.amber, capsule: true,
+                                           horizontalPadding: 18, verticalPadding: 12))
             Button("EDIT A PHOTO", action: openEditor)
                 .font(Theme.label(11))
                 .foregroundStyle(Theme.amber)
+                .buttonStyle(TargetButtonStyle())
         }
         .padding(24)
     }

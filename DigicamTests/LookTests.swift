@@ -160,3 +160,35 @@ final class EditSessionTests: XCTestCase {
         XCTAssertEqual(session.look.id, "off", "opening a shot must not stack a second look")
     }
 }
+
+final class EditRecipeTests: XCTestCase {
+
+    /// A gradient so any processing shows up in the pixels.
+    private func gradient() -> CIImage {
+        CIFilter(name: "CILinearGradient", parameters: [
+            "inputPoint0": CIVector(x: 0, y: 0), "inputPoint1": CIVector(x: 64, y: 48),
+            "inputColor0": CIColor(red: 0.1, green: 0.3, blue: 0.2),
+            "inputColor1": CIColor(red: 0.9, green: 0.7, blue: 0.4),
+        ])!.outputImage!.cropped(to: CGRect(x: 0, y: 0, width: 64, height: 48))
+    }
+
+    private func pixels(_ image: CIImage) -> [UInt8] {
+        let context = CIContext()
+        let w = Int(image.extent.width), h = Int(image.extent.height)
+        var data = [UInt8](repeating: 0, count: w * h * 4)
+        context.render(image, toBitmap: &data, rowBytes: w * 4, bounds: image.extent,
+                       format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB))
+        return data
+    }
+
+    /// The editor's "before" side is the CLEAN recipe with only the crop: it
+    /// must leave the picture's pixels exactly as they were.
+    func testCleanRecipeLeavesPixelsUnchanged() {
+        let input = gradient()
+        let clean = EditRecipe(look: Look.all[0], adjustments: Adjustments())
+        let out = clean.apply(to: input, engine: LookEngine())
+        let a = pixels(input), b = pixels(out)
+        let maxDiff = zip(a, b).map { abs(Int($0) - Int($1)) }.max() ?? 0
+        XCTAssertLessThanOrEqual(maxDiff, 1, "CLEAN changed pixels by up to \(maxDiff)")
+    }
+}

@@ -115,6 +115,10 @@ xcodebuild test -project Digicam.xcodeproj -scheme Digicam \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
+Each run saves an edited copy into the Simulator's photo library, and the
+next run may pick that copy; `xcrun simctl erase "iPhone 17"` restores the
+sample photos (give the photo service a minute to index after a reset).
+
 - **On-device walk-through** (`scripts/device-qa.sh`): builds a debug app,
   runs the QA autopilot on the connected iPhone with the real camera, and
   copies its log, frames, screenshots and captured photo to `qa-out/`. It

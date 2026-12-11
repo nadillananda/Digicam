@@ -6,18 +6,16 @@ import UIKit
 /// can serve a render path from any thread.
 final class LookEngine {
 
-    /// Cached grain tile (expensive to generate, reused and tiled per frame).
-    /// Built eagerly: AVFoundation's filter handler may call `apply` from
-    /// several threads at once, and a lazy var is not safe for that.
-    private let grainTile: CIImage = {
-        let noise = CIFilter.randomGenerator().outputImage!
-        // Desaturate so grain is luminance-only, like silver halide.
-        let mono = noise.applyingFilter("CIColorControls", parameters: [
+    /// Grain source: endless random noise, desaturated so grain is
+    /// luminance-only like silver halide. It is never tiled: a repeated tile
+    /// showed its edges as faint straight lines across the picture (seen in
+    /// the editor on a real photo). Built eagerly: AVFoundation's filter
+    /// handler may call `apply` from several threads at once.
+    private let grainSource: CIImage = CIFilter.randomGenerator().outputImage!
+        .applyingFilter("CIColorControls", parameters: [
             kCIInputSaturationKey: 0,
             kCIInputContrastKey: 1.6,
         ])
-        return mono.cropped(to: CGRect(x: 0, y: 0, width: 1024, height: 1024))
-    }()
 
     /// Full recipe, applied in Chromagraph stack order. `grainOffset` shifts
     /// the grain pattern: the live preview and video pass a new random
@@ -179,10 +177,9 @@ final class LookEngine {
         let extent = image.extent
         // ~1.5px grain on a 12MP frame, proportionally larger on preview frames.
         let scale = max(extent.width, extent.height) / 2500.0 * 1.5
-        let tiled = grainTile
-            .transformed(by: CGAffineTransform(scaleX: max(scale, 0.5), y: max(scale, 0.5)))
-            .applyingFilter("CIAffineTile")
+        let tiled = grainSource
             .transformed(by: CGAffineTransform(translationX: offset.x, y: offset.y))
+            .transformed(by: CGAffineTransform(scaleX: max(scale, 0.5), y: max(scale, 0.5)))
             .cropped(to: extent)
         // Center grain around mid-gray, weight by amount, soft-light over the image.
         let weighted = tiled.applyingFilter("CIColorMatrix", parameters: [

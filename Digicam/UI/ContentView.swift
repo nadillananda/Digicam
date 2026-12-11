@@ -20,6 +20,8 @@ struct ContentView: View {
     @State private var countdownTask: Task<Void, Never>?
     @State private var pinchStartZoom: CGFloat = 1
     @State private var freeGigabytes: Int = 0
+    @State private var batteryLevel: Float = -1
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         GeometryReader { geo in
@@ -77,7 +79,7 @@ struct ContentView: View {
         .task {
             UIDevice.current.isBatteryMonitoringEnabled = true
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-            freeGigabytes = Self.freeDiskGigabytes()
+            refreshDeviceStatus()
             syncInterfaceRotation()
             #if DEBUG
             if QAAutopilot.isRequested {
@@ -88,11 +90,16 @@ struct ContentView: View {
             await camera.start()
         }
         .onAppear { if levelOn { motion.start() } }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { refreshDeviceStatus() } }
+        .onChange(of: camera.lastCapture) { _, _ in refreshDeviceStatus() }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
+            batteryLevel = UIDevice.current.batteryLevel
+        }
         .onChange(of: levelOn) { _, on in on ? motion.start() : motion.stop() }
         .onChange(of: camera.isRecording) { _, recording in
             // One clip, one orientation: rotating mid-take would turn the
             // controls while the picture stays put.
-            if recording { OrientationLock.lockToCurrent() } else { OrientationLock.unlock() }
+            if recording { OrientationLock.lockToCurrent() } else { OrientationLock.unlock(); refreshDeviceStatus() }
         }
         .onChange(of: camera.zoomFactor) { _, zoom in
             // Flipping cameras resets zoom; keep the next pinch in step.
@@ -398,8 +405,14 @@ struct ContentView: View {
     }
 
     private var batteryText: String {
-        let level = UIDevice.current.batteryLevel
-        return level < 0 ? "--%" : "\(Int(level * 100))%"
+        batteryLevel < 0 ? "--%" : "\(Int(batteryLevel * 100))%"
+    }
+
+    /// Free storage and battery, refreshed on launch, return to the app,
+    /// after each capture and after each recording.
+    private func refreshDeviceStatus() {
+        freeGigabytes = StorageInfo.freeGigabytes
+        batteryLevel = UIDevice.current.batteryLevel
     }
 
     private var modeSwitch: some View {
@@ -575,13 +588,6 @@ struct ContentView: View {
         case .portraitUpsideDown: return 270
         default: return 90
         }
-    }
-
-    static func freeDiskGigabytes() -> Int {
-        let url = URL(fileURLWithPath: NSHomeDirectory())
-        let values = try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        let bytes = values?.volumeAvailableCapacityForImportantUsage ?? 0
-        return Int(bytes / 1_000_000_000)
     }
 }
 

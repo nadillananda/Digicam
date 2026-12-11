@@ -13,6 +13,9 @@ struct LooksDrawer: View {
     /// on release, the drawer closes.
     @GestureState private var drag: CGFloat = 0
 
+    /// Each look applied to what the camera sees right now.
+    @State private var thumbnails: [String: UIImage] = [:]
+
     var body: some View {
         content
             .offset(x: edge == .trailing ? max(drag, 0) : 0,
@@ -30,6 +33,7 @@ struct LooksDrawer: View {
                     }
             )
             .accessibilityAction(.escape) { isOpen = false }
+            .task { thumbnails = await camera.lookThumbnails() }
     }
 
     private var content: some View {
@@ -96,7 +100,8 @@ struct LooksDrawer: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(Look.all.filter { $0.category == category }) { look in
-                        LookChipButton(look: look, selected: camera.look == look) {
+                        LookChipButton(look: look, selected: camera.look == look,
+                                       thumbnail: thumbnails[look.id]) {
                             camera.look = look
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                         }
@@ -112,22 +117,41 @@ struct LooksDrawer: View {
 struct LookChipButton: View {
     let look: Look
     let selected: Bool
+    /// A preview of this look on the current scene, when available.
+    var thumbnail: UIImage?
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 1) {
-                Text(look.name)
-                    .font(Theme.value(12))
-                    .foregroundStyle(selected ? .black : .white)
-                Text(look.subtitle)
-                    .font(Theme.label(7))
-                    .foregroundStyle(selected ? .black.opacity(0.7) : Theme.textDim)
+            if let thumbnail {
+                VStack(spacing: 4) {
+                    Image(uiImage: thumbnail)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 64, height: 48)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .overlay(RoundedRectangle(cornerRadius: 6)
+                            .stroke(selected ? Theme.amber : .clear, lineWidth: 2))
+                    Text(look.name)
+                        .font(Theme.value(11))
+                        .foregroundStyle(selected ? Theme.amber : .white)
+                }
+            } else {
+                VStack(spacing: 1) {
+                    Text(look.name)
+                        .font(Theme.value(12))
+                        .foregroundStyle(selected ? .black : .white)
+                    Text(look.subtitle)
+                        .font(Theme.label(9))
+                        .foregroundStyle(selected ? .black.opacity(0.7) : Theme.textDim)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 6)
+                .background(Capsule().fill(selected ? Theme.amber : Theme.chip.opacity(0.85)))
             }
-            .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Capsule().fill(selected ? Theme.amber : Theme.chip.opacity(0.85)))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("\(look.name), \(look.subtitle)")
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 

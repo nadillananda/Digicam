@@ -487,6 +487,34 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
+    /// Every look applied to a small snapshot of what the camera sees now,
+    /// keyed by look ID, for the drawer. Empty if no frame arrives.
+    func lookThumbnails() async -> [String: UIImage] {
+        let frames = previewFrame
+        let snapshot: CGImage? = await withCheckedContinuation { continuation in
+            frames.requestRawSnapshot { continuation.resume(returning: $0) }
+            // If no frame arrives (camera paused), give up after a second.
+            // Taking the request is atomic, so it resumes exactly once.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                frames.takeRawSnapshotRequest()?(nil)
+            }
+        }
+        guard let snapshot else { return [:] }
+        return await Task.detached(priority: .userInitiated) {
+            let engine = LookEngine()
+            let context = CIContext(options: [.cacheIntermediates: false])
+            let base = CIImage(cgImage: snapshot)
+            var thumbnails: [String: UIImage] = [:]
+            for look in Look.all {
+                let out = engine.apply(look, to: base)
+                if let cg = context.createCGImage(out, from: out.extent) {
+                    thumbnails[look.id] = UIImage(cgImage: cg)
+                }
+            }
+            return thumbnails
+        }.value
+    }
+
     /// EV only steers auto exposure; with ISO or shutter manual it has no effect.
     var isEVAvailable: Bool { !manual.iso && !manual.shutter }
 
@@ -719,6 +747,14 @@ final class CameraManager: NSObject, ObservableObject {
                 return
             }
             guard !self.isRecording, self.isVideoMode else { return }
+            let free = StorageInfo.freeBytes
+            guard free >= StorageInfo.minimumForRecording else {
+                self.post(Notice(message: "Storage is full. Free up space to record.", isError: true))
+                return
+            }
+            if free < StorageInfo.lowWarning {
+                self.post(Notice(message: "Storage is low: about \(free / 1_000_000) MB left.", isError: true))
+            }
             self.isRecording = true
             self.recordingSeconds = 0
             self.videoQueue.async { [weak self] in self?.recorderArmed = true }
@@ -842,6 +878,11 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
                                         width: (image.extent.width * scale).rounded(.down),
                                         height: (image.extent.height * scale).rounded(.down)))
             }
+        }
+        if let snapshotRequest = previewFrame.takeRawSnapshotRequest() {
+            let scale = 200 / max(image.extent.width, image.extent.height)
+            let small = image.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+            snapshotRequest(monitorContext.createCGImage(small, from: small.extent))
         }
         let (look, intensity) = previewFrame.lookState
         #if DEBUG
@@ -1070,17 +1111,40 @@ final class FrameBox: @unchecked Sendable {
     let engine = LookEngine() // only ever used on the video queue
     var lastSize = CGSize.zero // videoQueue only
 
+    private var generation = 0
+
     func store(_ image: CIImage) {
-        lock.lock(); frame = image; lock.unlock()
+        lock.lock(); frame = image; generation &+= 1; lock.unlock()
     }
     func take() -> CIImage? {
         lock.lock(); defer { lock.unlock() }; return frame
+    }
+    /// The latest frame if it is newer than `seen`, with its generation, so
+    /// the viewfinder only redraws when the camera delivered something new.
+    func take(newerThan seen: Int) -> (CIImage, Int)? {
+        lock.lock(); defer { lock.unlock() }
+        guard let frame, generation != seen else { return nil }
+        return (frame, generation)
     }
     var lookState: (Look, CGFloat) {
         lock.lock(); defer { lock.unlock() }; return (_look, _intensity)
     }
     func setLook(_ look: Look, intensity: CGFloat) {
         lock.lock(); _look = look; _intensity = intensity; lock.unlock()
+    }
+
+    // One-shot request for a small copy of the next camera frame before the
+    // look (for the looks drawer thumbnails). The frame is copied, so no
+    // camera buffer is held.
+    private var rawSnapshotRequest: ((CGImage?) -> Void)?
+    func requestRawSnapshot(_ completion: @escaping (CGImage?) -> Void) {
+        lock.lock(); rawSnapshotRequest = completion; lock.unlock()
+    }
+    func takeRawSnapshotRequest() -> ((CGImage?) -> Void)? {
+        lock.lock(); defer { lock.unlock() }
+        let request = rawSnapshotRequest
+        rawSnapshotRequest = nil
+        return request
     }
 
     // The latest frame with the look but without monitoring overlays, for the

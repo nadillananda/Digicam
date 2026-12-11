@@ -26,16 +26,22 @@ struct ViewfinderView: UIViewRepresentable {
         private lazy var commandQueue = device.makeCommandQueue()!
         private lazy var ciContext = CIContext(mtlDevice: device, options: [.cacheIntermediates: false])
         private let frames: FrameBox
+        private var drawnGeneration = -1
+        private let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
 
         init(frames: FrameBox) { self.frames = frames }
 
-        func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
+        func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
+            drawnGeneration = -1 // new size: redraw even if the frame is the same
+        }
 
         func draw(in view: MTKView) {
-            guard let image = frames.take(),
+            // Skip the render entirely when no new camera frame has arrived.
+            guard let (image, generation) = frames.take(newerThan: drawnGeneration),
                   let drawable = view.currentDrawable,
                   let buffer = commandQueue.makeCommandBuffer()
             else { return }
+            drawnGeneration = generation
 
             let drawableSize = view.drawableSize
             // Aspect-fill the drawable.
@@ -52,7 +58,7 @@ struct ViewfinderView: UIViewRepresentable {
                              to: drawable.texture,
                              commandBuffer: buffer,
                              bounds: CGRect(origin: .zero, size: drawableSize),
-                             colorSpace: CGColorSpaceCreateDeviceRGB())
+                             colorSpace: srgb) // same color space as saved photos
             buffer.present(drawable)
             buffer.commit()
         }

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Digicam visual system: near-black surfaces, amber accent (the color of a
 /// camcorder OSD), monospaced values everywhere a number lives.
@@ -9,10 +10,17 @@ enum Theme {
     static let textDim = Color(white: 0.55)
 
     static func value(_ size: CGFloat = 13) -> Font {
-        .system(size: size, weight: .semibold, design: .monospaced)
+        .system(size: scaled(size), weight: .semibold, design: .monospaced)
     }
+    /// Labels are never smaller than 9 pt, whatever a call site asks for.
     static func label(_ size: CGFloat = 9) -> Font {
-        .system(size: size, weight: .bold, design: .monospaced)
+        .system(size: scaled(max(size, 9)), weight: .bold, design: .monospaced)
+    }
+
+    /// Follows the system text size, capped at 140% so the camera's dense
+    /// layout still fits.
+    private static func scaled(_ size: CGFloat) -> CGFloat {
+        min(UIFontMetrics.default.scaledValue(for: size), size * 1.4)
     }
 }
 

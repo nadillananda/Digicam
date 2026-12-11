@@ -9,28 +9,34 @@ struct ToolRail: View {
     @Binding var levelOn: Bool
 
     var body: some View {
-        VStack(spacing: 10) {
-            railButton("FX", active: drawerOpen) {
+        VStack(spacing: 8) {
+            railButton("FX", spoken: "Looks", active: drawerOpen) {
                 withAnimation(.snappy(duration: 0.22)) { drawerOpen.toggle() }
             }
-            railButton("GRID", active: gridOn) { gridOn.toggle() }
-            railButton("ZBRA", active: camera.monitor.zebra) { camera.monitor.zebra.toggle() }
-            railButton("PEAK", active: camera.monitor.peaking) { camera.monitor.peaking.toggle() }
-            railButton("LVL", active: levelOn) { levelOn.toggle() }
-            railButton("HIST", active: camera.histogramEnabled) { camera.histogramEnabled.toggle() }
+            railButton("GRID", spoken: "Grid", active: gridOn) { gridOn.toggle() }
+            railButton("ZBRA", spoken: "Zebra stripes", active: camera.monitor.zebra) { camera.monitor.zebra.toggle() }
+            railButton("PEAK", spoken: "Focus peaking", active: camera.monitor.peaking) { camera.monitor.peaking.toggle() }
+            railButton("LVL", spoken: "Level", active: levelOn) { levelOn.toggle() }
+            railButton("HIST", spoken: "Histogram", active: camera.histogramEnabled) { camera.histogramEnabled.toggle() }
         }
     }
 
-    private func railButton(_ label: String, active: Bool, action: @escaping () -> Void) -> some View {
+    private func railButton(_ label: String, spoken: String, active: Bool,
+                            action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
-                .font(Theme.label(8))
+                .font(Theme.label(9))
+                .minimumScaleFactor(0.7)
+                .lineLimit(1)
                 .foregroundStyle(active ? Theme.amber : Color(white: 0.78))
-                .frame(width: 38, height: 38)
+                .frame(width: 44, height: 44)
                 .background(Circle().fill(.black.opacity(0.55)))
                 .overlay(Circle().stroke(active ? Theme.amber.opacity(0.9) : .clear, lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(spoken)
+        .accessibilityValue(spoken == "Looks" ? "" : (active ? "On" : "Off"))
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
@@ -55,8 +61,12 @@ struct ActiveLookPill: View {
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(Capsule().fill(.black.opacity(0.55)))
             .overlay(Capsule().stroke(Theme.amber.opacity(0.8), lineWidth: 1))
+            .frame(minHeight: 44)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Look")
+        .accessibilityValue("\(camera.look.name), \(Int((camera.lookIntensity * 100).rounded())) percent")
+        .accessibilityHint("Opens the looks")
     }
 }
 
@@ -75,6 +85,7 @@ struct HistogramView: View {
         .frame(height: 42, alignment: .bottom)
         .padding(.horizontal, 8).padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: 6).fill(.black.opacity(0.55)))
+        .accessibilityHidden(true)
     }
 }
 

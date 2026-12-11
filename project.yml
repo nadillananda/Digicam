@@ -16,10 +16,22 @@ schemes:
         Digicam: all
     test:
       targets:
+        - DigicamTests
         - DigicamUITests
     run:
       config: Debug
 targets:
+  DigicamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - DigicamTests
+    dependencies:
+      - target: Digicam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.nadilla.digicam.tests
   DigicamUITests:
     type: bundle.ui-testing
     platform: iOS

@@ -256,3 +256,4 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 | 2. Camera engine | Done; full Debug and Release device builds pass | V2, V3, V4, R2, R3, R4, R5, R6, R7, S1, S3, C1, C3 |
 | 3. Controls and looks | Done; full Debug and Release device builds pass | M1–M7, F3, V7–V10, L1, L2, L4, L5, R9 (M8 needs a device check) |
 | 4. Edit mode | Done; full Debug and Release device builds pass | E1–E14 |
+| 5. Polish and safety net | Done; app and unit-test bundle build for the device | C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6 |

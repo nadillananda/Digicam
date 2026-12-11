@@ -253,3 +253,4 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 | Phase | Status | Findings fixed |
 |---|---|---|
 | 1. Trust | Done; full Debug and Release device builds pass | P1–P7, V1, V5, V6, V11, F1, F2, F4, C2, C4, C5, C6, R1, S2 |
+| 2. Camera engine | Done; full Debug and Release device builds pass | V2, V3, V4, R2, R3, R4, R5, R6, R7, S1, S3, C1, C3 |

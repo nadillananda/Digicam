@@ -19,8 +19,11 @@ final class LookEngine {
         return mono.cropped(to: CGRect(x: 0, y: 0, width: 1024, height: 1024))
     }()
 
-    /// Full recipe, applied in Chromagraph stack order.
-    func apply(_ look: Look, to input: CIImage, dateStamp: String? = nil) -> CIImage {
+    /// Full recipe, applied in Chromagraph stack order. `grainOffset` shifts
+    /// the grain pattern: the live preview and video pass a new random
+    /// offset per frame so grain moves like real film; stills pass zero.
+    func apply(_ look: Look, to input: CIImage, dateStamp: String? = nil,
+               grainOffset: CGPoint = .zero) -> CIImage {
         var image = input
 
         // 1. White-balance shift (output rendering, not sensor WB)
@@ -73,7 +76,7 @@ final class LookEngine {
 
         // 7. Grain, scaled to output size so it stays resolution-independent
         if look.grainAmount > 0 {
-            image = blendGrain(over: image, amount: look.grainAmount)
+            image = blendGrain(over: image, amount: look.grainAmount, offset: grainOffset)
         }
 
         // 8. Vignette
@@ -123,13 +126,14 @@ final class LookEngine {
         ]).cropped(to: extent)
     }
 
-    private func blendGrain(over image: CIImage, amount: CGFloat) -> CIImage {
+    private func blendGrain(over image: CIImage, amount: CGFloat, offset: CGPoint) -> CIImage {
         let extent = image.extent
         // ~1.5px grain on a 12MP frame, proportionally larger on preview frames.
         let scale = max(extent.width, extent.height) / 2500.0 * 1.5
         let tiled = grainTile
             .transformed(by: CGAffineTransform(scaleX: max(scale, 0.5), y: max(scale, 0.5)))
             .applyingFilter("CIAffineTile")
+            .transformed(by: CGAffineTransform(translationX: offset.x, y: offset.y))
             .cropped(to: extent)
         // Center grain around mid-gray, weight by amount, soft-light over the image.
         let weighted = tiled.applyingFilter("CIColorMatrix", parameters: [

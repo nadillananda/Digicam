@@ -64,6 +64,18 @@ final class CameraManager: NSObject, ObservableObject {
     /// Short message for the user: saved, not saved and why, camera not ready.
     @Published var notice: Notice?
 
+    /// Set while iOS has paused the camera (a call, Siri, another app using
+    /// it). The viewfinder shows why instead of a frozen frame.
+    @Published private(set) var interruption: String?
+
+    /// Video frame rate. The camera is locked to it in video mode, and the
+    /// FPS chip and shutter angles use it.
+    let frameRate = 30
+
+    /// True when the phone is hot and the preview has been simplified.
+    @Published private(set) var isThermallyLimited = false
+    private var observers: [NSObjectProtocol] = []
+
     // Video recording
     @Published private(set) var isVideoMode = false
     @Published var isRecording = false
@@ -77,7 +89,6 @@ final class CameraManager: NSObject, ObservableObject {
         set { recorderLock.lock(); _recorder = newValue; recorderLock.unlock() }
     }
     private var recorderArmed = false                // videoQueue only
-    private var recordingTimer: Timer?
 
     // Look state (drives both preview and capture render)
     @Published var look: Look = Look.all[1] {        // CCD03 by default
@@ -172,34 +183,60 @@ final class CameraManager: NSObject, ObservableObject {
         let granted = await AVCaptureDevice.requestAccess(for: .video)
         access = granted ? .granted : .denied
         guard granted else { return }
-        let position = position, preview = previewRotation, capture = captureRotation
+        observeSystemEvents()
+        let setup = currentSetup()
         sessionQueue.async { [weak self] in
             guard let self else { return }
-            self.configureSession(position: position, preview: preview, capture: capture)
+            self.configureSession(setup)
             self.session.startRunning()
             self.onMain { self.isSessionRunning = self.session.isRunning }
         }
     }
 
-    /// sessionQueue only.
-    private func configureSession(position: AVCaptureDevice.Position, preview: CGFloat, capture: CGFloat) {
-        session.beginConfiguration()
-        session.sessionPreset = .photo
+    /// What the session should look like, snapshotted on the main thread.
+    private struct SessionSetup {
+        let position: AVCaptureDevice.Position
+        let preview: CGFloat
+        let capture: CGFloat
+        let video: Bool
+    }
 
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position),
-              let input = try? AVCaptureDeviceInput(device: device)
-        else {
-            session.commitConfiguration()
-            post(Notice(message: "Camera unavailable.", isError: true))
-            return
+    private func currentSetup() -> SessionSetup {
+        SessionSetup(position: position, preview: previewRotation,
+                     capture: captureRotation, video: isVideoMode)
+    }
+
+    /// sessionQueue only. Photo mode uses the full 4:3 sensor; video mode
+    /// uses 1080p 16:9 locked to `frameRate`, which is also what gets recorded.
+    private func configureSession(_ setup: SessionSetup) {
+        session.beginConfiguration()
+        let preset: AVCaptureSession.Preset = setup.video ? .hd1920x1080 : .photo
+        if session.canSetSessionPreset(preset) { session.sessionPreset = preset }
+        let position = setup.position
+
+        // Keep the current camera when only the mode changes; swap it on flip.
+        let device: AVCaptureDevice
+        if let current = videoInput, current.device.position == position {
+            device = current.device
+        } else {
+            guard let newDevice = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position),
+                  let input = try? AVCaptureDeviceInput(device: newDevice)
+            else {
+                session.commitConfiguration()
+                post(Notice(message: "Camera unavailable.", isError: true))
+                return
+            }
+            if let old = videoInput {
+                session.removeInput(old)
+                videoInput = nil
+            }
+            if session.canAddInput(input) {
+                session.addInput(input)
+                videoInput = input
+            }
+            device = newDevice
         }
         self.device = device
-
-        if let old = videoInput { session.removeInput(old) }
-        if session.canAddInput(input) {
-            session.addInput(input)
-            videoInput = input
-        }
         if !session.outputs.contains(photoOutput), session.canAddOutput(photoOutput) {
             session.addOutput(photoOutput)
         }
@@ -212,23 +249,53 @@ final class CameraManager: NSObject, ObservableObject {
             session.addOutput(videoOutput)
         }
 
-        orientConnections(position: position, preview: preview, capture: capture)
+        orientConnections(position: position, preview: setup.preview, capture: setup.capture)
         session.commitConfiguration()
         observeDevice(device)
+        applyFormat(device: device, video: setup.video)
+    }
 
+    /// sessionQueue only. Frame rate, photo size and the dial ranges that
+    /// depend on the active format.
+    private func applyFormat(device: AVCaptureDevice, video: Bool) {
         let fmt = device.activeFormat
+        let frameDuration = CMTime(value: 1, timescale: CMTimeScale(frameRate))
+        if video, (try? device.lockForConfiguration()) != nil {
+            let supported = fmt.videoSupportedFrameRateRanges.contains {
+                $0.minFrameRate <= Double(frameRate) && Double(frameRate) <= $0.maxFrameRate
+            }
+            if supported {
+                device.activeVideoMinFrameDuration = frameDuration
+                device.activeVideoMaxFrameDuration = frameDuration
+            }
+            device.unlockForConfiguration()
+        }
+        let photoDims = fmt.supportedMaxPhotoDimensions.last ?? fmt.formatDescription.dimensions
+        if !video { photoOutput.maxPhotoDimensions = photoDims }
+
         let minShutter = max(fmt.minExposureDuration.seconds, 1.0 / 8000)
-        let maxShutter = min(fmt.maxExposureDuration.seconds, 1.0 / 3)
+        // A shutter slower than one frame would silently drop the frame rate.
+        let slowest = video ? 1.0 / Double(frameRate) : 1.0 / 3
+        let maxShutter = min(fmt.maxExposureDuration.seconds, slowest)
         let isoRange = fmt.minISO...fmt.maxISO
-        let dims = fmt.supportedMaxPhotoDimensions.last ?? fmt.formatDescription.dimensions
-        let megapixels = max(1, Int((Double(dims.width) * Double(dims.height) / 1_000_000).rounded()))
+        let megapixels = max(1, Int((Double(photoDims.width) * Double(photoDims.height) / 1_000_000).rounded()))
         onMain {
             self.isoRange = isoRange
             self.shutterRange = minShutter...maxShutter
             self.photoMegapixels = megapixels
             self.zoomFactor = 1
+            self.previewFrame.setPreviewLimit(video ? nil : (self.isThermallyLimited ? 960 : CameraManager.photoPreviewMaxDimension))
+            // The device starts each format fresh; restore the user's settings.
+            self.shutterSeconds = min(self.shutterSeconds, maxShutter)
+            self.applyExposure()
+            self.applyWhiteBalance()
+            self.applyFocus()
         }
     }
+
+    /// Long side of the live photo-mode preview. The full sensor frame is
+    /// only rendered for the photo itself; the viewfinder never needs it.
+    static let photoPreviewMaxDimension: CGFloat = 1440
 
     /// sessionQueue only. Adds or removes the microphone. It is attached only
     /// in video mode, so photo mode never shows the orange microphone dot and
@@ -321,10 +388,8 @@ final class CameraManager: NSObject, ObservableObject {
         guard !isRecording else { return } // can't swap sensors mid-file
         position = (position == .back) ? .front : .back
         manual = ManualState() // new sensor, back to full auto
-        let position = position, preview = previewRotation, capture = captureRotation
-        sessionQueue.async { [weak self] in
-            self?.configureSession(position: position, preview: preview, capture: capture)
-        }
+        let setup = currentSetup()
+        sessionQueue.async { [weak self] in self?.configureSession(setup) }
     }
 
     /// Switches between photo and video. Entering video asks for the
@@ -333,10 +398,15 @@ final class CameraManager: NSObject, ObservableObject {
     func setVideoMode(_ on: Bool) {
         guard !isRecording, on != isVideoMode else { return }
         isVideoMode = on
+        let setup = currentSetup()
         guard on else {
-            sessionQueue.async { [weak self] in self?.configureAudio(enabled: false) }
+            sessionQueue.async { [weak self] in
+                self?.configureAudio(enabled: false)
+                self?.configureSession(setup)
+            }
             return
         }
+        sessionQueue.async { [weak self] in self?.configureSession(setup) }
         Task { @MainActor in
             var allowed = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
             if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
@@ -344,6 +414,84 @@ final class CameraManager: NSObject, ObservableObject {
             }
             guard self.isVideoMode, allowed else { return }
             self.sessionQueue.async { [weak self] in self?.configureAudio(enabled: true) }
+        }
+    }
+
+    // MARK: System events
+
+    /// Interruptions, runtime errors, backgrounding and heat. Main thread.
+    private func observeSystemEvents() {
+        guard observers.isEmpty else { return }
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: AVCaptureSession.wasInterruptedNotification,
+                                            object: session, queue: .main) { [weak self] note in
+            self?.handleInterruption(note)
+        })
+        observers.append(center.addObserver(forName: AVCaptureSession.interruptionEndedNotification,
+                                            object: session, queue: .main) { [weak self] _ in
+            self?.interruption = nil
+        })
+        observers.append(center.addObserver(forName: AVCaptureSession.runtimeErrorNotification,
+                                            object: session, queue: .main) { [weak self] note in
+            self?.handleRuntimeError(note)
+        })
+        // A recording cannot continue in the background; save what we have.
+        observers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification,
+                                            object: nil, queue: .main) { [weak self] _ in
+            if self?.isRecording == true { self?.stopRecording() }
+        })
+        observers.append(center.addObserver(forName: ProcessInfo.thermalStateDidChangeNotification,
+                                            object: nil, queue: .main) { [weak self] _ in
+            self?.handleThermalState()
+        })
+        handleThermalState()
+    }
+
+    private func handleInterruption(_ note: Notification) {
+        if isRecording { stopRecording() }
+        let raw = note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? Int
+        switch raw.flatMap(AVCaptureSession.InterruptionReason.init(rawValue:)) {
+        case .videoDeviceInUseByAnotherClient:
+            interruption = "Camera paused: another app is using it."
+        case .audioDeviceInUseByAnotherClient:
+            interruption = "Camera paused: the microphone is in use."
+        case .videoDeviceNotAvailableDueToSystemPressure:
+            interruption = "Camera paused: the phone is too hot."
+        default:
+            interruption = "Camera paused."
+        }
+    }
+
+    /// Media services can be reset by iOS; the session must be restarted.
+    private func handleRuntimeError(_ note: Notification) {
+        let error = note.userInfo?[AVCaptureSessionErrorKey] as? AVError
+        if isRecording { stopRecording() }
+        print("Digicam: session runtime error: \(String(describing: error))")
+        sessionQueue.async { [weak self] in
+            guard let self else { return }
+            if !self.session.isRunning { self.session.startRunning() }
+            let running = self.session.isRunning
+            self.onMain {
+                self.isSessionRunning = running
+                if !running {
+                    self.post(Notice(message: "The camera stopped. Reopen Digicam.", isError: true))
+                }
+            }
+        }
+    }
+
+    /// When the phone gets hot, simplify the preview before iOS has to stop
+    /// the camera: no zebra or peaking, and a smaller live frame.
+    private func handleThermalState() {
+        let hot = ProcessInfo.processInfo.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue
+        guard hot != isThermallyLimited else { return }
+        isThermallyLimited = hot
+        if hot {
+            monitor = MonitorState()
+            previewFrame.setPreviewLimit(isVideoMode ? nil : 960)
+            post(Notice(message: "Phone is warm: preview simplified.", isError: true))
+        } else {
+            previewFrame.setPreviewLimit(isVideoMode ? nil : Self.photoPreviewMaxDimension)
         }
     }
 
@@ -465,9 +613,6 @@ final class CameraManager: NSObject, ObservableObject {
             guard !self.isRecording, self.isVideoMode else { return }
             self.isRecording = true
             self.recordingSeconds = 0
-            self.recordingTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-                self?.recordingSeconds += 1
-            }
             self.videoQueue.async { [weak self] in self?.recorderArmed = true }
             if AVCaptureDevice.authorizationStatus(for: .audio) != .authorized {
                 self.post(Notice(message: "Recording without sound: microphone access is off.",
@@ -479,8 +624,6 @@ final class CameraManager: NSObject, ObservableObject {
     func stopRecording() {
         guard isRecording else { return }
         isRecording = false
-        recordingTimer?.invalidate()
-        recordingTimer = nil
         videoQueue.async { [weak self] in
             guard let self else { return }
             self.recorderArmed = false
@@ -517,7 +660,19 @@ final class CameraManager: NSObject, ObservableObject {
                 self.post(.photosDenied)
                 return
             }
+            self.showInstantThumbnail()
             self.sessionQueue.async { [weak self] in self?.startCapture(request) }
+        }
+    }
+
+    /// The full-resolution render takes a moment; show the frame that was on
+    /// screen right away, then swap in the finished photo.
+    private func showInstantThumbnail() {
+        guard let frame = previewFrame.takeClean() else { return }
+        let scale = 180 / max(frame.extent.width, frame.extent.height)
+        let small = frame.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        if let cg = captureContext.createCGImage(small, from: small.extent) {
+            lastCapture = UIImage(cgImage: cg)
         }
     }
 
@@ -540,6 +695,7 @@ final class CameraManager: NSObject, ObservableObject {
         let settings = photoOutput.availablePhotoPixelFormatTypes.contains(bgra)
             ? AVCapturePhotoSettings(format: [kCVPixelBufferPixelFormatTypeKey as String: bgra])
             : AVCapturePhotoSettings()
+        settings.maxPhotoDimensions = photoOutput.maxPhotoDimensions
         pendingCaptures.insert(request, for: settings.uniqueID)
         photoOutput.capturePhoto(with: settings, delegate: self)
     }
@@ -562,14 +718,30 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
 
         // Video frames (videoQueue): filter once, render once, feed everyone.
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        let image = CIImage(cvPixelBuffer: pixelBuffer)
+        var image = CIImage(cvPixelBuffer: pixelBuffer)
+        // Photo mode only needs a screen-sized preview; video mode renders the
+        // full 1080p frame because that is what gets recorded.
+        if let limit = previewFrame.previewLimit {
+            let longSide = max(image.extent.width, image.extent.height)
+            if longSide > limit {
+                let scale = limit / longSide
+                image = image.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+                    .cropped(to: CGRect(x: 0, y: 0,
+                                        width: (image.extent.width * scale).rounded(.down),
+                                        height: (image.extent.height * scale).rounded(.down)))
+            }
+        }
         let (look, intensity) = previewFrame.lookState
         #if DEBUG
         let renderStart = CFAbsoluteTimeGetCurrent()
         #endif
-        let recipe = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
+        // A new grain position every frame, so grain moves like film.
+        let grainOffset = CGPoint(x: CGFloat.random(in: 0..<512), y: CGFloat.random(in: 0..<512))
+        let recipe = previewFrame.engine.apply(look.scaled(by: intensity), to: image,
+                                               grainOffset: grainOffset)
         guard let rendered = render(recipe) else { return }
         let filtered = CIImage(cvPixelBuffer: rendered)
+        previewFrame.storeClean(filtered)
         #if DEBUG
         recordDiagnostics(renderSeconds: CFAbsoluteTimeGetCurrent() - renderStart,
                           size: filtered.extent.size)
@@ -582,6 +754,10 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
             }
             let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
             recorder?.appendVideo(rendered, at: time)
+            // Timecode from the recorded frames, not a separate clock.
+            if frameCounter % 10 == 0, let seconds = recorder.map({ Int($0.duration) }) {
+                onMain { if self.isRecording { self.recordingSeconds = seconds } }
+            }
         }
 
         var preview = filtered
@@ -638,9 +814,12 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
                 kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
                 kCVPixelBufferMetalCompatibilityKey as String: true,
             ]
+            // The encoder holds frames while it compresses them and the
+            // viewfinder holds the latest; 8 buffers keeps both fed without
+            // dropping frames while recording.
             var pool: CVPixelBufferPool?
             CVPixelBufferPoolCreate(nil,
-                                    [kCVPixelBufferPoolMinimumBufferCountKey as String: 4] as CFDictionary,
+                                    [kCVPixelBufferPoolMinimumBufferCountKey as String: 8] as CFDictionary,
                                     attrs as CFDictionary, &pool)
             renderPool = pool
             renderPoolSize = size
@@ -688,7 +867,17 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
             image = image.oriented(request.position == .front ? .leftMirrored : .right)
         }
 
+        // Keep the camera's metadata (date taken, ISO, shutter, lens). The
+        // orientation is already baked into the pixels, so reset it to "up".
+        var metadata = photo.metadata
+        metadata[String(kCGImagePropertyOrientation)] = 1
+        if var tiff = metadata[String(kCGImagePropertyTIFFDictionary)] as? [String: Any] {
+            tiff[String(kCGImagePropertyTIFFOrientation)] = 1
+            tiff[String(kCGImagePropertyTIFFSoftware)] = "Digicam"
+            metadata[String(kCGImagePropertyTIFFDictionary)] = tiff
+        }
         let rendered = captureEngine.apply(request.look, to: image, dateStamp: request.dateStamp)
+            .settingProperties(metadata)
 
         guard let jpeg = captureContext.jpegRepresentation(
             of: rendered,
@@ -773,6 +962,25 @@ final class FrameBox: @unchecked Sendable {
     }
     func setLook(_ look: Look, intensity: CGFloat) {
         lock.lock(); _look = look; _intensity = intensity; lock.unlock()
+    }
+
+    // The latest frame with the look but without monitoring overlays, for the
+    // instant capture thumbnail.
+    private var cleanFrame: CIImage?
+    func storeClean(_ image: CIImage) {
+        lock.lock(); cleanFrame = image; lock.unlock()
+    }
+    func takeClean() -> CIImage? {
+        lock.lock(); defer { lock.unlock() }; return cleanFrame
+    }
+
+    // Long-side limit for the live frame; nil renders the camera frame as-is.
+    private var _previewLimit: CGFloat? = CameraManager.photoPreviewMaxDimension
+    var previewLimit: CGFloat? {
+        lock.lock(); defer { lock.unlock() }; return _previewLimit
+    }
+    func setPreviewLimit(_ limit: CGFloat?) {
+        lock.lock(); _previewLimit = limit; lock.unlock()
     }
 
     // Monitoring state, mirrored in from the main thread for the video queue.

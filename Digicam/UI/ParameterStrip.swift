@@ -21,13 +21,13 @@ struct ParameterStrip: View {
         let shutterSeconds = camera.manual.shutter ? camera.shutterSeconds : camera.currentShutterSeconds
         HStack(spacing: 6) {
             if camera.isVideoMode {
-                chip(.fps, value: "30", isManual: false)
+                chip(.fps, value: "\(camera.frameRate)", isManual: false)
             }
             chip(.iso, value: Format.iso(camera.manual.iso ? camera.iso : camera.currentISO),
                  isManual: camera.manual.iso)
             // Video shows shutter as an angle (Blackmagic-style); photo as 1/n.
             chip(.shutter,
-                 value: camera.isVideoMode ? Format.shutterAngle(shutterSeconds, fps: 30)
+                 value: camera.isVideoMode ? Format.shutterAngle(shutterSeconds, fps: Double(camera.frameRate))
                                            : Format.shutter(shutterSeconds),
                  isManual: camera.manual.shutter)
             chip(.ev, value: Format.ev(camera.evBias), isManual: camera.evBias != 0)
@@ -101,6 +101,12 @@ struct ParameterDial: View {
 
     private var showsAuto: Bool { parameter != .ev && parameter != .fps }
 
+    /// Video speaks in shutter angles, photos in fractions, same as the chip.
+    private var shutterFormat: (Double) -> String {
+        let video = camera.isVideoMode, fps = Double(camera.frameRate)
+        return { video ? Format.shutterAngle($0, fps: fps) : Format.shutter($0) }
+    }
+
     private var isAuto: Bool {
         switch parameter {
         case .iso: return !camera.manual.iso
@@ -124,7 +130,7 @@ struct ParameterDial: View {
                        selection: Binding(
                         get: { camera.shutterSeconds },
                         set: { camera.shutterSeconds = $0; camera.manual.shutter = true; camera.applyExposure() }),
-                       format: Format.shutter)
+                       format: shutterFormat)
         case .ev:
             DetentDial(values: stride(from: Float(-2), through: 2, by: 1.0 / 3).map { $0 },
                        selection: Binding(

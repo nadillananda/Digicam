@@ -74,6 +74,11 @@ struct ContentView: View {
         }
         .onAppear { if levelOn { motion.start() } }
         .onChange(of: levelOn) { _, on in on ? motion.start() : motion.stop() }
+        .onChange(of: camera.isRecording) { _, recording in
+            // One clip, one orientation: rotating mid-take would turn the
+            // controls while the picture stays put.
+            if recording { OrientationLock.lockToCurrent() } else { OrientationLock.unlock() }
+        }
         .onChange(of: camera.zoomFactor) { _, zoom in
             // Flipping cameras resets zoom; keep the next pinch in step.
             if zoom == 1 { pinchStartZoom = 1 }
@@ -128,6 +133,16 @@ struct ContentView: View {
                 .frame(width: rect.width, height: rect.height)
                 .position(x: rect.midX, y: rect.midY)
                 .allowsHitTesting(false)
+            if let reason = camera.interruption {
+                Text(reason)
+                    .font(Theme.label(12))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(Capsule().fill(.black.opacity(0.7)))
+                    .position(x: rect.midX, y: rect.midY)
+                    .accessibilityIdentifier("interruption")
+            }
         }
         .frame(width: size.width, height: size.height)
         .contentShape(Rectangle())
@@ -245,10 +260,10 @@ struct ContentView: View {
         .background(Theme.surface)
     }
 
-    /// Recording happens at the preview frame size, not a fixed "4K".
+    /// The real recorded size, from the frames themselves.
     private var videoFormatText: String {
         let lines = Int(min(camera.videoDimensions.width, camera.videoDimensions.height))
-        return lines > 0 ? "\(lines)P • 30FPS" : "30FPS"
+        return lines > 0 ? "\(lines)P • \(camera.frameRate)FPS" : "\(camera.frameRate)FPS"
     }
 
     private var batteryText: String {

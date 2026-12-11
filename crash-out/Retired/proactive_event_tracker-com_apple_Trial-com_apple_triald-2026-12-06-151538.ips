@@ -1,0 +1,2010 @@
+{"bug_type":"303","timestamp":"2026-12-06 15:15:38.00 +0700","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"A39A29AE-7BA5-49A5-A0EB-2E91ADD12CB6"}
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 4
+}
+2: "C7F28D44-B958-403A-B00C-0EDD9391E067"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    6: "TRISelectRolloutNotificationListTask"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 5
+}
+2: "3AF0BD3F-224C-4ECD-8F9B-507B181F4E67"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "68f7ea85fb844b65bdae7ead"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 6
+}
+2: "05046305-A78A-4D84-B7BC-AC7A26826396"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c58cc2a1c8055a26cc2a27"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 7
+}
+2: "A0BA2993-2ADF-49ED-A98B-B8B3E3D3F25E"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c58eb14d251d40d202ec4a"
+    }
+    6: "TRITargetingTask"
+    11: "400000008"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 8
+}
+2: "A2C5A9B7-952F-46AC-85EF-15AB7BE8B412"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c585aa241d486045070b9d"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477671
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 9
+}
+2: "6CB738AF-52CA-4F32-BC05-3F5BA96F96E0"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6a39873949f37f57cc6838ec"
+    }
+    6: "TRITargetingTask"
+    11: "400000005"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 10
+}
+2: "273BC014-3794-4079-84DD-F64863555B17"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "685f0520e1874a7adc676319"
+    }
+    6: "TRITargetingTask"
+    11: "400000010"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 11
+}
+2: "AD68AA0B-A661-433B-80A6-F425E5E3EA35"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6ad67ef08c9dbb75c8ee6d05"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 12
+}
+2: "9A4446A4-C946-470F-94B7-63A91E6DDDE2"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  5 {
+    1: "targeting_error"
+    4: "Incompatible assignment language schema version 11"
+  }
+  6 {
+    3 {
+      1: "6adba4bbc9be315cf5a9f2a2"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 13
+}
+2: "180BD5A5-83E5-48D5-B6C2-76C242CADB87"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6aea1953ca97013032f2571f"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 14
+}
+2: "07BA4A25-E747-4B54-A934-690E640C17AB"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  5 {
+    1: "targeting_error"
+    4: "Incompatible assignment language schema version 11"
+  }
+  6 {
+    3 {
+      1: "6aeccd60cdfdae0d6fc62e9f"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 15
+}
+2: "8326251F-A542-40B6-9ACA-3FC941E10A18"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "67e32776f470dc0e83d9e147"
+    }
+    6: "TRITargetingTask"
+    11: "400000023"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 16
+}
+2: "F4894CE9-1AEE-4DA4-B89C-26AC58D7C1BA"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6afb841708ff503e01965578"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 17
+}
+2: "044B298E-8381-4FC8-8BC1-4B97FB24FCFB"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6af9ecbf7f54ec70a5fd6bd8"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477672
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 18
+}
+2: "1B834702-ECC4-4C2C-97DF-1B48C5CBD6A1"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6b0e3858dc7bbb540b1aaec0"
+    }
+    6: "TRITargetingTask"
+    11: "400000003"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477679
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 19
+}
+2: "3DF412EA-6F74-45C2-B0B6-0E43665B153F"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    4 {
+      1: "5ffde50ce2aacd000d47a95f"
+      2: "empty"
+      4: "6ae4cbab54d24f00509a65e3"
+    }
+    6: "TRIFetchFactorPackSetTask"
+    11: "240000563"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "C45F4F6B-65FF-4861-93EC-3385218AC7BE"
+  3 {
+    1: 1796477682
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796476382
+    2: 25200
+    3: 0
+  }
+  5: 20
+}
+2: "A42149F8-576E-4BA6-8F09-32801D10220C"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    4 {
+      1: "648cada15dbc71671bb3aa1b"
+      2: "ea0ca16e-8dd9-43cf-b655-2c4c61196501"
+      4: "65aaec0c0263a721d8d07ebd"
+      5: 1
+    }
+    6: "TRIFetchFactorPackSetTask"
+    11: "240000116"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477744
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 21
+}
+2: "4AF3EE0F-ABA1-4EE4-97F1-870ED02B8E5F"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    6: "TRIRetargetAllTask"
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477855
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 22
+}
+2: "F8203AD5-9A33-4DB7-B03B-C6934CB44DD0"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    14: "h11"
+  }
+  5 {
+    1: "activeDeviceExperiments"
+    3: 0
+  }
+  5 {
+    1: "activeServerExperiments"
+    3: 0
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477855
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 23
+}
+2: "2D4E9D47-ABD6-460B-93D5-CD98BDE5F49C"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    6: "TRIMaintenanceTask"
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477855
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 24
+}
+2: "5F4CFDF3-9BE2-41DF-9A3F-5DF548CC8277"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "68f7ea85fb844b65bdae7ead"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477855
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 25
+}
+2: "F487EA80-E086-450C-AE49-B45DD6B3C9F1"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c58cc2a1c8055a26cc2a27"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477855
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 26
+}
+2: "0FF18429-76B5-46B4-8E8F-B5967BAEF592"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c58eb14d251d40d202ec4a"
+    }
+    6: "TRITargetingTask"
+    11: "400000008"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 27
+}
+2: "58C26597-068C-432B-9445-A7DE04E2A14D"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "69c585aa241d486045070b9d"
+    }
+    6: "TRITargetingTask"
+    11: "400000006"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 28
+}
+2: "2D4274CF-B3BA-4432-9AF6-C22DB0E0C09D"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6a39873949f37f57cc6838ec"
+    }
+    6: "TRITargetingTask"
+    11: "400000005"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 29
+}
+2: "B283FC97-3BBD-4BAA-8FF3-7C2ECC97329E"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "685f0520e1874a7adc676319"
+    }
+    6: "TRITargetingTask"
+    11: "400000010"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 30
+}
+2: "E832EDCD-6913-4164-8C62-B63B05E573B6"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6ad67ef08c9dbb75c8ee6d05"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 31
+}
+2: "0CA78A62-80AD-4CF3-9DA0-F07ABC540127"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  5 {
+    1: "targeting_error"
+    4: "Incompatible assignment language schema version 11"
+  }
+  6 {
+    3 {
+      1: "6adba4bbc9be315cf5a9f2a2"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 32
+}
+2: "9FA9BCE9-A761-4AD5-ABEE-7FC18DE05DD5"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6aea1953ca97013032f2571f"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 33
+}
+2: "60A7B4E7-44F8-4BF1-817F-44FB279CA7AC"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  5 {
+    1: "targeting_error"
+    4: "Incompatible assignment language schema version 11"
+  }
+  6 {
+    3 {
+      1: "6aeccd60cdfdae0d6fc62e9f"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 34
+}
+2: "FF5CC186-DF06-4152-B4A5-0713FA34DE1F"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "67e32776f470dc0e83d9e147"
+    }
+    6: "TRITargetingTask"
+    11: "400000023"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 35
+}
+2: "FD77AE88-614C-480B-8939-34EAC16ADA89"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6afb841708ff503e01965578"
+    }
+    6: "TRITargetingTask"
+    11: "400000001"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 36
+}
+2: "46DADE1C-476F-40F7-88FC-E9787368ECAE"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6af9ecbf7f54ec70a5fd6bd8"
+    }
+    6: "TRITargetingTask"
+    11: "400000004"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "5BC4317F-B229-434A-B085-8CAB68B09322"
+  3 {
+    1: 1796477856
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796477685
+    2: 25200
+    3: 0
+  }
+  5: 37
+}
+2: "6C484E04-B7B6-4305-9E97-CD0700359848"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    3 {
+      1: "6b0e3858dc7bbb540b1aaec0"
+    }
+    6: "TRITargetingTask"
+    11: "400000003"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "21DEB66E-9A6B-469F-BB23-EB8AABBAFD03"
+  3 {
+    1: 1796480469
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796480256
+    2: 25200
+    3: 0
+  }
+  5: 1
+}
+2: "61868B67-97D0-4DA6-8966-C4B8C04AA055"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    4 {
+      1: "5fb4245a1bbfe8005e33a1e1"
+      2: "empty"
+      4: "635c675bc8a2104545a56d45"
+    }
+    6: "TRIFetchFactorPackSetTask"
+    11: "240000021"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "21DEB66E-9A6B-469F-BB23-EB8AABBAFD03"
+  3 {
+    1: 1796480471
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796480256
+    2: 25200
+    3: 0
+  }
+  5: 2
+}
+2: "218A6636-77E0-4BCD-B69E-3D4243934944"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    4 {
+      1: "648cada15dbc71671bb3aa1b"
+      2: "ea0ca16e-8dd9-43cf-b655-2c4c61196501"
+      4: "65aaec0c0263a721d8d07ebd"
+      5: 1
+    }
+    6: "TRIFetchFactorPackSetTask"
+    11: "240000116"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "7883484C-E64B-4509-A9F0-A3D60F646AE0"
+  3 {
+    1: 1796544917
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796544859
+    2: 25200
+    3: 0
+  }
+  5: 1
+}
+2: "F3C02F50-B53C-467B-B734-0BBEF2A569CC"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    6: "TRIScheduleFetchExperimentNotificationsTask"
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "7883484C-E64B-4509-A9F0-A3D60F646AE0"
+  3 {
+    1: 1796544918
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796544859
+    2: 25200
+    3: 0
+  }
+  5: 2
+}
+2: "6F2DCE92-D0DE-44DF-802D-D2A43BB65905"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  6 {
+    6: "TRIRetargetAllTask"
+  }
+}
+
+Message Group: com.apple.Trial-com.apple.triald
+Message Name: TRILogEvent
+Message Type: 984eb588
+Message Body:
+1 {
+  1: 1
+  2: "7883484C-E64B-4509-A9F0-A3D60F646AE0"
+  3 {
+    1: 1796544924
+    2: 25200
+    3: 0
+  }
+  4 {
+    1: 1796544859
+    2: 25200
+    3: 0
+  }
+  5: 3
+}
+2: "51D7BC8D-32CA-4B11-AF40-C512C22FECD5"
+10 {
+  1 {
+    1: "58CFE199-3150-D562-B36F-6957A344ED59"
+  }
+  3 {
+    1: "iPhone"
+    4: "TrialXP-429.20.2"
+    5: "22H390"
+    9: "en-ID"
+    10: 5
+    11: "id"
+    12: "com.apple.Telkomsel_id"
+    13: 0
+    14: "h11"
+  }
+  5 {
+    1: "task_status"
+    3: 2
+  }
+  5 {
+    1: "allows_cellular_download"
+    3: 1
+  }
+  6 {
+    6: "TRIFetchExperimentsTask"
+    15 {
+      1: 2
+      2: 1
+    }
+  }
+}

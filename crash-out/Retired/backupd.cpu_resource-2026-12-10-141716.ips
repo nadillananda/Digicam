@@ -1,0 +1,400 @@
+{"duration_ms":"117680","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"7D47988D-F228-3976-93A9-94FA74D9532F","is_first_party":0,"incident_id":"D218FF12-4D43-4658-B6DB-3131CB865D91","timestamp":"2026-12-10 14:17:16.00 +0700","app_name":"backupd","name":"backupd"}
+Date/Time:        2026-12-10 14:15:09.346 +0700
+End time:         2026-12-10 14:17:07.026 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: D218FF12-4D43-4658-B6DB-3131CB865D91
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          backupd
+Path:             /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+Resource Coalition: "com.apple.backupd"(435)
+On Behalf Of:     5 samples backupd [67088] (5 samples originated by backupd [67088])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              67088
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 118 seconds (76% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     118s
+Duration:         117.68s
+Duration Sampled: 82.81s (event starts 22.47s before samples, event ends 12.40s after samples)
+Steps:            10
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 6.69% (327.25 MB / 4895.27 MB)
+
+Time Since Boot:  1424719s
+Time Awake Since Boot: 690520s
+Time Since Wake:  218s
+
+Total CPU Time:   42.550s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  8647.91 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 67.58% (13516/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        id_ID QWERTY;ml=3, en_US QWERTY;ml=1
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  5  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  5  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+  5  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+  5  ??? (libdispatch.dylib + 81700) [0x18b8daf24]
+  5  ??? (libdispatch.dylib + 229140) [0x18b8fef14]
+  5  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  5  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+  5  ??? (backupd + 868884) [0x1046f0214]
+  5  ??? (backupd + 626144) [0x1046b4de0]
+  5  ??? (backupd + 537256) [0x10469f2a8]
+  5  ??? (backupd + 541540) [0x1046a0364]
+  3  ??? (backupd + 541504) [0x1046a0340]
+  3  ??? (backupd + 539480) [0x10469fb58]
+  3  ??? (backupd + 651884) [0x1046bb26c]
+  3  ??? (backupd + 649556) [0x1046ba954]
+  3  ??? (backupd + 643272) [0x1046b90c8]
+  3  ??? (backupd + 638584) [0x1046b7e78]
+  3  ??? (backupd + 914636) [0x1046fb4cc]
+  3  ??? (backupd + 904504) [0x1046f8d38]
+  3  ??? (backupd + 903704) [0x1046f8a18]
+  3  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+  3  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  3  ??? (backupd + 904920) [0x1046f8ed8]
+  3  ??? (backupd + 915028) [0x1046fb654]
+  3  ??? (Foundation + 81248) [0x1825afd60]
+  3  ??? (CoreFoundation + 15928) [0x183924e38]
+  2  ??? (CoreFoundation + 14340) [0x183924804]
+  1  ??? (libsystem_platform.dylib + 2836) [0x20e92cb14]
+
+
+Powerstats for:   backupd [67088] [unique pid 166967]
+UUID:             7D47988D-F228-3976-93A9-94FA74D9532F
+Path:             /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+Resource Coalition: 5 samples "com.apple.backupd"(435)
+On Behalf Of:     5 samples backupd [67088] (5 samples originated by backupd [67088])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        8848 KB -> 10.23 MB (+1632 KB)
+Pageins:          81 pages
+Start time:       2026-12-10 14:15:31.814 +0700
+End time:         2026-12-10 14:16:27.746 +0700
+Num samples:      5 (50%)
+Num threads:      1
+Primary state:    5 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    5 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 5 samples on AC
+  5  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    5  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+      5  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+        5  ??? (libdispatch.dylib + 81700) [0x18b8daf24]
+          5  ??? (libdispatch.dylib + 229140) [0x18b8fef14]
+            5  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+              5  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                5  ??? (backupd + 868884) [0x1046f0214]
+                  5  ??? (backupd + 626144) [0x1046b4de0]
+                    5  ??? (backupd + 537256) [0x10469f2a8]
+                      5  ??? (backupd + 541540) [0x1046a0364]
+                        3  ??? (backupd + 541504) [0x1046a0340]
+                          3  ??? (backupd + 539480) [0x10469fb58]
+                            3  ??? (backupd + 651884) [0x1046bb26c]
+                              3  ??? (backupd + 649556) [0x1046ba954]
+                                3  ??? (backupd + 643272) [0x1046b90c8]
+                                  3  ??? (backupd + 638584) [0x1046b7e78]
+                                    3  ??? (backupd + 914636) [0x1046fb4cc]
+                                      3  ??? (backupd + 904504) [0x1046f8d38]
+                                        3  ??? (backupd + 903704) [0x1046f8a18]
+                                          3  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                            3  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                              3  ??? (backupd + 904920) [0x1046f8ed8]
+                                                3  ??? (backupd + 915028) [0x1046fb654]
+                                                  3  ??? (Foundation + 81248) [0x1825afd60]
+                                                    3  ??? (CoreFoundation + 15928) [0x183924e38]
+                                                      2  ??? (CoreFoundation + 14340) [0x183924804]
+                                                        1  ??? (libsystem_platform.dylib + 2836) [0x20e92cb14]
+                                                          1  <on behalf of backupd [67088] (originated by backupd [67088])>
+                                                        1  ??? (CoreFoundation + 36328) [0x183929de8]
+                                                          1  ??? (CoreFoundation + 120840) [0x18393e808]
+                                                            1  <on behalf of backupd [67088] (originated by backupd [67088])>
+                                                      1  ??? (CoreFoundation + 14248) [0x1839247a8]
+                                                        1  ??? (CoreFoundation + 14540) [0x1839248cc]
+                                                          1  ??? (CoreFoundation + 14980) [0x183924a84]
+                                                            1  <on behalf of backupd [67088] (originated by backupd [67088])>
+                        2  ??? (backupd + 541540) [0x1046a0364]
+                          2  ??? (backupd + 541540) [0x1046a0364]
+                            2  ??? (backupd + 541540) [0x1046a0364]
+                              2  ??? (backupd + 541504) [0x1046a0340]
+                                2  ??? (backupd + 539480) [0x10469fb58]
+                                  2  ??? (backupd + 651884) [0x1046bb26c]
+                                    2  ??? (backupd + 566356) [0x1046a6454]
+                                      2  ??? (backupd + 2138248) [0x104826088]
+                                        2  ??? (backupd + 2139176) [0x104826428]
+                                          2  ??? (backupd + 2140124) [0x1048267dc]
+                                            2  ??? (backupd + 2008112) [0x104806430]
+                                              2  ??? (backupd + 2010548) [0x104806db4]
+                                                2  ??? (backupd + 2017680) [0x104808990]
+                                                  2  ??? (backupd + 2018104) [0x104808b38]
+                                                    2  ??? (backupd + 2027448) [0x10480afb8]
+                                                      1  ??? (backupd + 2029728) [0x10480b8a0]
+                                                        1  ??? (backupd + 2037384) [0x10480d688]
+                                                          1  ??? (backupd + 2142184) [0x104826fe8]
+                                                            1  ??? (backupd + 2148836) [0x1048289e4]
+                                                              1  ??? (backupd + 2410060) [0x10486864c]
+                                                                1  ??? (backupd + 2300476) [0x10484da3c]
+                                                                  1  ??? (libprequelite.dylib + 36120) [0x1de3dcd18]
+                                                                    1  ??? (libxpc.dylib + 159560) [0x20ea48f48]
+                                                                      1  ??? (dyld + 4700) [0x1aaddf25c]
+                                                                        1  ??? (dyld + 10632) [0x1aade0988]
+                                                                          1  ??? (dyld + 10860) [0x1aade0a6c]
+                                                                            1  ??? (dyld + 9036) [0x1aade034c]
+                                                                              1  <on behalf of backupd [67088] (originated by backupd [67088])>
+                                                      1  ??? (backupd + 2029260) [0x10480b6cc]
+                                                        1  ??? (backupd + 508780) [0x10469836c]
+                                                          1  ??? (backupd + 2031028) [0x10480bdb4]
+                                                            1  ??? (MobileBackup + 42056) [0x1df07b448]
+                                                              1  ??? (CoreFoundation + 499844) [0x18399b084]
+                                                                1  ??? (CoreFoundation + 44652) [0x18392be6c]
+                                                                  1  ??? (CoreFoundation + 42156) [0x18392b4ac]
+                                                                    1  <on behalf of backupd [67088] (originated by backupd [67088])>
+
+  Binary Images:
+           0x10461c000 -                ???  backupd                  <7D47988D-F228-3976-93A9-94FA74D9532F>  /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+           0x18259c000 -        0x1832100df  Foundation               <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation           <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib        <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1aadde000 -        0x1aae7887b  dyld                     <3B2B51CF-0657-3DA4-8C1F-211B13A55465>  /usr/lib/dyld
+           0x1de3d4000 -        0x1de3e8ebf  libprequelite.dylib      <802E45CE-4BD6-3509-8A52-A7A67B3F8CDE>  /usr/lib/libprequelite.dylib
+           0x1df071000 -        0x1df0c4a7f  MobileBackup             <0FADB57C-4AA9-3332-8217-D75B39146A7C>  /System/Library/PrivateFrameworks/MobileBackup.framework/MobileBackup
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib  <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib             <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+
+
+Powerstats for:   kernel_task
+UUID:             CE9A111E-EB70-35E0-9263-12D622143384
+Version:          Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020
+Resource Coalition: 1 sample 1
+Architecture:     arm64
+Start time:       2026-12-10 14:15:48.826 +0700
+End time:         2026-12-10 14:15:48.826 +0700
+Num samples:      1 (10%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    1 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+ *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7277680) [0xfffffff0084f8c70]
+   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7275200) [0xfffffff0084f82c0]
+     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7317560) [0xfffffff008502838]
+       *1  ??? (AppleT8020CLPCv3 + 223528) [0xfffffff0093fed18]
+         *1  ??? (AppleT8020CLPCv3 + 211044) [0xfffffff0093fbc54]
+           *1  ??? (AppleT8020CLPCv3 + 216464) [0xfffffff0093fd180]
+             *1  ??? (AppleT8020CLPCv3 + 218728) [0xfffffff0093fda58]
+               *1  ??? (AppleH11ANEInterface + 207244) [0xfffffff008c477ec]
+                 *1  ??? (AppleH11ANEInterface + 198136) [0xfffffff008c45458]
+
+  Binary Images:
+   *0xfffffff007e08000 - 0xfffffff0085f3fff  ??? (24.6.0)                                    <CE9A111E-EB70-35E0-9263-12D622143384>__TEXT_EXEC
+   *0xfffffff008c14e60 - 0xfffffff008cbce33  com.apple.driver.AppleH11ANEInterface (8.600.6) <97059028-47BB-30C0-850B-E0036A1D5DA4>__TEXT_EXEC  /System/Library/Extensions/AppleH11ANEInterface.kext/AppleH11ANEInterface
+   *0xfffffff0093c83f0 - 0xfffffff0094108db  com.apple.driver.AppleT8020CLPCv3 (1)           <E93F210A-EB60-38A2-956B-294034E342CF>__TEXT_EXEC  /System/Library/Extensions/AppleT8020CLPCv3.kext/AppleT8020CLPCv3
+
+
+Powerstats for:   networkserviceproxy
+UUID:             004A30F3-9A75-39EB-A717-0DD3AA338E00
+Path:             /usr/libexec/networkserviceproxy
+Resource Coalition: 1 sample "com.apple.networkserviceproxy"(289)
+Architecture:     arm64e
+Start time:       2026-12-10 14:16:10.456 +0700
+End time:         2026-12-10 14:16:10.456 +0700
+Num samples:      1 (10%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    1 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (networkserviceproxy + 291312) [0x1044c71f0]
+                    1  ??? (networkserviceproxy + 133828) [0x1044a0ac4]
+                      1  ??? (networkserviceproxy + 247716) [0x1044bc7a4]
+                        1  ??? (networkserviceproxy + 39636) [0x104489ad4]
+                          1  ??? (networkserviceproxy + 40392) [0x104489dc8]
+                            1  ??? (Foundation + 390768) [0x1825fb670]
+                              1  ??? (Foundation + 168872) [0x1825c53a8]
+                                1  ??? (Foundation + 389144) [0x1825fb018]
+                                  1  ??? (Foundation + 390768) [0x1825fb670]
+                                    1  ??? (networkserviceproxy + 44168) [0x10448ac88]
+                                      1  ??? (Foundation + 389848) [0x1825fb2d8]
+                                        1  ??? (CoreFoundation + 85608) [0x183935e68]
+
+  Binary Images:
+           0x104480000 -                ???  networkserviceproxy     <004A30F3-9A75-39EB-A717-0DD3AA338E00>  /usr/libexec/networkserviceproxy
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   PerfPowerServices
+UUID:             54776368-9487-37FF-AA6B-7C0EF31841A0
+Path:             /usr/libexec/PerfPowerServices
+Resource Coalition: 1 sample "com.apple.PerfPowerServices"(113)
+Architecture:     arm64e
+Start time:       2026-12-10 14:16:17.012 +0700
+End time:         2026-12-10 14:16:17.012 +0700
+Num samples:      1 (10%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    1 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (PowerlogCore + 89064) [0x1bd6afbe8]
+                    1  ??? (PowerlogCore + 132100) [0x1bd6ba404]
+                      1  ??? (PowerlogCore + 132696) [0x1bd6ba658]
+                        1  ??? (PowerlogCore + 134168) [0x1bd6bac18]
+                          1  ??? (PowerlogCore + 103096) [0x1bd6b32b8]
+                            1  ??? (PowerlogCore + 99740) [0x1bd6b259c]
+                              1  ??? (PowerlogCore + 28220) [0x1bd6a0e3c]
+                                1  ??? (libdispatch.dylib + 71132) [0x18b8d85dc]
+                                  1  ??? (libdispatch.dylib + 72524) [0x18b8d8b4c]
+                                    1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                      1  ??? (PowerlogCore + 104268) [0x1bd6b374c]
+                                        1  ??? (PowerlogCore + 104836) [0x1bd6b3984]
+                                          1  ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+                                            1  ??? (libsqlite3.dylib + 193708) [0x1b28584ac]
+                                              1  ??? (libsqlite3.dylib + 262984) [0x1b2869348]
+
+  Binary Images:
+           0x102330000 -                ???  PerfPowerServices       <54776368-9487-37FF-AA6B-7C0EF31841A0>  /usr/libexec/PerfPowerServices
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1b2829000 -        0x1b29a9683  libsqlite3.dylib        <662E6C63-0D76-377F-B339-B04AA884117C>  /usr/lib/libsqlite3.dylib
+           0x1bd69a000 -        0x1bd7ebc9f  PowerlogCore            <0010B2EE-7C53-3A19-9192-CA718A664A53>  /System/Library/PrivateFrameworks/PowerlogCore.framework/PowerlogCore
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   symptomsd
+UUID:             AA0D4775-11A7-34C7-86AF-8C1D80E1F313
+Path:             /usr/libexec/symptomsd
+Resource Coalition: 1 sample "com.apple.symptomsd"(287)
+On Behalf Of:     1 sample wifid [45735] (1 sample originated by wifid [45735])
+Architecture:     arm64e
+Start time:       2026-12-10 14:16:50.486 +0700
+End time:         2026-12-10 14:16:50.486 +0700
+Num samples:      1 (10%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    1 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (SymptomEvaluator + 17908) [0x1d4eab5f4]
+                    1  ??? (SymptomEvaluator + 18120) [0x1d4eab6c8]
+                      1  ??? (CoreWiFi + 29952) [0x1b681b500]
+                        1  ??? (CoreWiFi + 23900) [0x1b6819d5c]
+                          1  ??? (CoreWiFi + 27032) [0x1b681a998]
+                            1  ??? (CoreWiFi + 27188) [0x1b681aa34]
+                              1  ??? (Foundation + 2645672) [0x182821ea8]
+                                1  ??? (Foundation + 123724) [0x1825ba34c]
+                                  1  ??? (Foundation + 123608) [0x1825ba2d8]
+                                    1  ??? (libsystem_c.dylib + 44548) [0x18b917e04]
+                                      1  ??? (libcorecrypto.dylib + 36712) [0x20e93cf68]
+                                        1  ??? (libcorecrypto.dylib + 48532) [0x20e93fd94]
+                                          1  ??? (libcorecrypto.dylib + 36644) [0x20e93cf24]
+                                            1  ??? (libcorecrypto.dylib + 37316) [0x20e93d1c4]
+                                              1  ??? (libcorecrypto.dylib + 50544) [0x20e940570]
+                                                1  <on behalf of wifid [45735] (originated by wifid [45735])>
+
+  Binary Images:
+           0x100414000 -                ???  symptomsd               <AA0D4775-11A7-34C7-86AF-8C1D80E1F313>  /usr/libexec/symptomsd
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18b90d000 -        0x18b98c7cb  libsystem_c.dylib       <902F559D-CE00-33C0-8DE1-86E302A2CBEE>  /usr/lib/system/libsystem_c.dylib
+           0x1b6814000 -        0x1b69908df  CoreWiFi                <49CF6936-61CF-3178-84F8-4EA588A3D53E>  /System/Library/PrivateFrameworks/CoreWiFi.framework/CoreWiFi
+           0x1d4ea7000 -        0x1d522bc9f  SymptomEvaluator        <4DD400D3-9C07-381A-BBB7-A2ED6F63F77E>  /System/Library/PrivateFrameworks/Symptoms.framework/Frameworks/SymptomEvaluator.framework/SymptomEvaluator
+           0x20e934000 -        0x20e9d23f7  libcorecrypto.dylib     <131C8EE3-345C-37C4-9803-0763790BBE71>  /usr/lib/system/libcorecrypto.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   wifid
+UUID:             7531EEA4-FC05-3358-AA5E-81D6FA79F772
+Path:             /usr/sbin/wifid
+Resource Coalition: 1 sample "com.apple.wifid"(43)
+On Behalf Of:     1 sample UNKNOWN [45] (1 sample originated by UNKNOWN [45])
+Architecture:     arm64e
+Start time:       2026-12-10 14:16:54.626 +0700
+End time:         2026-12-10 14:16:54.626 +0700
+Num samples:      1 (10%)
+Primary state:    1 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    1 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 1 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              1  ??? (libdispatch.dylib + 125852) [0x18b8e5b9c]
+                1  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+                  1  ??? (libdispatch.dylib + 122424) [0x18b8e4e38]
+                    1  ??? (libdispatch.dylib + 112076) [0x18b8e25cc]
+                      1  ??? (wifid + 106876) [0x10272617c]
+                        1  ??? (libdispatch.dylib + 130040) [0x18b8e6bf8]
+                          1  ??? (wifid + 1209284) [0x1028333c4]
+                            1  ??? (wifid + 1576104) [0x10288cca8]
+                              1  ??? (wifid + 526144) [0x10278c740]
+                                1  ??? (wifid + 1398304) [0x102861620]
+                                  1  ??? (wifid + 1391604) [0x10285fbf4]
+                                    1  ??? (wifid + 454248) [0x10277ae68]
+                                      1  ??? (CoreFoundation + 65388) [0x183930f6c]
+                                        1  ??? (CoreFoundation + 65584) [0x183931030]
+                                          1  ??? (CoreFoundation + 67120) [0x183931630]
+                                            1  ??? (wifid + 777704) [0x1027c9de8]
+                                              1  ??? (wifid + 783444) [0x1027cb454]
+                                                1  ??? (wifid + 162168) [0x102733978]
+                                                  1  ??? (CoreWiFi + 145468) [0x1b683783c]
+                                                    1  ??? (Foundation + 8852) [0x18259e294]
+                                                      1  ??? (CoreFoundation + 15928) [0x183924e38]
+                                                        1  ??? (CoreFoundation + 14324) [0x1839247f4]
+                                                          1  ??? (CoreFoundation + 26068) [0x1839275d4]
+                                                            1  ??? (libsystem_c.dylib + 17384) [0x18b9113e8]
+                                                              1  ??? (libsystem_c.dylib + 17608) [0x18b9114c8]
+                                                                1  ??? (libsystem_c.dylib + 11092) [0x18b90fb54]
+                                                                  1  <on behalf of UNKNOWN [45] (originated by UNKNOWN [45])>
+
+  Binary Images:
+           0x10270c000 -                ???  wifid                   <7531EEA4-FC05-3358-AA5E-81D6FA79F772>  /usr/sbin/wifid
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18b90d000 -        0x18b98c7cb  libsystem_c.dylib       <902F559D-CE00-33C0-8DE1-86E302A2CBEE>  /usr/lib/system/libsystem_c.dylib
+           0x1b6814000 -        0x1b69908df  CoreWiFi                <49CF6936-61CF-3178-84F8-4EA588A3D53E>  /System/Library/PrivateFrameworks/CoreWiFi.framework/CoreWiFi
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib

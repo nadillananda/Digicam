@@ -1,0 +1,636 @@
+{"duration_ms":"146118","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"7D47988D-F228-3976-93A9-94FA74D9532F","is_first_party":0,"incident_id":"86F6B868-F00E-45F7-8724-8AE4EF8EC0A5","timestamp":"2026-12-07 10:37:49.00 +0700","app_name":"backupd","name":"backupd"}
+Date/Time:        2026-12-07 10:35:14.302 +0700
+End time:         2026-12-07 10:37:40.420 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 86F6B868-F00E-45F7-8724-8AE4EF8EC0A5
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          backupd
+Path:             /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+Resource Coalition: "com.apple.backupd"(435)
+On Behalf Of:     4 samples backupd [30196] (4 samples originated by backupd [30196])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              30196
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 146 seconds (62% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     146s
+Duration:         146.12s
+Duration Sampled: 133.10s (event starts 0.79s before samples, event ends 12.22s after samples)
+Steps:            28
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 5.86% (286.97 MB / 4895.27 MB)
+
+Time Since Boot:  1152306s
+Time Awake Since Boot: 548114s
+Time Since Wake:  71s
+
+Total CPU Time:   162.390s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  9374.50 MB/119.15 GB, low space threshold 150 MB
+Low Power Mode:   Enabled
+Vnodes Available: 67.45% (13490/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        id_ID QWERTY;ml=3, en_US QWERTY;ml=1
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  6  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  4  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+  4  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+  4  ??? (libdispatch.dylib + 81700) [0x18b8daf24]
+  4  ??? (libdispatch.dylib + 229140) [0x18b8fef14]
+  4  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  4  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+  4  ??? (backupd + 868884) [0x1001d8214]
+  4  ??? (backupd + 626144) [0x10019cde0]
+  4  ??? (backupd + 537256) [0x1001872a8]
+  4  ??? (backupd + 541540) [0x100188364]
+  2  ??? (backupd + 541540) [0x100188364]
+  2  ??? (backupd + 541540) [0x100188364]
+  2  ??? (backupd + 541540) [0x100188364]
+  2  ??? (backupd + 541504) [0x100188340]
+  2  ??? (backupd + 539480) [0x100187b58]
+  2  ??? (backupd + 651884) [0x1001a326c]
+  2  ??? (backupd + 566356) [0x10018e454]
+  2  ??? (backupd + 2138248) [0x10030e088]
+  2  ??? (backupd + 2139176) [0x10030e428]
+  2  ??? (backupd + 2140124) [0x10030e7dc]
+  2  ??? (backupd + 2008112) [0x1002ee430]
+  2  ??? (backupd + 2010548) [0x1002eedb4]
+  2  ??? (backupd + 2017680) [0x1002f0990]
+  2  ??? (backupd + 2018104) [0x1002f0b38]
+  2  ??? (backupd + 2027448) [0x1002f2fb8]
+  2  ??? (backupd + 2029728) [0x1002f38a0]
+  2  ??? (backupd + 2037384) [0x1002f5688]
+  2  ??? (backupd + 2142184) [0x10030efe8]
+  2  ??? (backupd + 2148836) [0x1003109e4]
+  2  ??? (backupd + 2410060) [0x10035064c]
+  2  ??? (backupd + 2300476) [0x100335a3c]
+  2  ??? (libprequelite.dylib + 35484) [0x1de3dca9c]
+  2  ??? (backupd + 2300660) [0x100335af4]
+  2  ??? (backupd + 2410280) [0x100350728]
+  2  ??? (backupd + 2408744) [0x100350128]
+  2  ??? (libprequelite.dylib + 44184) [0x1de3dec98]
+  2  ??? (libprequelite.dylib + 18368) [0x1de3d87c0]
+  1  ??? (libprequelite.dylib + 15600) [0x1de3d7cf0]
+  1  ??? (libprequelite.dylib + 52236) [0x1de3e0c0c]
+  1  ??? (libsqlite3.dylib + 32196) [0x1b2830dc4]
+  1  ??? (libsqlite3.dylib + 33008) [0x1b28310f0]
+  1  ??? (libsqlite3.dylib + 35300) [0x1b28319e4]
+  1  ??? (libsqlite3.dylib + 43180) [0x1b28338ac]
+  1  ??? (libsqlite3.dylib + 109808) [0x1b2843cf0]
+  1  ??? (libsqlite3.dylib + 819692) [0x1b28f11ec]
+  1  ??? (libsqlite3.dylib + 11900) [0x1b282be7c]
+
+
+Powerstats for:   backupd [30196] [unique pid 130079]
+UUID:             7D47988D-F228-3976-93A9-94FA74D9532F
+Path:             /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+Resource Coalition: 6 samples "com.apple.backupd"(435)
+On Behalf Of:     4 samples backupd [30196] (4 samples originated by backupd [30196])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        7328 KB -> 8928 KB (+1600 KB)
+Pageins:          144 pages
+Start time:       2026-12-07 10:35:37.338 +0700
+End time:         2026-12-07 10:36:44.017 +0700
+Num samples:      6 (21%)
+Num threads:      2
+Primary state:    6 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    6 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 6 samples on AC
+  6  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    4  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+      4  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+        4  ??? (libdispatch.dylib + 81700) [0x18b8daf24]
+          4  ??? (libdispatch.dylib + 229140) [0x18b8fef14]
+            4  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+              4  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                4  ??? (backupd + 868884) [0x1001d8214]
+                  4  ??? (backupd + 626144) [0x10019cde0]
+                    4  ??? (backupd + 537256) [0x1001872a8]
+                      4  ??? (backupd + 541540) [0x100188364]
+                        2  ??? (backupd + 541540) [0x100188364]
+                          2  ??? (backupd + 541540) [0x100188364]
+                            2  ??? (backupd + 541540) [0x100188364]
+                              2  ??? (backupd + 541504) [0x100188340]
+                                2  ??? (backupd + 539480) [0x100187b58]
+                                  2  ??? (backupd + 651884) [0x1001a326c]
+                                    2  ??? (backupd + 566356) [0x10018e454]
+                                      2  ??? (backupd + 2138248) [0x10030e088]
+                                        2  ??? (backupd + 2139176) [0x10030e428]
+                                          2  ??? (backupd + 2140124) [0x10030e7dc]
+                                            2  ??? (backupd + 2008112) [0x1002ee430]
+                                              2  ??? (backupd + 2010548) [0x1002eedb4]
+                                                2  ??? (backupd + 2017680) [0x1002f0990]
+                                                  2  ??? (backupd + 2018104) [0x1002f0b38]
+                                                    2  ??? (backupd + 2027448) [0x1002f2fb8]
+                                                      2  ??? (backupd + 2029728) [0x1002f38a0]
+                                                        2  ??? (backupd + 2037384) [0x1002f5688]
+                                                          2  ??? (backupd + 2142184) [0x10030efe8]
+                                                            2  ??? (backupd + 2148836) [0x1003109e4]
+                                                              2  ??? (backupd + 2410060) [0x10035064c]
+                                                                2  ??? (backupd + 2300476) [0x100335a3c]
+                                                                  2  ??? (libprequelite.dylib + 35484) [0x1de3dca9c]
+                                                                    2  ??? (backupd + 2300660) [0x100335af4]
+                                                                      2  ??? (backupd + 2410280) [0x100350728]
+                                                                        2  ??? (backupd + 2408744) [0x100350128]
+                                                                          2  ??? (libprequelite.dylib + 44184) [0x1de3dec98]
+                                                                            2  ??? (libprequelite.dylib + 18368) [0x1de3d87c0]
+                                                                              1  ??? (libprequelite.dylib + 15600) [0x1de3d7cf0]
+                                                                                1  ??? (libprequelite.dylib + 52236) [0x1de3e0c0c]
+                                                                                  1  ??? (libsqlite3.dylib + 32196) [0x1b2830dc4]
+                                                                                    1  ??? (libsqlite3.dylib + 33008) [0x1b28310f0]
+                                                                                      1  ??? (libsqlite3.dylib + 35300) [0x1b28319e4]
+                                                                                        1  ??? (libsqlite3.dylib + 43180) [0x1b28338ac]
+                                                                                          1  ??? (libsqlite3.dylib + 109808) [0x1b2843cf0]
+                                                                                            1  ??? (libsqlite3.dylib + 819692) [0x1b28f11ec]
+                                                                                              1  ??? (libsqlite3.dylib + 11900) [0x1b282be7c]
+                                                                                                1  <on behalf of backupd [30196] (originated by backupd [30196])>
+                                                                              1  ??? (libprequelite.dylib + 15164) [0x1de3d7b3c]
+                                                                                1  ??? (libprequelite.dylib + 13092) [0x1de3d7324]
+                                                                                  1  ??? (libobjc.A.dylib + 68428) [0x180eb4b4c]
+                                                                                    1  ??? (libobjc.A.dylib + 68740) [0x180eb4c84]
+                                                                                      1  ??? (libobjc.A.dylib + 69240) [0x180eb4e78]
+                                                                                        1  ??? (libsystem_platform.dylib + 27296) [0x20e932aa0]
+                                                                                          1  <on behalf of backupd [30196] (originated by backupd [30196])>
+                        2  ??? (backupd + 541504) [0x100188340]
+                          2  ??? (backupd + 539480) [0x100187b58]
+                            2  ??? (backupd + 651884) [0x1001a326c]
+                              2  ??? (backupd + 649556) [0x1001a2954]
+                                2  ??? (backupd + 643272) [0x1001a10c8]
+                                  2  ??? (backupd + 638584) [0x10019fe78]
+                                    2  ??? (backupd + 914636) [0x1001e34cc]
+                                      2  ??? (backupd + 904504) [0x1001e0d38]
+                                        2  ??? (backupd + 903704) [0x1001e0a18]
+                                          2  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                            2  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                              1  ??? (backupd + 904968) [0x1001e0f08]
+                                                1  ??? (libprequelite.dylib + 46796) [0x1de3df6cc]
+                                                  1  ??? (libprequelite.dylib + 48016) [0x1de3dfb90]
+                                                    1  ??? (libprequelite.dylib + 9336) [0x1de3d6478]
+                                                      1  ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+                                                        1  ??? (libsqlite3.dylib + 181492) [0x1b28554f4]
+                                                          1  ??? (libsqlite3.dylib + 1483260) [0x1b29931fc]
+                                                            1  <on behalf of backupd [30196] (originated by backupd [30196])>
+                                              1  ??? (backupd + 904920) [0x1001e0ed8]
+                                                1  ??? (backupd + 915028) [0x1001e3654]
+                                                  1  ??? (Foundation + 81248) [0x1825afd60]
+                                                    1  ??? (CoreFoundation + 15928) [0x183924e38]
+                                                      1  ??? (CoreFoundation + 14340) [0x183924804]
+                                                        1  ??? (CoreFoundation + 36328) [0x183929de8]
+                                                          1  ??? (CoreFoundation + 120840) [0x18393e808]
+                                                            1  <on behalf of backupd [30196] (originated by backupd [30196])>
+    2  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      2  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        2  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          2  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            2  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              2  ??? (libdispatch.dylib + 98336) [0x18b8df020]
+                2  ??? (libdispatch.dylib + 103240) [0x18b8e0348]
+                  2  ??? (libdispatch.dylib + 25952) [0x18b8cd560]
+                    2  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                      2  ??? (CoreServices + 372812) [0x18373504c]
+                        2  ??? (CoreServices + 373320) [0x183735248]
+                          2  ??? (CoreServices + 373116) [0x18373517c]
+                            1  ??? (CoreServices + 377064) [0x1837360e8]
+                              1  ??? (backupd + 2876708) [0x1003c2524]
+                                1  ??? (backupd + 2153660) [0x100311cbc]
+                                  1  ??? (backupd + 2153840) [0x100311d70]
+                                    1  ??? (Foundation + 424996) [0x182603c24]
+                                      1  ??? (CoreFoundation + 112492) [0x18393c76c]
+                                        1  ??? (CoreFoundation + 88444) [0x18393697c]
+                            1  ??? (CoreServices + 376768) [0x183735fc0]
+                              1  ??? (CoreFoundation + 83072) [0x183935480]
+                                1  ??? (CoreFoundation + 114792) [0x18393d068]
+
+  Binary Images:
+           0x100104000 -                ???  backupd                  <7D47988D-F228-3976-93A9-94FA74D9532F>  /System/Library/PrivateFrameworks/MobileBackup.framework/backupd
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib          <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x18259c000 -        0x1832100df  Foundation               <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x1836da000 -        0x18392037f  CoreServices             <8CA6B390-0926-3705-A857-609913AA9155>  /System/Library/Frameworks/CoreServices.framework/CoreServices
+           0x183921000 -        0x183e9efff  CoreFoundation           <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib        <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1b2829000 -        0x1b29a9683  libsqlite3.dylib         <662E6C63-0D76-377F-B339-B04AA884117C>  /usr/lib/libsqlite3.dylib
+           0x1de3d4000 -        0x1de3e8ebf  libprequelite.dylib      <802E45CE-4BD6-3509-8A52-A7A67B3F8CDE>  /usr/lib/libprequelite.dylib
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib  <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   ospredictiond
+UUID:             605C9018-5679-30B1-8533-E41DD9D4297B
+Path:             /usr/libexec/ospredictiond
+Resource Coalition: 9 samples "com.apple.ospredictiond"(782)
+On Behalf Of:     9 samples UNKNOWN [33] (9 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Start time:       2026-12-07 10:35:16.252 +0700
+End time:         2026-12-07 10:37:17.661 +0700
+Num samples:      9 (32%)
+Primary state:    9 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    9 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 9 samples on AC
+  9  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    9  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      9  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        9  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          9  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            9  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              9  ??? (libdispatch.dylib + 128404) [0x18b8e6594]
+                9  ??? (libdispatch.dylib + 112052) [0x18b8e25b4]
+                  9  ??? (libxpc.dylib + 74320) [0x20ea34250]
+                    9  ??? (libxpc.dylib + 129884) [0x20ea41b5c]
+                      9  ??? (libxpc.dylib + 219396) [0x20ea57904]
+                        9  ??? (libxpc.dylib + 219740) [0x20ea57a5c]
+                          9  ??? (libxpc.dylib + 218316) [0x20ea574cc]
+                            9  ??? (ospredictiond + 15628) [0x10291fd0c]
+                              8  ??? (ospredictiond + 13996) [0x10291f6ac]
+                                8  ??? (ospredictiond + 82120) [0x1029300c8]
+                                  8  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                    8  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                      7  ??? (ospredictiond + 83280) [0x102930550]
+                                        7  ??? (ospredictiond + 33044) [0x102924114]
+                                          4  ??? (ospredictiond + 33824) [0x102924420]
+                                            4  ??? (ospredictiond + 193980) [0x10294b5bc]
+                                              4  ??? (Foundation + 172576) [0x1825c6220]
+                                                4  ??? (Foundation + 172160) [0x1825c6080]
+                                                  4  ??? (Foundation + 363524) [0x1825f4c04]
+                                                    4  ??? (Foundation + 358076) [0x1825f36bc]
+                                                      2  ??? (Foundation + 358996) [0x1825f3a54]
+                                                        2  ??? (Foundation + 363052) [0x1825f4a2c]
+                                                          1  ??? (Foundation + 328268) [0x1825ec24c]
+                                                            1  ??? (CoreFoundation + 464772) [0x183992784]
+                                                              1  ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                                1  ??? (CoreFoundation + 464908) [0x18399280c]
+                                                                  1  ??? (CoreFoundation + 229040) [0x183958eb0]
+                                                                    1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                          1  ??? (Foundation + 328128) [0x1825ec1c0]
+                                                            1  ??? (libsystem_c.dylib + 492556) [0x18b98540c]
+                                                              1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                      2  ??? (Foundation + 358612) [0x1825f38d4]
+                                                        1  ??? (Foundation + 362444) [0x1825f47cc]
+                                                          1  ??? (CoreFoundation + 464772) [0x183992784]
+                                                            1  ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                              1  ??? (CoreFoundation + 464908) [0x18399280c]
+                                                                1  ??? (CoreFoundation + 145228) [0x18394474c]
+                                                                  1  ??? (CoreFoundation + 16348) [0x183924fdc]
+                                                                    1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                        1  ??? (Foundation + 362372) [0x1825f4784]
+                                                          1  ??? (CoreFoundation + 464772) [0x183992784]
+                                                            1  ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                              1  ??? (CoreFoundation + 464908) [0x18399280c]
+                                                                1  ??? (CoreFoundation + 145252) [0x183944764]
+                                                                  1  ??? (CoreFoundation + 42136) [0x18392b498]
+                                                                    1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                          3  ??? (ospredictiond + 33856) [0x102924440]
+                                            3  ??? (ospredictiond + 35928) [0x102924c58]
+                                              2  ??? (ospredictiond + 36240) [0x102924d90]
+                                                2  ??? (Foundation + 172576) [0x1825c6220]
+                                                  2  ??? (Foundation + 172160) [0x1825c6080]
+                                                    2  ??? (Foundation + 171772) [0x1825c5efc]
+                                                      2  ??? (ospredictiond + 150964) [0x102940db4]
+                                                        2  ??? (ospredictiond + 165280) [0x1029445a0]
+                                                          2  ??? (Foundation + 83724) [0x1825b070c]
+                                                            1  ??? (Foundation + 84016) [0x1825b0830]
+                                                              1  ??? (Foundation + 66116) [0x1825ac244]
+                                                                1  ??? (Foundation + 65940) [0x1825ac194]
+                                                                  1  ??? (Foundation + 69280) [0x1825acea0]
+                                                                    1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                            1  ??? (Foundation + 83864) [0x1825b0798]
+                                                              1  ??? (Foundation + 27616) [0x1825a2be0]
+                                                                1  ??? (Foundation + 27336) [0x1825a2ac8]
+                                                                  1  ??? (Foundation + 28988) [0x1825a313c]
+                                                                    1  ??? (libswiftCore.dylib + 1588988) [0x182158efc]
+                                                                      1  ??? (libswiftCore.dylib + 3759736) [0x18236ae78]
+                                                                        1  ??? (libsystem_malloc.dylib + 72204) [0x193fe2a0c]
+                                                                          1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                              1  ??? (ospredictiond + 36312) [0x102924dd8]
+                                                1  ??? (ospredictiond + 168584) [0x102945288]
+                                                  1  ??? (Foundation + 83724) [0x1825b070c]
+                                                    1  ??? (Foundation + 84016) [0x1825b0830]
+                                                      1  ??? (Foundation + 66116) [0x1825ac244]
+                                                        1  ??? (libswiftCore.dylib + 4173156) [0x1823cfd64]
+                                                          1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                      1  ??? (ospredictiond + 82452) [0x102930214]
+                                        1  ??? (ospredictiond + 33044) [0x102924114]
+                                          1  ??? (ospredictiond + 33856) [0x102924440]
+                                            1  ??? (ospredictiond + 35928) [0x102924c58]
+                                              1  ??? (ospredictiond + 36240) [0x102924d90]
+                                                1  ??? (Foundation + 172576) [0x1825c6220]
+                                                  1  ??? (Foundation + 172160) [0x1825c6080]
+                                                    1  ??? (Foundation + 171772) [0x1825c5efc]
+                                                      1  ??? (ospredictiond + 150964) [0x102940db4]
+                                                        1  ??? (libobjc.A.dylib + 7208) [0x180ea5c28]
+                                                          1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                              1  ??? (ospredictiond + 13964) [0x10291f68c]
+                                1  ??? (ospredictiond + 194264) [0x10294b6d8]
+                                  1  ??? (ospredictiond + 135228) [0x10293d03c]
+                                    1  ??? (ospredictiond + 193620) [0x10294b454]
+                                      1  ??? (ospredictiond + 154160) [0x102941a30]
+                                        1  ??? (ospredictiond + 154004) [0x102941994]
+                                          1  ??? (Foundation + 172576) [0x1825c6220]
+                                            1  ??? (Foundation + 172160) [0x1825c6080]
+                                              1  ??? (Foundation + 357148) [0x1825f331c]
+                                                1  ??? (Foundation + 357492) [0x1825f3474]
+                                                  1  ??? (Foundation + 363524) [0x1825f4c04]
+                                                    1  ??? (Foundation + 358076) [0x1825f36bc]
+                                                      1  ??? (Foundation + 358996) [0x1825f3a54]
+                                                        1  ??? (Foundation + 363020) [0x1825f4a0c]
+                                                          1  ??? (Foundation + 207160) [0x1825ce938]
+                                                            1  ??? (Foundation + 13009764) [0x183204364]
+                                                              1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+
+  Binary Images:
+           0x10291c000 -                ???  ospredictiond           <605C9018-5679-30B1-8533-E41DD9D4297B>  /usr/libexec/ospredictiond
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib         <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x181fd5000 -        0x18253e35f  libswiftCore.dylib      <A35E0675-48C6-3ACF-B42A-4CD8431BD7F7>  /usr/lib/swift/libswiftCore.dylib
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18b90d000 -        0x18b98c7cb  libsystem_c.dylib       <902F559D-CE00-33C0-8DE1-86E302A2CBEE>  /usr/lib/system/libsystem_c.dylib
+           0x193fd1000 -        0x194010fef  libsystem_malloc.dylib  <03728D52-E548-3141-86D6-8244DC64DA61>  /usr/lib/system/libsystem_malloc.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib            <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+
+
+Powerstats for:   WidgetsExtension
+UUID:             EEA01F07-E35F-3535-9F4F-DFE699900AE9
+Path:             /private/var/containers/Bundle/Application/52C0D9E3-CA32-4177-87CD-405623CA0394/WidgetSmith.app/PlugIns/WidgetsExtension.appex/WidgetsExtension
+Identifier:       com.crossforward.WidgetSmith.Widgets
+Version:          9.0.1 (1432)
+Adam ID:          1523682319
+Is First Party:   No
+Beta Identifier:  00881C24-2C7C-4C2C-9C0F-27669E244A41
+Resource Coalition: 4 samples "com.crossforward.WidgetSmith.Widgets"(9914)
+On Behalf Of:     4 samples UNKNOWN [75087] (4 samples originated by UNKNOWN [82])
+Architecture:     arm64
+Start time:       2026-12-07 10:35:15.093 +0700
+End time:         2026-12-07 10:35:24.137 +0700
+Num samples:      4 (14%)
+Primary state:    4 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS User Initiated, Requested Thread QoS Default, Override Thread QoS User Initiated, e-core
+User Activity:    4 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  3  ??? (libswift_Concurrency.dylib + 414272) [0x18f394240]
+    3  ??? (WidgetKit + 109460) [0x192992b94]
+      3  ??? (WidgetKit + 132580) [0x1929985e4]
+        3  ??? (WidgetKit + 163844) [0x1929a0004]
+          3  ??? (WidgetKit + 94500) [0x19298f124]
+            3  ??? (WidgetKit + 150204) [0x19299cabc]
+              3  ??? (WidgetKit + 1007236) [0x192a6de84]
+                3  ??? (SwiftUI + 7178260) [0x18883f814]
+                  3  ??? (SwiftUI + 7177656) [0x18883f5b8]
+                    3  ??? (SwiftUI + 7177908) [0x18883f6b4]
+                      2  ??? (SwiftUI + 7173548) [0x18883e5ac]
+                        2  ??? (SwiftUI + 7168228) [0x18883d0e4]
+                          2  ??? (SwiftUICore + 119960) [0x244d94498]
+                            1  ??? (SwiftUICore + 120788) [0x244d947d4]
+                              1  ??? (SwiftUICore + 2469572) [0x244fd1ec4]
+                                1  ??? (AttributeGraph + 50324) [0x1b14e3494]
+                                  1  ??? (AttributeGraph + 15148) [0x1b14dab2c]
+                                    1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                      1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                        1  ??? (SwiftUI + 10358988) [0x188b480cc]
+                                          1  ??? (SwiftUI + 10254128) [0x188b2e730]
+                                            1  ??? (SwiftUICore + 10309936) [0x24574c130]
+                                              1  ??? (SwiftUICore + 17160) [0x244d7b308]
+                                                1  <on behalf of UNKNOWN [75087] (originated by UNKNOWN [82])>
+                            1  ??? (SwiftUICore + 120368) [0x244d94630]
+                              1  ??? (SwiftUICore + 121332) [0x244d949f4]
+                                1  ??? (SwiftUICore + 7527644) [0x2454a4cdc]
+                                  1  ??? (AttributeGraph + 58216) [0x1b14e5368]
+                                    1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                      1  ??? (AttributeGraph + 37704) [0x1b14e0348]
+                                        1  ??? (AttributeGraph + 68964) [0x1b14e7d64]
+                                          1  ??? (AttributeGraph + 68120) [0x1b14e7a18]
+                                            1  ??? (AttributeGraph + 69120) [0x1b14e7e00]
+                                              1  ??? (libsystem_malloc.dylib + 12728) [0x193fd41b8]
+                                                1  ??? (libsystem_malloc.dylib + 10156) [0x193fd37ac]
+                                                  1  ??? (libsystem_malloc.dylib + 4944) [0x193fd2350]
+                                                    1  <on behalf of UNKNOWN [75087] (originated by UNKNOWN [82])>
+                      1  ??? (SwiftUI + 7174144) [0x18883e800]
+                        1  ??? (SwiftUICore + 6076048) [0x245342690]
+                          1  ??? (SwiftUICore + 6084132) [0x245344624]
+                            1  ??? (SwiftUI + 7188732) [0x1888420fc]
+                              1  ??? (SwiftUI + 7177324) [0x18883f46c]
+                                1  ??? (SwiftUICore + 6075116) [0x2453422ec]
+                                  1  ??? (SwiftUICore + 6080012) [0x24534360c]
+                                    1  ??? (SwiftUICore + 6319344) [0x24537dcf0]
+                                      1  ??? (SwiftUICore + 6318068) [0x24537d7f4]
+                                        1  ??? (SwiftUICore + 6319976) [0x24537df68]
+                                          1  ??? (SwiftUICore + 3196948) [0x245083814]
+                                            1  ??? (SwiftUICore + 6318068) [0x24537d7f4]
+                                              1  ??? (SwiftUICore + 6319976) [0x24537df68]
+                                                1  ??? (SwiftUICore + 3196948) [0x245083814]
+                                                  1  ??? (SwiftUICore + 6318068) [0x24537d7f4]
+                                                    1  ??? (SwiftUICore + 6319976) [0x24537df68]
+                                                      1  ??? (SwiftUICore + 3196948) [0x245083814]
+                                                        1  ??? (SwiftUICore + 6318068) [0x24537d7f4]
+                                                          1  ??? (SwiftUICore + 6319976) [0x24537df68]
+                                                            1  ??? (SwiftUICore + 3196948) [0x245083814]
+                                                              1  ??? (SwiftUICore + 6318068) [0x24537d7f4]
+                                                                1  ??? (SwiftUICore + 6319592) [0x24537dde8]
+                                                                  1  ??? (SwiftUICore + 3197096) [0x2450838a8]
+                                                                    1  ??? (SwiftUICore + 3197844) [0x245083b94]
+                                                                      1  ??? (SwiftUICore + 6330148) [0x245380724]
+                                                                        1  ??? (SwiftUICore + 5666148) [0x2452de564]
+                                                                          1  ??? (SwiftUICore + 3189192) [0x2450819c8]
+                                                                            1  ??? (SwiftUICore + 3189648) [0x245081b90]
+                                                                              1  ??? (SwiftUICore + 3793692) [0x24511531c]
+                                                                                1  ??? (SwiftUICore + 3797452) [0x2451161cc]
+                                                                                  1  ??? (libobjc.A.dylib + 7236) [0x180ea5c44]
+                                                                                    1  <on behalf of UNKNOWN [75087] (originated by UNKNOWN [82])>
+  1  ??? (SwiftUICore + 76976) [0x244d89cb0]
+    1  ??? (SwiftUICore + 351024) [0x244dccb30]
+      1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+        1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+          1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+            1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+              1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                1  ??? (SwiftUICore + 551996) [0x244dfdc3c]
+                  1  ??? (SwiftUICore + 59624) [0x244d858e8]
+                    1  ??? (SwiftUICore + 349040) [0x244dcc370]
+                      1  ??? (SwiftUICore + 348980) [0x244dcc334]
+                        1  ??? (SwiftUICore + 552692) [0x244dfdef4]
+                          1  ??? (SwiftUICore + 552820) [0x244dfdf74]
+                            1  ??? (SwiftUICore + 231532) [0x244daf86c]
+                              1  ??? (SwiftUICore + 156596) [0x244d9d3b4]
+                                1  ??? (SwiftUICore + 231908) [0x244daf9e4]
+                                  1  ??? (SwiftUICore + 566388) [0x244e01474]
+                                    1  ??? (SwiftUICore + 566788) [0x244e01604]
+                                      1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                        1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                          1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                            1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                              1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                1  ??? (SwiftUICore + 254844) [0x244db537c]
+                                                  1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                    1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                      1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                        1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                          1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                            1  ??? (SwiftUICore + 437464) [0x244de1cd8]
+                                                              1  ??? (SwiftUICore + 435232) [0x244de1420]
+                                                                1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                  1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                    1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                      1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                        1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                          1  ??? (SwiftUICore + 254844) [0x244db537c]
+                                                                            1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                              1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                  1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                    1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                                      1  ??? (SwiftUICore + 255056) [0x244db5450]
+                                                                                        1  ??? (SwiftUI + 16248000) [0x1890e5cc0]
+                                                                                          1  ??? (SwiftUICore + 2224616) [0x244f961e8]
+                                                                                            1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                              1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                  1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                    1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                                                      1  ??? (SwiftUICore + 254844) [0x244db537c]
+                                                                                                        1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                          1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                            1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                              1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                                                                  1  ??? (SwiftUICore + 254844) [0x244db537c]
+                                                                                                                    1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                      1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                        1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                          1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                            1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                                                                              1  ??? (SwiftUICore + 254844) [0x244db537c]
+                                                                                                                                1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                                  1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                                    1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                                      1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                                        1  ??? (SwiftUICore + 321356) [0x244dc574c]
+                                                                                                                                          1  ??? (SwiftUICore + 254280) [0x244db5148]
+                                                                                                                                            1  ??? (SwiftUICore + 255392) [0x244db55a0]
+                                                                                                                                              1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                                                1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                                                  1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                                                    1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                                                      1  ??? (SwiftUICore + 357444) [0x244dce444]
+                                                                                                                                                        1  ??? (SwiftUICore + 357944) [0x244dce638]
+                                                                                                                                                          1  ??? (SwiftUICore + 361384) [0x244dcf3a8]
+                                                                                                                                                            1  ??? (SwiftUICore + 362476) [0x244dcf7ec]
+                                                                                                                                                              1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                                                                1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                                                                  1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                                                                    1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                                                                      1  ??? (SwiftUICore + 384596) [0x244dd4e54]
+                                                                                                                                                                        1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                                                                          1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                                                                            1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                                                                              1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                                                                                1  ??? (SwiftUICore + 76976) [0x244d89cb0]
+                                                                                                                                                                                  1  ??? (SwiftUICore + 351024) [0x244dccb30]
+                                                                                                                                                                                    1  ??? (AttributeGraph + 11824) [0x1b14d9e30]
+                                                                                                                                                                                      1  ??? (AttributeGraph + 40500) [0x1b14e0e34]
+                                                                                                                                                                                        1  ??? (AttributeGraph + 36844) [0x1b14dffec]
+                                                                                                                                                                                          1  ??? (AttributeGraph + 37912) [0x1b14e0418]
+                                                                                                                                                                                            1  ??? (SwiftUICore + 76976) [0x244d89cb0]
+                                                                                                                                                                                              1  ??? (SwiftUICore + 485668) [0x244ded924]
+                                                                                                                                                                                                1  ??? (SwiftUICore + 59624) [0x244d858e8]
+                                                                                                                                                                                                  1  ??? (SwiftUICore + 349040) [0x244dcc370]
+                                                                                                                                                                                                    1  ??? (SwiftUICore + 348980) [0x244dcc334]
+                                                                                                                                                                                                      1  ??? (SwiftUICore + 486828) [0x244deddac]
+                                                                                                                                                                                                        1  ??? (SwiftUICore + 231532) [0x244daf86c]
+                                                                                                                                                                                                          1  ??? (SwiftUICore + 156596) [0x244d9d3b4]
+                                                                                                                                                                                                            1  ??? (SwiftUICore + 231908) [0x244daf9e4]
+                                                                                                                                                                                                              1  ??? (SwiftUICore + 486916) [0x244dede04]
+                                                                                                                                                                                                                1  ??? (WidgetsExtension + 1664436) [0x1026d25b4]
+                                                                                                                                                                                                                  1  ??? (WidgetsExtension + 1661540) [0x1026d1a64]
+                                                                                                                                                                                                                    1  ??? (WidgetsExtension + 4671868) [0x1029b097c]
+                                                                                                                                                                                                                      1  ??? (UIFoundation + 120256) [0x18f3cc5c0]
+                                                                                                                                                                                                                        1  ??? (UIFoundation + 53308) [0x18f3bc03c]
+                                                                                                                                                                                                                          1  ??? (CoreText + 200684) [0x185894fec]
+                                                                                                                                                                                                                            1  ??? (CoreText + 20924) [0x1858691bc]
+                                                                                                                                                                                                                              1  ??? (libdispatch.dylib + 18856) [0x18b8cb9a8]
+                                                                                                                                                                                                                                1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                                                                                                                                                  1  ??? (libdispatch.dylib + 18856) [0x18b8cb9a8]
+                                                                                                                                                                                                                                    1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                                                                                                                                                      1  ??? (libGSFont.dylib + 3788) [0x1a369becc]
+                                                                                                                                                                                                                                        1  ??? (libdispatch.dylib + 18856) [0x18b8cb9a8]
+                                                                                                                                                                                                                                          1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                                                                                                                                                            1  ??? (libGSFont.dylib + 5056) [0x1a369c3c0]
+                                                                                                                                                                                                                                              1  ??? (libGSFont.dylib + 8016) [0x1a369cf50]
+                                                                                                                                                                                                                                                1  ??? (CoreGraphics + 383956) [0x185ab8bd4]
+                                                                                                                                                                                                                                                  1  ??? (CoreGraphics + 384196) [0x185ab8cc4]
+                                                                                                                                                                                                                                                    1  ??? (CoreGraphics + 383232) [0x185ab8900]
+                                                                                                                                                                                                                                                      1  ??? (libFontParser.dylib + 7004) [0x1b6ac4b5c]
+                                                                                                                                                                                                                                                        1  ??? (libFontParser.dylib + 1729220) [0x1b6c692c4]
+                                                                                                                                                                                                                                                          1  ??? (libFontParser.dylib + 1725552) [0x1b6c68470]
+                                                                                                                                                                                                                                                            1  ??? (libFontParser.dylib + 1369824) [0x1b6c116e0]
+                                                                                                                                                                                                                                                              1  ??? (libFontParser.dylib + 1368908) [0x1b6c1134c]
+                                                                                                                                                                                                                                                                1  ??? (libsystem_kernel.dylib + 26068) [0x1d524b5d4]
+                                                                                                                                                                                                                                                                  1  <on behalf of UNKNOWN [75087] (originated by UNKNOWN [82])>
+
+  Binary Images:
+           0x10253c000 -                ???  com.crossforward.WidgetSmith.Widgets 9.0.1 (1432) <EEA01F07-E35F-3535-9F4F-DFE699900AE9>  /private/var/containers/Bundle/Application/52C0D9E3-CA32-4177-87CD-405623CA0394/WidgetSmith.app/PlugIns/WidgetsExtension.appex/WidgetsExtension
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib                                   <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x185864000 -        0x185a5aebf  CoreText                                          <C300BE2F-B4DA-3617-9317-587524F10439>  /System/Library/Frameworks/CoreText.framework/CoreText
+           0x185a5b000 -        0x186165eff  CoreGraphics                                      <D3ABFA3D-33EA-360A-8224-C30D4B96616B>  /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+           0x188167000 -        0x1893ea7bf  SwiftUI                                           <D62ACC4D-C51E-34D9-9670-19604C6400AA>  /System/Library/Frameworks/SwiftUI.framework/SwiftUI
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib                                 <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18f32f000 -        0x18f3aefff  libswift_Concurrency.dylib                        <742D0AE1-B26B-3C09-BB99-E1FBE8773821>  /usr/lib/swift/libswift_Concurrency.dylib
+           0x18f3af000 -        0x18f51177f  UIFoundation                                      <DC56D92A-5990-36F3-A2FE-BD139FC97A01>  /System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation
+           0x192978000 -        0x192b808df  WidgetKit                                         <4515FA5C-C9D3-3FC4-A929-0B8D3E68E031>  /System/Library/Frameworks/WidgetKit.framework/WidgetKit
+           0x193fd1000 -        0x194010fef  libsystem_malloc.dylib                            <03728D52-E548-3141-86D6-8244DC64DA61>  /usr/lib/system/libsystem_malloc.dylib
+           0x1a369b000 -        0x1a36a6b5f  libGSFont.dylib                                   <5979528E-3E5B-3C7E-A992-55FDF6B11008>  /System/Library/PrivateFrameworks/FontServices.framework/libGSFont.dylib
+           0x1b14d7000 -        0x1b151a09f  AttributeGraph                                    <459349FE-60E1-3D2E-BDF1-58D3BD53D81E>  /System/Library/PrivateFrameworks/AttributeGraph.framework/AttributeGraph
+           0x1b6ac3000 -        0x1b6d7b1ff  libFontParser.dylib                               <CD46D02B-2CF2-35CC-AB59-769247570D9B>  /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib                            <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x244d77000 -        0x2458f7adf  SwiftUICore                                       <1BA59E45-5297-3EA3-98FE-964810EADF07>  /System/Library/Frameworks/SwiftUICore.framework/SwiftUICore
+
+
+Powerstats for:   kernel_task
+UUID:             CE9A111E-EB70-35E0-9263-12D622143384
+Version:          Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020
+Resource Coalition: 2 samples 1
+Architecture:     arm64
+Start time:       2026-12-07 10:35:17.508 +0700
+End time:         2026-12-07 10:36:47.335 +0700
+Num samples:      2 (7%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    2 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+ *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7277680) [0xfffffff0084f8c70]
+   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7275200) [0xfffffff0084f82c0]
+     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7289868) [0xfffffff0084fbc0c]
+       *1  ??? (IONVMeFamily + 178288) [0xfffffff009aa19b0]
+         *1  ??? (IONVMeFamily + 188368) [0xfffffff009aa4110]
+           *1  ??? (IONVMeFamily + 77492) [0xfffffff009a88ff4]
+             *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 35432) [0xfffffff007e10a68]
+               *1  ??? [0xfffffff008613a98]
+                 *1  ??? [0xfffffff00860bf9c]
+                   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1625120) [0xfffffff007f94c20]
+ *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 535128) [0xfffffff007e8aa58]
+   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1684776) [0xfffffff007fa3528]
+
+  Binary Images:
+   *0xfffffff007e08000 - 0xfffffff0085f3fff  ??? (24.6.0)                         <CE9A111E-EB70-35E0-9263-12D622143384>__TEXT_EXEC
+   *0xfffffff009a76140 - 0xfffffff009ad69cb  com.apple.iokit.IONVMeFamily (2.1.0) <D5676285-7F93-331C-85BA-6F39760BEB20>__TEXT_EXEC  /System/Library/Extensions/IONVMeFamily.kext/IONVMeFamily

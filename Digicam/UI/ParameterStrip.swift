@@ -29,10 +29,23 @@ enum Parameter: String, CaseIterable, Identifiable {
 struct ParameterStrip: View {
     @ObservedObject var camera: CameraManager
     @Binding var active: Parameter?
+    /// A row under the picture in portrait, a column beside it in landscape.
+    var axis: Axis = .horizontal
 
     var body: some View {
+        let layout = axis == .horizontal
+            ? AnyLayout(HStackLayout(spacing: 6))
+            : AnyLayout(VStackLayout(spacing: 6))
+        layout {
+            chips
+        }
+        .padding(axis == .horizontal ? .horizontal : .vertical, axis == .horizontal ? 10 : 0)
+        .frame(width: axis == .vertical ? 84 : nil)
+    }
+
+    @ViewBuilder private var chips: some View {
         let shutterSeconds = camera.manual.shutter ? camera.shutterSeconds : camera.currentShutterSeconds
-        HStack(spacing: 6) {
+        Group {
             if camera.isVideoMode {
                 readout(.fps, value: "\(camera.frameRate)")
             }
@@ -51,7 +64,6 @@ struct ParameterStrip: View {
             chip(.focus, value: camera.manual.focus ? Format.focus(camera.lensPosition) : "AF",
                  isManual: camera.manual.focus)
         }
-        .padding(.horizontal, 10)
     }
 
     private func chip(_ p: Parameter, value: String, isManual: Bool, dimmed: Bool = false) -> some View {

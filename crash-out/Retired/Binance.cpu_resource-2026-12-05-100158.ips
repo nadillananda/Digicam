@@ -1,0 +1,684 @@
+{"roots_installed":0,"app_name":"Binance","timestamp":"2026-12-05 10:01:58.00 +0700","app_version":"3.23.1","slice_uuid":"79E0C405-E2B4-3E94-93D1-3C05DD38C382","adam_id":"1436799971","build_version":"1.261030.2","bundleID":"com.czzhao.binance","duration_ms":"161740","is_first_party":0,"share_with_app_devs":1,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","distributor_id":"com.apple.AppStore","name":"Binance","incident_id":"1029BE0C-FFB8-46F5-BF21-F102F7523B30"}
+Date/Time:        2026-12-05 09:59:08.328 +0700
+End time:         2026-12-05 10:01:50.068 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 1029BE0C-FFB8-46F5-BF21-F102F7523B30
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          Binance
+Path:             /private/var/containers/Bundle/Application/37E84A8C-E28D-44F7-800D-D6670011FCE7/Binance.app/Binance
+Identifier:       com.czzhao.binance
+Version:          3.23.1 (1.261030.2)
+Adam ID:          1436799971
+Is First Party:   No
+Beta Identifier:  D307B73B-D25B-405A-906E-B8C1D33F557E
+Resource Coalition: "com.czzhao.binance"(8075)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              12831
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 162 seconds (56% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     162s
+Duration:         161.74s
+Duration Sampled: 156.17s (event starts 3.40s before samples, event ends 2.17s after samples)
+Steps:            39
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 5.07% (248.11 MB / 4895.27 MB)
+
+Time Since Boot:  977346s
+Time Awake Since Boot: 484619s
+Time Since Wake:  3122s
+
+Total CPU Time:   178.623s
+Advisory levels:  Battery -> 2, User -> 3, ThermalPressure -> 20, Combined -> 2
+Free disk space:  8964.84 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 71.72% (14345/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        en_US QWERTY;ml=1, id_ID QWERTY;ml=3
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  20  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  12  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+  12  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+  12  ??? (libdispatch.dylib + 81328) [0x18b8dadb0]
+  10  ??? (libdispatch.dylib + 23508) [0x18b8ccbd4]
+  10  ??? (libdispatch.dylib + 25952) [0x18b8cd560]
+  10  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  10  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+  10  ??? (Binance + 25937468) [0x101b2863c]
+  6   ??? (Binance + 25939156) [0x101b28cd4]
+  6   ??? (Binance + 26192376) [0x101b669f8]
+  6   ??? (Binance + 26192700) [0x101b66b3c]
+  6   ??? (Binance + 26588664) [0x101bc75f8]
+  6   ??? (Binance + 26581876) [0x101bc5b74]
+  5   ??? (Binance + 26582084) [0x101bc5c44]
+  5   ??? (CoreFoundation + 561252) [0x1839aa064]
+  5   ??? (libcache.dylib + 8024) [0x22bf6df58]
+  5   ??? (libcache.dylib + 2680) [0x22bf6ca78]
+  5   ??? (libcache.dylib + 9148) [0x22bf6e3bc]
+  5   ??? (libcache.dylib + 8988) [0x22bf6e31c]
+  5   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+  5   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+  5   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+  5   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+  5   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+  5   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+  5   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+  5   ??? (Binance + 26492460) [0x101bafe2c]
+  5   ??? (UIFoundation + 332228) [0x18f4001c4]
+  5   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+  5   ??? (CoreFoundation + 367648) [0x18397ac20]
+  3   ??? (CoreFoundation + 368140) [0x18397ae0c]
+  3   ??? (CoreFoundation + 368496) [0x18397af70]
+  3   ??? (CoreFoundation + 414480) [0x183986310]
+
+
+Powerstats for:   Binance [12831] [unique pid 112715]
+UUID:             79E0C405-E2B4-3E94-93D1-3C05DD38C382
+Path:             /private/var/containers/Bundle/Application/37E84A8C-E28D-44F7-800D-D6670011FCE7/Binance.app/Binance
+Identifier:       com.czzhao.binance
+Version:          3.23.1 (1.261030.2)
+Adam ID:          1436799971
+Is First Party:   No
+Beta Identifier:  D307B73B-D25B-405A-906E-B8C1D33F557E
+Resource Coalition: 39 samples "com.czzhao.binance"(8075)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        901.59 MB
+Pageins:          873 pages
+Start time:       2026-12-05 09:59:11.727 +0700
+End time:         2026-12-05 10:01:47.901 +0700
+Num samples:      39 (100%)
+Num threads:      17
+Primary state:    12 samples Frontmost App, Non-Suppressed, User mode, Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 39 samples Active
+Power Source:     19 samples on Battery, 20 samples on AC
+  20  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    12  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+      12  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+        12  ??? (libdispatch.dylib + 81328) [0x18b8dadb0]
+          10  ??? (libdispatch.dylib + 23508) [0x18b8ccbd4]
+            10  ??? (libdispatch.dylib + 25952) [0x18b8cd560]
+              10  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                10  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  10  ??? (Binance + 25937468) [0x101b2863c]
+                    6   ??? (Binance + 25939156) [0x101b28cd4]
+                      6   ??? (Binance + 26192376) [0x101b669f8]
+                        6   ??? (Binance + 26192700) [0x101b66b3c]
+                          6   ??? (Binance + 26588664) [0x101bc75f8]
+                            6   ??? (Binance + 26581876) [0x101bc5b74]
+                              5   ??? (Binance + 26582084) [0x101bc5c44]
+                                5   ??? (CoreFoundation + 561252) [0x1839aa064]
+                                  5   ??? (libcache.dylib + 8024) [0x22bf6df58]
+                                    5   ??? (libcache.dylib + 2680) [0x22bf6ca78]
+                                      5   ??? (libcache.dylib + 9148) [0x22bf6e3bc]
+                                        5   ??? (libcache.dylib + 8988) [0x22bf6e31c]
+                                          5   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+                                            5   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                              5   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                5   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                  5   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                    5   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                      5   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                        5   ??? (Binance + 26492460) [0x101bafe2c]
+                                                          5   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                                            5   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                                              5   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                                                3   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                                  3   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                                    3   ??? (CoreFoundation + 414480) [0x183986310]
+                                                                      1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                                                                      1   <Requested Thread QoS User Initiated>
+                                                                      1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, p-core>
+                                                                2   ??? (CoreFoundation + 367980) [0x18397ad6c]
+                                                                  2   ??? (CoreFoundation + 368528) [0x18397af90]
+                                                                    1   ??? (CoreFoundation + 413524) [0x183985f54]
+                                                                      1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, p-core>
+                                                                    1   ??? (CoreFoundation + 413488) [0x183985f30]
+                                                                      1   ??? (CoreFoundation + 414480) [0x183986310]
+                                                                        1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                              1   ??? (Binance + 26582060) [0x101bc5c2c]
+                                1   ??? (Binance + 26500136) [0x101bb1c28]
+                                  1   ??? (Binance + 26500684) [0x101bb1e4c]
+                                    1   ??? (Binance + 26498148) [0x101bb1464]
+                                      1   ??? (Binance + 26492356) [0x101bafdc4]
+                                        1   ??? (Binance + 26498692) [0x101bb1684]
+                                          1   ??? (Foundation + 73476) [0x1825adf04]
+                                            1   ??? (CoreFoundation + 49752) [0x18392d258]
+                                              1   ??? (libicucore.A.dylib + 2370736) [0x18d9fccb0]
+                                                1   ??? (libicucore.A.dylib + 2371876) [0x18d9fd124]
+                                                  1   ??? (libicucore.A.dylib + 2373368) [0x18d9fd6f8]
+                                                    1   ??? (libicucore.A.dylib + 2375240) [0x18d9fde48]
+                                                      1   ??? (libicucore.A.dylib + 2377484) [0x18d9fe70c]
+                                                        1   ??? (libicucore.A.dylib + 407148) [0x18d81d66c]
+                                                          1   ??? (libicucore.A.dylib + 12680) [0x18d7bd188]
+                                                            1   ??? (libicucore.A.dylib + 11164) [0x18d7bcb9c]
+                                                              1   ??? (libicucore.A.dylib + 788828) [0x18d87a95c]
+                                                                1   ??? (libicucore.A.dylib + 800812) [0x18d87d82c]
+                                                                  1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, p-core>
+                    4   ??? (libobjc.A.dylib + 43924) [0x180eaeb94]
+                      4   ??? (libobjc.A.dylib + 44296) [0x180eaed08]
+                        4   ??? (UIFoundation + 332228) [0x18f4001c4]
+                          4   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                            4   ??? (CoreFoundation + 367648) [0x18397ac20]
+                              4   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                4   ??? (CoreFoundation + 368496) [0x18397af70]
+                                  3   ??? (CoreFoundation + 414480) [0x183986310]
+                                    2   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                                    1   <Requested Thread QoS User Initiated>
+                                  1   ??? (CoreFoundation + 414432) [0x1839862e0]
+                                    1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, p-core>
+          2   ??? (libdispatch.dylib + 23692) [0x18b8ccc8c]
+            2   ??? (libdispatch.dylib + 25952) [0x18b8cd560]
+              2   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                2   ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  2   ??? (Binance + 25937468) [0x101b2863c]
+                    2   ??? (Binance + 25939156) [0x101b28cd4]
+                      2   ??? (Binance + 26192376) [0x101b669f8]
+                        2   ??? (Binance + 26192700) [0x101b66b3c]
+                          2   ??? (Binance + 26588664) [0x101bc75f8]
+                            2   ??? (Binance + 26581876) [0x101bc5b74]
+                              2   ??? (Binance + 26582084) [0x101bc5c44]
+                                2   ??? (CoreFoundation + 561252) [0x1839aa064]
+                                  1   ??? (libcache.dylib + 8024) [0x22bf6df58]
+                                    1   ??? (libcache.dylib + 2680) [0x22bf6ca78]
+                                      1   ??? (libcache.dylib + 9148) [0x22bf6e3bc]
+                                        1   ??? (libcache.dylib + 8988) [0x22bf6e31c]
+                                          1   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+                                            1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                              1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                  1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                    1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                      1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                        1   ??? (Binance + 26492460) [0x101bafe2c]
+                                                          1   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                                            1   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                                              1   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                                                1   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                                  1   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                                    1   ??? (CoreFoundation + 414432) [0x1839862e0]
+                                                                      1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, p-core>
+                                  1   ??? (libcache.dylib + 7904) [0x22bf6dee0]
+                                    1   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+                                      1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                        1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                          1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                            1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                              1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                  1   ??? (Binance + 26492460) [0x101bafe2c]
+                                                    1   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                                      1   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                                        1   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                                          1   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                            1   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                              1   ??? (CoreFoundation + 414480) [0x183986310]
+                                                                1   <Requested Thread QoS User Initiated>
+    8   ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      8   ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        8   ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          6   ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            4   ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              4   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                3   ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  3   ??? (Binance + 494636) [0x1002e4c2c]
+                    2   ??? (Binance + 141752640) [0x10899b940]
+                      2   ??? (Binance + 141754196) [0x10899bf54]
+                        2   ??? (Binance + 141381800) [0x1089410a8]
+                          2   ??? (Binance + 141654980) [0x108983bc4]
+                            2   ??? (Binance + 141792872) [0x1089a5668]
+                              2   ??? (Binance + 141792684) [0x1089a55ac]
+                                2   ??? (Binance + 141591796) [0x1089744f4]
+                                  2   ??? (Binance + 236055016) [0x10e38a9e8]
+                                    1   ??? (Binance + 236046532) [0x10e3888c4]
+                                      1   ??? (libswiftCore.dylib + 3707496) [0x18235e268]
+                                        1   ??? (libswiftCore.dylib + 3710128) [0x18235ecb0]
+                                          1   ??? (libswiftCore.dylib + 3711568) [0x18235f250]
+                                            1   ??? (libswiftCore.dylib + 3723324) [0x18236203c]
+                                              1   ??? (Foundation + 510736) [0x182618b10]
+                                                1   ??? (Foundation + 536044) [0x18261edec]
+                                                  1   ??? (libswiftCore.dylib + 3707496) [0x18235e268]
+                                                    1   ??? (libswiftCore.dylib + 3710128) [0x18235ecb0]
+                                                      1   ??? (libswiftCore.dylib + 3711568) [0x18235f250]
+                                                        1   ??? (libswiftCore.dylib + 3723324) [0x18236203c]
+                                                          1   ??? (Foundation + 724364) [0x18264cd8c]
+                                                            1   ??? (libswiftCore.dylib + 3688724) [0x182359914]
+                                                              1   ??? (libswiftCore.dylib + 3688620) [0x1823598ac]
+                                                                1   ??? (libswiftCore.dylib + 253576) [0x182012e88]
+                                                                  1   ??? (libswiftCore.dylib + 3829784) [0x18237c018]
+                                                                    1   <Effective Thread QoS Default, Requested Thread QoS Default>
+                                    1   ??? (Binance + 236045248) [0x10e3883c0]
+                                      1   ??? (Foundation + 804736) [0x182660780]
+                                        1   ??? (Foundation + 805620) [0x182660af4]
+                                          1   ??? (Foundation + 809576) [0x182661a68]
+                                            1   ??? (Foundation + 806208) [0x182660d40]
+                                              1   ??? (Foundation + 805620) [0x182660af4]
+                                                1   ??? (Foundation + 809576) [0x182661a68]
+                                                  1   ??? (Foundation + 805668) [0x182660b24]
+                                                    1   <Effective Thread QoS Default, Requested Thread QoS Default>
+                    1   ??? (Binance + 141606348) [0x108977dcc]
+                      1   ??? (Binance + 141569700) [0x10896eea4]
+                        1   ??? (Binance + 235467832) [0x10e2fb438]
+                          1   ??? (Binance + 235467768) [0x10e2fb3f8]
+                            1   ??? (Binance + 232954800) [0x10e095bb0]
+                              1   ??? (Binance + 232956128) [0x10e0960e0]
+                                1   ??? (Foundation + 5829532) [0x182b2b39c]
+                                  1   ??? (Foundation + 1554520) [0x182717858]
+                                    1   ??? (Foundation + 1416728) [0x1826f5e18]
+                                      1   ??? (libswiftCore.dylib + 3759736) [0x18236ae78]
+                                        1   ??? (libsystem_malloc.dylib + 72292) [0x193fe2a64]
+                                          1   <Effective Thread QoS Default, Requested Thread QoS Default, p-core>
+                1   ??? (libsystem_blocks.dylib + 4948) [0x20e9d4354]
+                  1   ??? (libsystem_blocks.dylib + 6224) [0x20e9d4850]
+                    1   ??? (libswiftCore.dylib + 3778304) [0x18236f700]
+                      1   ??? (libswiftCore.dylib + 3774348) [0x18236e78c]
+                        1   ??? (Binance + 1767352) [0x10041b7b8]
+                          1   ??? (libswiftCore.dylib + 3648764) [0x18234fcfc]
+                            1   ??? (libswiftCore.dylib + 4634476) [0x18244076c]
+                              1   ??? (CoreFoundation + 37780) [0x18392a394]
+                                1   ??? (libsystem_malloc.dylib + 27700) [0x193fd7c34]
+                                  1   ??? (libsystem_kernel.dylib + 24204) [0x1d524ae8c]
+                                    1   <Effective Thread QoS Default, Requested Thread QoS Default>
+            2   ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              2   ??? (libdispatch.dylib + 98336) [0x18b8df020]
+                2   ??? (libdispatch.dylib + 103240) [0x18b8e0348]
+                  2   ??? (libdispatch.dylib + 25952) [0x18b8cd560]
+                    2   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                      1   ??? (libswiftDispatch.dylib + 6792) [0x18cfa8a88]
+                        1   ??? (Combine + 225288) [0x18d0bb008]
+                          1   ??? (Combine + 14864) [0x18d087a10]
+                            1   ??? (Combine + 14808) [0x18d0879d8]
+                              1   ??? (Binance + 179892) [0x100297eb4]
+                                1   ??? (Binance + 232440304) [0x10e0181f0]
+                                  1   ??? (Binance + 232440952) [0x10e018478]
+                                    1   ??? (Binance + 232460516) [0x10e01d0e4]
+                                      1   ??? (Foundation + 5814604) [0x182b2794c]
+                                        1   ??? (Foundation + 5873948) [0x182b3611c]
+                                          1   ??? (Foundation + 1414508) [0x1826f556c]
+                                            1   ??? (Foundation + 1415888) [0x1826f5ad0]
+                                              1   ??? (libswiftCore.dylib + 54384) [0x181fe2470]
+                                                1   ??? (libswiftCore.dylib + 3758780) [0x18236aabc]
+                                                  1   ??? (libswiftCore.dylib + 3777140) [0x18236f274]
+                                                    1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                      1   ??? (Metal + 13552) [0x1834824f0]
+                        1   ??? (IOGPU + 11072) [0x21dacdb40]
+                          1   ??? (IOGPU + 11472) [0x21dacdcd0]
+                            1   ??? (IOKit + 202784) [0x18c49c820]
+          1   ??? (libdispatch.dylib + 44548) [0x18b8d1e04]
+            1   ??? (libdispatch.dylib + 221468) [0x18b8fd11c]
+              1   ??? (libobjc.A.dylib + 43924) [0x180eaeb94]
+                1   ??? (libobjc.A.dylib + 44296) [0x180eaed08]
+                  1   ??? (CoreFoundation + 1052892) [0x183a220dc]
+                    1   ??? (CoreFoundation + 1053060) [0x183a22184]
+                      1   ??? (CoreFoundation + 1052876) [0x183a220cc]
+                        1   <Effective Thread QoS Default, Requested Thread QoS Default>
+          1   ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1   ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1   ??? (CoreTelephony + 19076) [0x18528ca84]
+                  1   ??? (CoreTelephony + 20664) [0x18528d0b8]
+                    1   ??? (libobjc.A.dylib + 7208) [0x180ea5c28]
+                      1   <Effective Thread QoS Default, Requested Thread QoS Default>
+  11  ??? (dyld + 257800) [0x1aae1cf08]
+    11  ??? (Binance + 6064508) [0x10083497c]
+      11  ??? (UIKitCore + 1051176) [0x186324a28]
+        11  ??? (UIKitCore + 1266084) [0x1863591a4]
+          11  ??? (GraphicsServices + 5204) [0x1d1209454]
+            11  ??? (CoreFoundation + 75884) [0x18393386c]
+              5   ??? (CoreFoundation + 68784) [0x183931cb0]
+                5   ??? (CoreFoundation + 66352) [0x183931330]
+                  5   ??? (CoreFoundation + 66772) [0x1839314d4]
+                    5   ??? (CoreFoundation + 67260) [0x1839316bc]
+                      5   ??? (UIKitCore + 16868) [0x1862281e4]
+                        5   ??? (UIKitCore + 35508) [0x18622cab4]
+                          5   ??? (UIKitCore + 37892) [0x18622d404]
+                            5   ??? (UIKitCore + 40460) [0x18622de0c]
+                              5   ??? (UIKitCore + 40560) [0x18622de70]
+                                5   ??? (QuartzCore + 88376) [0x1854be938]
+                                  5   ??? (QuartzCore + 89280) [0x1854becc0]
+                                    4   ??? (QuartzCore + 92152) [0x1854bf7f8]
+                                      4   ??? (QuartzCore + 83340) [0x1854bd58c]
+                                        4   ??? (QuartzCore + 85012) [0x1854bdc14]
+                                          4   ??? (Binance + 25951852) [0x101b2be6c]
+                                            4   ??? (Binance + 26156656) [0x101b5de70]
+                                              4   ??? (Binance + 26200884) [0x101b68b34]
+                                                4   ??? (Binance + 26157164) [0x101b5e06c]
+                                                  4   ??? (Binance + 26157300) [0x101b5e0f4]
+                                                    4   ??? (Binance + 26211488) [0x101b6b4a0]
+                                                      4   ??? (Binance + 26585876) [0x101bc6b14]
+                                                        4   ??? (Binance + 26585084) [0x101bc67fc]
+                                                          4   ??? (Binance + 26582084) [0x101bc5c44]
+                                                            4   ??? (CoreFoundation + 561252) [0x1839aa064]
+                                                              4   ??? (libcache.dylib + 8024) [0x22bf6df58]
+                                                                4   ??? (libcache.dylib + 2680) [0x22bf6ca78]
+                                                                  4   ??? (libcache.dylib + 9148) [0x22bf6e3bc]
+                                                                    4   ??? (libcache.dylib + 8988) [0x22bf6e31c]
+                                                                      4   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+                                                                        4   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                                          4   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                                            4   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                                              4   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                                                4   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                                                  4   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                                                    4   ??? (Binance + 26492460) [0x101bafe2c]
+                                                                                      4   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                                                                        4   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                                                                          4   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                                                                            4   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                                                              4   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                                                                3   ??? (CoreFoundation + 414480) [0x183986310]
+                                                                                                1   ??? (CoreFoundation + 414432) [0x1839862e0]
+                                                                                                  1   <p-core>
+                                    1   ??? (QuartzCore + 110268) [0x1854c3ebc]
+                                      1   ??? (libdispatch.dylib + 145832) [0x18b8ea9a8]
+                                        1   ??? (libsystem_kernel.dylib + 2660) [0x1d5245a64]
+                                          1   <p-core>
+              4   ??? (CoreFoundation + 69924) [0x183932124]
+                4   ??? (CoreFoundation + 449012) [0x18398e9f4]
+                  4   ??? (libdispatch.dylib + 68716) [0x18b8d7c6c]
+                    4   ??? (libdispatch.dylib + 68912) [0x18b8d7d30]
+                      4   ??? (libdispatch.dylib + 230856) [0x18b8ff5c8]
+                        4   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                          3   ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                            3   ??? (Binance + 494636) [0x1002e4c2c]
+                              2   ??? (Binance + 260805644) [0x10fb2540c]
+                                2   ??? (Binance + 260825424) [0x10fb2a150]
+                                  2   ??? (Binance + 109496724) [0x106ad8994]
+                                    2   ??? (Binance + 24170916) [0x1019791a4]
+                                      2   ??? (Binance + 109481288) [0x106ad4d48]
+                                        2   ??? (Binance + 109483856) [0x106ad5750]
+                                          2   ??? (Binance + 109495908) [0x106ad8664]
+                                            2   ??? (Binance + 109480124) [0x106ad48bc]
+                                              2   ??? (Binance + 109484232) [0x106ad58c8]
+                                                2   ??? (Binance + 109485188) [0x106ad5c84]
+                                                  2   ??? (Binance + 109448924) [0x106accedc]
+                                                    2   ??? (Binance + 109431212) [0x106ac89ac]
+                                                      2   ??? (Binance + 109432164) [0x106ac8d64]
+                                                        1   ??? (Binance + 109438076) [0x106aca47c]
+                                                          1   ??? (Foundation + 5829532) [0x182b2b39c]
+                                                            1   ??? (Foundation + 1554504) [0x182717848]
+                                                              1   ??? (Foundation + 1416864) [0x1826f5ea0]
+                                                                1   ??? (libswiftCore.dylib + 3759736) [0x18236ae78]
+                                                                  1   ??? (libsystem_malloc.dylib + 183456) [0x193ffdca0]
+                                                                    1   <p-core>
+                                                        1   ??? (Binance + 109437852) [0x106aca39c]
+                                                          1   ??? (libsystem_platform.dylib + 4560) [0x20e92d1d0]
+                              1   ??? (Binance + 111370440) [0x106ca20c8]
+                                1   ??? (Binance + 111366216) [0x106ca1048]
+                                  1   ??? (Binance + 113102544) [0x106e48ed0]
+                                    1   ??? (Binance + 111318652) [0x106c9567c]
+                                      1   ??? (Binance + 111317896) [0x106c95388]
+                                        1   ??? (Binance + 111319124) [0x106c95854]
+                                          1   ??? (Binance + 111321000) [0x106c95fa8]
+                                            1   ??? (Binance + 111530472) [0x106cc91e8]
+                                              1   ??? (Binance + 118844200) [0x1073c2b28]
+                                                1   ??? (Foundation + 792344) [0x18265d718]
+                                                  1   ??? (Foundation + 224520) [0x1825d2d08]
+                                                    1   ??? (CoreFoundation + 297756) [0x183969b1c]
+                                                      1   ??? (CoreFoundation + 229460) [0x183959054]
+                                                        1   ??? (CoreFoundation + 232964) [0x183959e04]
+                                                          1   ??? (CoreFoundation + 42384) [0x18392b590]
+                          1   ??? (libsystem_blocks.dylib + 4948) [0x20e9d4354]
+                            1   ??? (libsystem_blocks.dylib + 6224) [0x20e9d4850]
+                              1   ??? (Binance + 25938700) [0x101b28b0c]
+                                1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                  1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                    1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                      1   ??? (CoreFoundation + 94092) [0x183937f8c]
+                                        1   ??? (CoreFoundation + 93824) [0x183937e80]
+                                          1   ??? (Binance + 25935852) [0x101b27fec]
+                                            1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                              1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                  1   ??? (Binance + 25936168) [0x101b28128]
+                                                    1   ??? (UIKitCore + 476380) [0x1862984dc]
+                                                      1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                        1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                          1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                            1   ??? (UIKitCore + 476452) [0x186298524]
+                                                              1   ??? (UIKitCore + 3429216) [0x186569360]
+                                                                1   ??? (CoreFoundation + 37780) [0x18392a394]
+                                                                  1   ??? (CoreGraphics + 294628) [0x185aa2ee4]
+                                                                    1   ??? (CoreFoundation + 38816) [0x18392a7a0]
+                                                                      1   ??? (CoreGraphics + 14248) [0x185a5e7a8]
+                                                                        1   ??? (CoreGraphics + 294876) [0x185aa2fdc]
+                                                                          1   ??? (CoreFoundation + 38708) [0x18392a734]
+                                                                            1   ??? (libsystem_malloc.dylib + 20544) [0x193fd6040]
+                                                                              1   ??? (libsystem_kernel.dylib + 24204) [0x1d524ae8c]
+              2   ??? (CoreFoundation + 68888) [0x183931d18]
+                1   ??? (CoreFoundation + 79220) [0x183934574]
+                  1   ??? (CoreFoundation + 78372) [0x183934224]
+                    1   ??? (CoreFoundation + 61416) [0x18392ffe8]
+                      1   ??? (libobjc.A.dylib + 43924) [0x180eaeb94]
+                        1   ??? (libobjc.A.dylib + 44296) [0x180eaed08]
+                          1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                            1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                              1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                  1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                    1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                      1   ??? (Binance + 26492460) [0x101bafe2c]
+                                        1   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                          1   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                            1   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                              1   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                1   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                  1   ??? (CoreFoundation + 414480) [0x183986310]
+                1   ??? (CoreFoundation + 79180) [0x18393454c]
+                  1   ??? (CoreFoundation + 77520) [0x183933ed0]
+                    1   ??? (Binance + 26408068) [0x101b9b484]
+                      1   ??? (Binance + 26159168) [0x101b5e840]
+                        1   ??? (Binance + 26160724) [0x101b5ee54]
+                          1   ??? (QuartzCore + 1092780) [0x1855b3cac]
+                            1   ??? (QuartzCore + 85012) [0x1854bdc14]
+                              1   ??? (Binance + 25951852) [0x101b2be6c]
+                                1   ??? (Binance + 26156656) [0x101b5de70]
+                                  1   ??? (Binance + 26200884) [0x101b68b34]
+                                    1   ??? (Binance + 26157164) [0x101b5e06c]
+                                      1   ??? (Binance + 26157300) [0x101b5e0f4]
+                                        1   ??? (Binance + 26211488) [0x101b6b4a0]
+                                          1   ??? (Binance + 26585876) [0x101bc6b14]
+                                            1   ??? (Binance + 26585084) [0x101bc67fc]
+                                              1   ??? (Binance + 26582084) [0x101bc5c44]
+                                                1   ??? (CoreFoundation + 561252) [0x1839aa064]
+                                                  1   ??? (libcache.dylib + 8024) [0x22bf6df58]
+                                                    1   ??? (libcache.dylib + 2680) [0x22bf6ca78]
+                                                      1   ??? (libcache.dylib + 9148) [0x22bf6e3bc]
+                                                        1   ??? (libcache.dylib + 8988) [0x22bf6e31c]
+                                                          1   ??? (libcache.dylib + 9292) [0x22bf6e44c]
+                                                            1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                              1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                                1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                                  1   ??? (libobjc.A.dylib + 48364) [0x180eafcec]
+                                                                    1   ??? (libobjc.A.dylib + 24332) [0x180ea9f0c]
+                                                                      1   ??? (libobjc.A.dylib + 56340) [0x180eb1c14]
+                                                                        1   ??? (Binance + 26492460) [0x101bafe2c]
+                                                                          1   ??? (UIFoundation + 332228) [0x18f4001c4]
+                                                                            1   ??? (UIFoundation + 127984) [0x18f3ce3f0]
+                                                                              1   ??? (CoreFoundation + 367648) [0x18397ac20]
+                                                                                1   ??? (CoreFoundation + 368140) [0x18397ae0c]
+                                                                                  1   ??? (CoreFoundation + 368496) [0x18397af70]
+                                                                                    1   ??? (CoreFoundation + 414480) [0x183986310]
+                                                                                      1   <p-core>
+  8   ??? (libsystem_pthread.dylib + 2744) [0x20e9d7ab8]
+    8   ??? (libsystem_pthread.dylib + 13124) [0x20e9da344]
+      8   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 560744) [0x1243b4e68]
+        8   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 561496) [0x1243b5158]
+          8   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 562296) [0x1243b5478]
+            8   ??? (CoreFoundation + 75884) [0x18393386c]
+              8   ??? (CoreFoundation + 69792) [0x1839320a0]
+                8   ??? (CoreFoundation + 104712) [0x18393a908]
+                  8   ??? (CoreFoundation + 105868) [0x18393ad8c]
+                    8   ??? (CoreFoundation + 106700) [0x18393b0cc]
+                      8   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 562060) [0x1243b538c]
+                        8   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 548116) [0x1243b1d14]
+                          4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6153568) [0x12490a560]
+                            4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5954692) [0x1248d9c84]
+                              4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6075368) [0x1248f73e8]
+                                4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 7640520) [0x124a755c8]
+                                  4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6537280) [0x124968040]
+                                    4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 48012) [0x11e12fb8c]
+                                      4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 299416) [0x11e16d198]
+                                        4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 299308) [0x11e16d12c]
+                                          4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 299368) [0x11e16d168]
+                                            4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 271132) [0x11e16631c]
+                                              4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 25323108) [0x11f94a664]
+                                                4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 25322328) [0x11f94a358]
+                                                  4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 195112) [0x11e153a28]
+                                                    4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 194928) [0x11e153970]
+                                                      4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 824620) [0x11e1ed52c]
+                                                        4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 824904) [0x11e1ed648]
+                                                          4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 825232) [0x11e1ed790]
+                                                            4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 825804) [0x11e1ed9cc]
+                                                              4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24158628) [0x11f82e1a4]
+                                                                4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24158688) [0x11f82e1e0]
+                                                                  4   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24160408) [0x11f82e898]
+                                                                    3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24161340) [0x11f82ec3c]
+                                                                      3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24163948) [0x11f82f66c]
+                                                                        3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24163680) [0x11f82f560]
+                                                                          3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 5406332) [0x11e64be7c]
+                                                                            3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 5404516) [0x11e64b764]
+                                                                              3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 13888520) [0x11ee62c08]
+                                                                                3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 5404328) [0x11e64b6a8]
+                                                                                  3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 5404516) [0x11e64b764]
+                                                                                    3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 13865688) [0x11ee5d2d8]
+                                                                                      3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 13866100) [0x11ee5d474]
+                                                                                        3   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4017416) [0x11e4f8d08]
+                                                                                          2   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23780356) [0x11f7d1c04]
+                                                                                            2   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23819908) [0x11f7db684]
+                                                                                              2   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 26042596) [0x11f9fa0e4]
+                                                                                                1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4602032) [0x11e5878b0]
+                                                                                                  1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4484860) [0x11e56aefc]
+                                                                                                    1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4359664) [0x11e54c5f0]
+                                                                                                      1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4484284) [0x11e56acbc]
+                                                                                                        1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4484192) [0x11e56ac60]
+                                                                                                          1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4343352) [0x11e548638]
+                                                                                                            1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4085744) [0x11e5097f0]
+                                                                                                              1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4062700) [0x11e503dec]
+                                                                                                                1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23848672) [0x11f7e26e0]
+                                                                                                                  1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23848792) [0x11f7e2758]
+                                                                                                                    1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23850064) [0x11f7e2c50]
+                                                                                                                      1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23854528) [0x11f7e3dc0]
+                                                                                                                        1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23854528) [0x11f7e3dc0]
+                                                                                                                          1   ??? (libsystem_m.dylib + 16252) [0x20e9e7f7c]
+                                                                                                                            1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+                                                                                                1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4601828) [0x11e5877e4]
+                                                                                                  1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4602732) [0x11e587b6c]
+                                                                                                    1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4603536) [0x11e587e90]
+                                                                                                      1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 4342348) [0x11e54824c]
+                                                                                                        1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+                                                                                          1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 23780548) [0x11f7d1cc4]
+                                                                                            1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 2984344) [0x11e3fc998]
+                                                                                              1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 2985232) [0x11e3fcd10]
+                                                                                                1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+                                                                    1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24161492) [0x11f82ecd4]
+                                                                      1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24161688) [0x11f82ed98]
+                                                                        1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 24162852) [0x11f82f224]
+                                                                          1   ??? (<EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F> + 20196) [0x11e128ee4]
+                                                                            1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, p-core>
+                          4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6095448) [0x1248fc258]
+                            4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6003072) [0x1248e5980]
+                              4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6005092) [0x1248e6164]
+                                4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5997880) [0x1248e4538]
+                                  4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 555120) [0x1243b3870]
+                                    4   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6001380) [0x1248e52e4]
+                                      3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5999672) [0x1248e4c38]
+                                        3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5180620) [0x12481cccc]
+                                          3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5227364) [0x124828364]
+                                            3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                              3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5239640) [0x12482b358]
+                                                3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                                  3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5239640) [0x12482b358]
+                                                    3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                                      3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5239640) [0x12482b358]
+                                                        3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                                          3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5239640) [0x12482b358]
+                                                            3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                                              3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5239640) [0x12482b358]
+                                                                3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5198984) [0x124821488]
+                                                                  3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5203940) [0x1248227e4]
+                                                                    3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1354636) [0x124476b8c]
+                                                                      3   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1262380) [0x12446032c]
+                                                                        2   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1556288) [0x1244a7f40]
+                                                                          2   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1535976) [0x1244a2fe8]
+                                                                            2   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2686352) [0x1245bbd90]
+                                                                              2   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2996524) [0x12460792c]
+                                                                                2   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2997052) [0x124607b3c]
+                                                                                  1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2987908) [0x124605784]
+                                                                                    1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 3417076) [0x12466e3f4]
+                                                                                      1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2906056) [0x1245f17c8]
+                                                                                        1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1598068) [0x1244b2274]
+                                                                                          1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1913308) [0x1244ff1dc]
+                                                                                            1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1900880) [0x1244fc150]
+                                                                                              1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1906044) [0x1244fd57c]
+                                                                                                1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1910776) [0x1244fe7f8]
+                                                                                                  1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+                                                                                  1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2987696) [0x1246056b0]
+                                                                                    1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 3113268) [0x124624134]
+                                                                                      1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2909372) [0x1245f24bc]
+                                                                                        1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1968016) [0x12450c790]
+                                                                                          1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1960188) [0x12450a8fc]
+                                                                                            1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1959292) [0x12450a57c]
+                                                                                              1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, p-core>
+                                                                        1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1555340) [0x1244a7b8c]
+                                                                          1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 1535236) [0x1244a2d04]
+                                                                            1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2684128) [0x1245bb4e0]
+                                                                              1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2985860) [0x124604f84]
+                                                                                1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 2986768) [0x124605310]
+                                                                                  1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+                                      1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6000084) [0x1248e4dd4]
+                                        1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5253048) [0x12482e7b8]
+                                          1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 5252980) [0x12482e774]
+                                            1   ??? (<4C4C442D-5555-3144-A141-4532C49FFF51> + 6306452) [0x12492fa94]
+                                              1   <Effective Thread QoS Unspecified, Requested Thread QoS Unspecified>
+
+  Binary Images:
+           0x10026c000 -                ???  com.czzhao.binance 3.23.1 (1.261030.2) <79E0C405-E2B4-3E94-93D1-3C05DD38C382>  /private/var/containers/Bundle/Application/37E84A8C-E28D-44F7-800D-D6670011FCE7/Binance.app/Binance
+           0x11e124000 -                ???  ???                                    <EEDC4DA2-9D36-3BE7-9B89-E4BFF59FBB9F>
+           0x12432c000 -                ???  ???                                    <4C4C442D-5555-3144-A141-4532C49FFF51>
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib                        <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x181fd5000 -        0x18253e35f  libswiftCore.dylib                     <A35E0675-48C6-3ACF-B42A-4CD8431BD7F7>  /usr/lib/swift/libswiftCore.dylib
+           0x18259c000 -        0x1832100df  Foundation                             <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x18347f000 -        0x1836d97bf  Metal                                  <73D9A688-FFC0-3E0E-B6F3-7D1377A362C5>  /System/Library/Frameworks/Metal.framework/Metal
+           0x183921000 -        0x183e9efff  CoreFoundation                         <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x185288000 -        0x1854a883f  CoreTelephony                          <CF88E1F2-9B70-3B41-BEEE-414E8B5EA899>  /System/Library/Frameworks/CoreTelephony.framework/CoreTelephony
+           0x1854a9000 -        0x1858636bf  QuartzCore                             <2209349C-88B3-361D-A67F-4A24223EB208>  /System/Library/Frameworks/QuartzCore.framework/QuartzCore
+           0x185a5b000 -        0x186165eff  CoreGraphics                           <D3ABFA3D-33EA-360A-8224-C30D4B96616B>  /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+           0x186224000 -        0x1881663df  UIKitCore                              <7C334577-517A-3DE9-9F2F-58123A3B9217>  /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib                      <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18c46b000 -        0x18c52fc1f  IOKit                                  <F4F8ED0E-3429-33F9-B810-8817BB4A5F32>  /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+           0x18cfa7000 -        0x18cfbd560  libswiftDispatch.dylib                 <FCF41129-5D5A-3F0A-9CD8-F17CD3A97E62>  /usr/lib/swift/libswiftDispatch.dylib
+           0x18d084000 -        0x18d179a07  Combine                                <0F5B043A-9F2F-32B9-A189-A19C032D3A1B>  /System/Library/Frameworks/Combine.framework/Combine
+           0x18d7ba000 -        0x18da7fe03  libicucore.A.dylib                     <756B7A03-D2F3-3EEA-8B0B-04D17011057C>  /usr/lib/libicucore.A.dylib
+           0x18f3af000 -        0x18f51177f  UIFoundation                           <DC56D92A-5990-36F3-A2FE-BD139FC97A01>  /System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation
+           0x193fd1000 -        0x194010fef  libsystem_malloc.dylib                 <03728D52-E548-3141-86D6-8244DC64DA61>  /usr/lib/system/libsystem_malloc.dylib
+           0x1aadde000 -        0x1aae7887b  dyld                                   <3B2B51CF-0657-3DA4-8C1F-211B13A55465>  /usr/lib/dyld
+           0x1d1208000 -        0x1d1210c7f  GraphicsServices                       <6F98303A-8A76-36DD-9B51-0AD06FE5335E>  /System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib                 <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib               <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x20e9d3000 -        0x20e9d6120  libsystem_blocks.dylib                 <657A18A5-04FD-37CA-A621-56B9B1B37090>  /usr/lib/system/libsystem_blocks.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib                <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20e9e4000 -        0x20ea21017  libsystem_m.dylib                      <4EC1C55F-071F-3812-AFC2-B019E7DADA0E>  /usr/lib/system/libsystem_m.dylib
+           0x21dacb000 -        0x21db0b23f  IOGPU                                  <8953F24E-79E2-3CA7-9712-0DBA8C613581>  /System/Library/PrivateFrameworks/IOGPU.framework/IOGPU
+           0x22bf6c000 -        0x22bf710b7  libcache.dylib                         <9EB1730A-33C1-3147-9D7E-B75D69C404AF>  /usr/lib/system/libcache.dylib

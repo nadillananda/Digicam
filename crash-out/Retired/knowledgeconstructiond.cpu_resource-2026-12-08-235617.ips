@@ -1,0 +1,450 @@
+{"duration_ms":"96978","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"F2581CDC-A38C-34A4-A10A-52403ACF2664","is_first_party":0,"incident_id":"730AD9E8-A326-4C8C-858E-29040C5F27BF","timestamp":"2026-12-08 23:56:17.00 +0700","app_name":"knowledgeconstructiond","name":"knowledgeconstructiond"}
+Date/Time:        2026-12-08 23:54:30.830 +0700
+End time:         2026-12-08 23:56:07.807 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 730AD9E8-A326-4C8C-858E-29040C5F27BF
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          knowledgeconstructiond
+Path:             /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/knowledgeconstructiond
+Resource Coalition: "com.apple.knowledgeconstructiond"(1143)
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              50856
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 97 seconds (93% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     97s
+Duration:         96.98s
+Duration Sampled: 88.13s (event starts 5.12s before samples, event ends 3.72s after samples)
+Steps:            14
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 6.72% (328.75 MB / 4895.27 MB)
+
+Time Since Boot:  1286665s
+Time Awake Since Boot: 627693s
+Time Since Wake:  6s
+
+Total CPU Time:   185.974s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  8513.60 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 69.31% (13862/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        id_ID QWERTY;ml=3, en_US QWERTY;ml=1
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  8  ??? (libswift_Concurrency.dylib + 414188) [0x18f3941ec]
+  8  ??? (IntelligencePlatformCore + 235720) [0x1c84f58c8]
+  8  ??? (IntelligencePlatformCore + 6631372) [0x1c8b0efcc]
+  8  ??? (IntelligencePlatformCore + 6479960) [0x1c8aea058]
+  8  ??? (IntelligencePlatformCore + 6478548) [0x1c8ae9ad4]
+  8  ??? (IntelligencePlatformCore + 235720) [0x1c84f58c8]
+  8  ??? (IntelligencePlatformCore + 6683888) [0x1c8b1bcf0]
+  8  ??? (IntelligencePlatformCore + 6690072) [0x1c8b1d518]
+  8  ??? (IntelligencePlatformCore + 5556576) [0x1c8a08960]
+  8  ??? (IntelligencePlatformCore + 7247864) [0x1c8ba57f8]
+  8  ??? (IntelligencePlatformCore + 7253992) [0x1c8ba6fe8]
+  8  ??? (IntelligencePlatformCore + 3565468) [0x1c882279c]
+  5  ??? (IntelligencePlatformCore + 6352552) [0x1c8acaea8]
+  5  ??? (IntelligencePlatformCore + 2127192) [0x1c86c3558]
+  5  ??? (IntelligencePlatformCore + 2128108) [0x1c86c38ec]
+  5  ??? (IntelligencePlatformCore + 199880) [0x1c84eccc8]
+  5  ??? (GRDBInternal + 6664) [0x24e868a08]
+  5  ??? (GRDBInternal + 6572) [0x24e8689ac]
+  5  ??? (GRDBInternal + 6700) [0x24e868a2c]
+  5  ??? (GRDBInternal + 5584) [0x24e8685d0]
+  5  ??? (libswiftDispatch.dylib + 7268) [0x18cfa8c64]
+  5  ??? (libswiftDispatch.dylib + 5624) [0x18cfa85f8]
+  5  ??? (libswiftDispatch.dylib + 5176) [0x18cfa8438]
+  5  ??? (libswiftDispatch.dylib + 7676) [0x18cfa8dfc]
+  5  ??? (libswiftDispatch.dylib + 7512) [0x18cfa8d58]
+  5  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+  5  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  5  ??? (libswiftDispatch.dylib + 7308) [0x18cfa8c8c]
+  5  ??? (libswiftDispatch.dylib + 7728) [0x18cfa8e30]
+  5  ??? (libswiftDispatch.dylib + 7972) [0x18cfa8f24]
+  5  ??? (libswiftDispatch.dylib + 8124) [0x18cfa8fbc]
+  5  ??? (libswiftDispatch.dylib + 7768) [0x18cfa8e58]
+  5  ??? (GRDBInternal + 9948) [0x24e8696dc]
+  5  ??? (GRDBInternal + 9764) [0x24e869624]
+  5  ??? (GRDBInternal + 12816) [0x24e86a210]
+  5  ??? (GRDBInternal + 10256) [0x24e869810]
+  5  ??? (GRDBInternal + 12900) [0x24e86a264]
+  5  ??? (GRDBInternal + 87680) [0x24e87c680]
+  5  ??? (GRDBInternal + 87704) [0x24e87c698]
+  5  ??? (GRDBInternal + 87656) [0x24e87c668]
+  5  ??? (GRDBInternal + 16660) [0x24e86b114]
+  5  ??? (IntelligencePlatformCore + 2139748) [0x1c86c6664]
+  5  ??? (IntelligencePlatformCore + 2139844) [0x1c86c66c4]
+  5  ??? (IntelligencePlatformCore + 2133748) [0x1c86c4ef4]
+  5  ??? (IntelligencePlatformCore + 2137496) [0x1c86c5d98]
+  5  ??? (IntelligencePlatformCore + 6387828) [0x1c8ad3874]
+  4  ??? (IntelligencePlatformCore + 6355040) [0x1c8acb860]
+  4  ??? (IntelligencePlatformCore + 6347020) [0x1c8ac990c]
+  4  ??? (IntelligencePlatformCore + 4932864) [0x1c8970500]
+  4  ??? (Foundation + 2924200) [0x182865ea8]
+  4  ??? (DataDetectorsCore + 86236) [0x19fe1b0dc]
+  2  ??? (libsystem_kernel.dylib + 26244) [0x1d524b684]
+
+
+Powerstats for:   knowledgeconstructiond [50856] [unique pid 150737]
+UUID:             F2581CDC-A38C-34A4-A10A-52403ACF2664
+Path:             /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/knowledgeconstructiond
+Resource Coalition: 8 samples "com.apple.knowledgeconstructiond"(1143)
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        6368 KB -> 6960 KB (+592 KB)
+Pageins:          237 pages
+Start time:       2026-12-08 23:54:35.953 +0700
+End time:         2026-12-08 23:56:04.086 +0700
+Num samples:      8 (57%)
+Num threads:      1
+Primary state:    8 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    8 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 8 samples on AC
+  8  ??? (libswift_Concurrency.dylib + 414188) [0x18f3941ec]
+    8  ??? (IntelligencePlatformCore + 235720) [0x1c84f58c8]
+      8  ??? (IntelligencePlatformCore + 6631372) [0x1c8b0efcc]
+        8  ??? (IntelligencePlatformCore + 6479960) [0x1c8aea058]
+          8  ??? (IntelligencePlatformCore + 6478548) [0x1c8ae9ad4]
+            8  ??? (IntelligencePlatformCore + 235720) [0x1c84f58c8]
+              8  ??? (IntelligencePlatformCore + 6683888) [0x1c8b1bcf0]
+                8  ??? (IntelligencePlatformCore + 6690072) [0x1c8b1d518]
+                  8  ??? (IntelligencePlatformCore + 5556576) [0x1c8a08960]
+                    8  ??? (IntelligencePlatformCore + 7247864) [0x1c8ba57f8]
+                      8  ??? (IntelligencePlatformCore + 7253992) [0x1c8ba6fe8]
+                        8  ??? (IntelligencePlatformCore + 3565468) [0x1c882279c]
+                          5  ??? (IntelligencePlatformCore + 6352552) [0x1c8acaea8]
+                            5  ??? (IntelligencePlatformCore + 2127192) [0x1c86c3558]
+                              5  ??? (IntelligencePlatformCore + 2128108) [0x1c86c38ec]
+                                5  ??? (IntelligencePlatformCore + 199880) [0x1c84eccc8]
+                                  5  ??? (GRDBInternal + 6664) [0x24e868a08]
+                                    5  ??? (GRDBInternal + 6572) [0x24e8689ac]
+                                      5  ??? (GRDBInternal + 6700) [0x24e868a2c]
+                                        5  ??? (GRDBInternal + 5584) [0x24e8685d0]
+                                          5  ??? (libswiftDispatch.dylib + 7268) [0x18cfa8c64]
+                                            5  ??? (libswiftDispatch.dylib + 5624) [0x18cfa85f8]
+                                              5  ??? (libswiftDispatch.dylib + 5176) [0x18cfa8438]
+                                                5  ??? (libswiftDispatch.dylib + 7676) [0x18cfa8dfc]
+                                                  5  ??? (libswiftDispatch.dylib + 7512) [0x18cfa8d58]
+                                                    5  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                      5  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                        5  ??? (libswiftDispatch.dylib + 7308) [0x18cfa8c8c]
+                                                          5  ??? (libswiftDispatch.dylib + 7728) [0x18cfa8e30]
+                                                            5  ??? (libswiftDispatch.dylib + 7972) [0x18cfa8f24]
+                                                              5  ??? (libswiftDispatch.dylib + 8124) [0x18cfa8fbc]
+                                                                5  ??? (libswiftDispatch.dylib + 7768) [0x18cfa8e58]
+                                                                  5  ??? (GRDBInternal + 9948) [0x24e8696dc]
+                                                                    5  ??? (GRDBInternal + 9764) [0x24e869624]
+                                                                      5  ??? (GRDBInternal + 12816) [0x24e86a210]
+                                                                        5  ??? (GRDBInternal + 10256) [0x24e869810]
+                                                                          5  ??? (GRDBInternal + 12900) [0x24e86a264]
+                                                                            5  ??? (GRDBInternal + 87680) [0x24e87c680]
+                                                                              5  ??? (GRDBInternal + 87704) [0x24e87c698]
+                                                                                5  ??? (GRDBInternal + 87656) [0x24e87c668]
+                                                                                  5  ??? (GRDBInternal + 16660) [0x24e86b114]
+                                                                                    5  ??? (IntelligencePlatformCore + 2139748) [0x1c86c6664]
+                                                                                      5  ??? (IntelligencePlatformCore + 2139844) [0x1c86c66c4]
+                                                                                        5  ??? (IntelligencePlatformCore + 2133748) [0x1c86c4ef4]
+                                                                                          5  ??? (IntelligencePlatformCore + 2137496) [0x1c86c5d98]
+                                                                                            5  ??? (IntelligencePlatformCore + 6387828) [0x1c8ad3874]
+                                                                                              4  ??? (IntelligencePlatformCore + 6355040) [0x1c8acb860]
+                                                                                                4  ??? (IntelligencePlatformCore + 6347020) [0x1c8ac990c]
+                                                                                                  4  ??? (IntelligencePlatformCore + 4932864) [0x1c8970500]
+                                                                                                    4  ??? (Foundation + 2924200) [0x182865ea8]
+                                                                                                      4  ??? (DataDetectorsCore + 86236) [0x19fe1b0dc]
+                                                                                                        2  ??? (libsystem_kernel.dylib + 26244) [0x1d524b684]
+                                                                                                        1  ??? (DataDetectorsCore + 12296) [0x19fe09008]
+                                                                                                          1  ??? (DataDetectorsCore + 16560) [0x19fe0a0b0]
+                                                                                                            1  ??? (libc++abi.dylib + 100312) [0x20e90a7d8]
+                                                                                                              1  ??? [0x21229afe0]
+                                                                                                        1  ??? (DataDetectorsCore + 11640) [0x19fe08d78]
+                                                                                                          1  ??? (DataDetectorsCore + 12892) [0x19fe0925c]
+                                                                                                            1  ??? (DataDetectorsCore + 14448) [0x19fe09870]
+                                                                                                              1  ??? (CoreFoundation + 244900) [0x18395cca4]
+                                                                                                                1  ??? (CoreFoundation + 179184) [0x18394cbf0]
+                                                                                                                  1  ??? (CoreFoundation + 1050520) [0x183a21798]
+                                                                                              1  ??? (IntelligencePlatformCore + 6355984) [0x1c8acbc10]
+                                                                                                1  ??? (IntelligencePlatformCore + 6347020) [0x1c8ac990c]
+                                                                                                  1  ??? (IntelligencePlatformCore + 4932864) [0x1c8970500]
+                                                                                                    1  ??? (Foundation + 2924200) [0x182865ea8]
+                                                                                                      1  ??? (DataDetectorsCore + 86236) [0x19fe1b0dc]
+                                                                                                        1  ??? (DataDetectorsCore + 11640) [0x19fe08d78]
+                                                                                                          1  ??? (DataDetectorsCore + 12552) [0x19fe09108]
+                                                                                                            1  ??? (CoreFoundation + 843868) [0x1839ef05c]
+                                                                                                              1  ??? (Foundation + 708776) [0x1826490a8]
+                                                                                                                1  ??? (Foundation + 655008) [0x18263bea0]
+                                                                                                                  1  ??? (CoreFoundation + 768416) [0x1839dc9a0]
+                                                                                                                    1  ??? (CoreFoundation + 551752) [0x1839a7b48]
+                                                                                                                      1  ??? (libsystem_platform.dylib + 12752) [0x20e92f1d0]
+                          3  ??? (IntelligencePlatformCore + 6352416) [0x1c8acae20]
+                            3  ??? (IntelligencePlatformCore + 2127148) [0x1c86c352c]
+                              3  ??? (IntelligencePlatformCore + 2128108) [0x1c86c38ec]
+                                3  ??? (IntelligencePlatformCore + 199880) [0x1c84eccc8]
+                                  3  ??? (GRDBInternal + 6664) [0x24e868a08]
+                                    3  ??? (GRDBInternal + 6572) [0x24e8689ac]
+                                      3  ??? (GRDBInternal + 6700) [0x24e868a2c]
+                                        3  ??? (GRDBInternal + 5584) [0x24e8685d0]
+                                          3  ??? (libswiftDispatch.dylib + 7268) [0x18cfa8c64]
+                                            3  ??? (libswiftDispatch.dylib + 5624) [0x18cfa85f8]
+                                              3  ??? (libswiftDispatch.dylib + 5176) [0x18cfa8438]
+                                                3  ??? (libswiftDispatch.dylib + 7676) [0x18cfa8dfc]
+                                                  3  ??? (libswiftDispatch.dylib + 7512) [0x18cfa8d58]
+                                                    3  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                      3  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                        3  ??? (libswiftDispatch.dylib + 7308) [0x18cfa8c8c]
+                                                          3  ??? (libswiftDispatch.dylib + 7728) [0x18cfa8e30]
+                                                            3  ??? (libswiftDispatch.dylib + 7972) [0x18cfa8f24]
+                                                              3  ??? (libswiftDispatch.dylib + 8124) [0x18cfa8fbc]
+                                                                3  ??? (libswiftDispatch.dylib + 7768) [0x18cfa8e58]
+                                                                  3  ??? (GRDBInternal + 9948) [0x24e8696dc]
+                                                                    3  ??? (GRDBInternal + 9764) [0x24e869624]
+                                                                      3  ??? (GRDBInternal + 12816) [0x24e86a210]
+                                                                        3  ??? (GRDBInternal + 10256) [0x24e869810]
+                                                                          3  ??? (GRDBInternal + 12900) [0x24e86a264]
+                                                                            3  ??? (GRDBInternal + 87680) [0x24e87c680]
+                                                                              3  ??? (GRDBInternal + 87704) [0x24e87c698]
+                                                                                3  ??? (GRDBInternal + 87656) [0x24e87c668]
+                                                                                  3  ??? (GRDBInternal + 16660) [0x24e86b114]
+                                                                                    3  ??? (IntelligencePlatformCore + 2139620) [0x1c86c65e4]
+                                                                                      3  ??? (IntelligencePlatformCore + 2139844) [0x1c86c66c4]
+                                                                                        3  ??? (IntelligencePlatformCore + 2136676) [0x1c86c5a64]
+                                                                                          3  ??? (IntelligencePlatformCore + 2137496) [0x1c86c5d98]
+                                                                                            3  ??? (IntelligencePlatformCore + 6387788) [0x1c8ad384c]
+                                                                                              3  ??? (IntelligencePlatformCore + 6368120) [0x1c8aceb78]
+                                                                                                3  ??? (IntelligencePlatformCore + 6347020) [0x1c8ac990c]
+                                                                                                  3  ??? (IntelligencePlatformCore + 4932864) [0x1c8970500]
+                                                                                                    3  ??? (Foundation + 2924200) [0x182865ea8]
+                                                                                                      3  ??? (DataDetectorsCore + 86236) [0x19fe1b0dc]
+                                                                                                        2  ??? (DataDetectorsCore + 12240) [0x19fe08fd0]
+                                                                                                          2  ??? (DataDetectorsCore + 14596) [0x19fe09904]
+                                                                                                            2  ??? (DataDetectorsCore + 15632) [0x19fe09d10]
+                                                                                                              2  ??? (DataDetectorsCore + 16120) [0x19fe09ef8]
+                                                                                                                2  ??? (libsystem_kernel.dylib + 27768) [0x1d524bc78]
+                                                                                                        1  ??? (libsystem_kernel.dylib + 26244) [0x1d524b684]
+
+  Binary Images:
+           0x104dd4000 -        0x104ddffff  knowledgeconstructiond     <F2581CDC-A38C-34A4-A10A-52403ACF2664>  /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/knowledgeconstructiond
+           0x18259c000 -        0x1832100df  Foundation                 <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation             <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib          <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18cfa7000 -        0x18cfbd560  libswiftDispatch.dylib     <FCF41129-5D5A-3F0A-9CD8-F17CD3A97E62>  /usr/lib/swift/libswiftDispatch.dylib
+           0x18f32f000 -        0x18f3aefff  libswift_Concurrency.dylib <742D0AE1-B26B-3C09-BB99-E1FBE8773821>  /usr/lib/swift/libswift_Concurrency.dylib
+           0x19fe06000 -        0x19fe4b99f  DataDetectorsCore          <22714971-2344-3BF1-A6DB-EE6E62D9D523>  /System/Library/PrivateFrameworks/DataDetectorsCore.framework/DataDetectorsCore
+           0x1c84bc000 -        0x1c90d831f  IntelligencePlatformCore   <13B64AC7-A2C5-3198-A46A-555214DF9F8F>  /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/IntelligencePlatformCore
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib     <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e8f2000 -        0x20e90ffff  libc++abi.dylib            <F78A5B04-8513-3AFB-8505-F93D3793E84D>  /usr/lib/libc++abi.dylib
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib   <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x24e867000 -        0x24e9f90ea  GRDBInternal               <70E0DB3A-2A4F-3A00-AF8D-A4ECFEACFB7C>  /System/Library/PrivateFrameworks/GRDBInternal.framework/GRDBInternal
+
+
+Powerstats for:   mediaanalysisd-service
+UUID:             77F5E50A-9210-3828-AB2F-11C65A00C013
+Path:             /System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd-service
+Resource Coalition: 4 samples "com.apple.mediaanalysisd.service"(1039)
+Architecture:     arm64e
+Start time:       2026-12-08 23:54:58.167 +0700
+End time:         2026-12-08 23:55:59.919 +0700
+Num samples:      4 (29%)
+Primary state:    4 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    4 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  3  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    3  ??? (libsystem_pthread.dylib + 2512) [0x20e9d79d0]
+      3  ??? (libdispatch.dylib + 83276) [0x18b8db54c]
+        3  ??? (libdispatch.dylib + 81700) [0x18b8daf24]
+          3  ??? (libdispatch.dylib + 229080) [0x18b8feed8]
+            3  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+              3  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                3  ??? (mediaanalysisd-service + 784556) [0x100ee38ac]
+                  3  ??? (mediaanalysisd-service + 1520496) [0x100f97370]
+                    3  ??? (mediaanalysisd-service + 1286172) [0x100f5e01c]
+                      3  ??? (mediaanalysisd-service + 1281704) [0x100f5cea8]
+                        1  ??? (mediaanalysisd-service + 1270568) [0x100f5a328]
+                          1  ??? (PhotosIntelligence + 2260100) [0x2595b3c84]
+                            1  ??? (PhotosIntelligence + 2242468) [0x2595af7a4]
+                              1  ??? (PhotosIntelligence + 5214448) [0x2598850f0]
+                                1  ??? (PhotosIntelligence + 5215712) [0x2598855e0]
+                                  1  ??? (PhotosIntelligence + 5153132) [0x25987616c]
+                                    1  ??? (PhotosIntelligence + 5048692) [0x25985c974]
+                                      1  ??? (PhotosIntelligence + 5170844) [0x25987a69c]
+                                        1  ??? (PhotosIntelligence + 5170652) [0x25987a5dc]
+                                          1  ??? (PhotosIntelligence + 5163356) [0x25987895c]
+                                            1  ??? (PhotosIntelligence + 5162736) [0x2598786f0]
+                                              1  ??? (PhotosIntelligence + 5160504) [0x259877e38]
+                                                1  ??? (CoreFoundation + 604144) [0x1839b47f0]
+                                                  1  ??? (Photos + 43996) [0x19d25bbdc]
+                                                    1  ??? (Photos + 44108) [0x19d25bc4c]
+                                                      1  ??? (Photos + 12964) [0x19d2542a4]
+                                                        1  ??? (Photos + 13472) [0x19d2544a0]
+                                                          1  ??? (PhotoLibraryServicesCore + 46492) [0x19df3b59c]
+                                                            1  ??? (PhotoLibraryServicesCore + 46580) [0x19df3b5f4]
+                                                              1  ??? (PhotoLibraryServicesCore + 46720) [0x19df3b680]
+                                                                1  ??? (Photos + 49968) [0x19d25d330]
+                                                                  1  ??? (Photos + 50456) [0x19d25d518]
+                                                                    1  ??? (Photos + 50888) [0x19d25d6c8]
+                                                                      1  ??? (Photos + 57208) [0x19d25ef78]
+                                                                        1  ??? (Photos + 56492) [0x19d25ecac]
+                                                                          1  ??? (PhotoLibraryServices + 33656) [0x19d5ec378]
+                                                                            1  ??? (PhotoLibraryServices + 33828) [0x19d5ec424]
+                                                                              1  ??? (CoreData + 18588) [0x18bb0e89c]
+                                                                                1  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                                  1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                    1  ??? (CoreData + 18904) [0x18bb0e9d8]
+                                                                                      1  ??? (PhotoLibraryServices + 26948) [0x19d5ea944]
+                                                                                        1  ??? (Photos + 151980) [0x19d2761ac]
+                                                                                          1  ??? (PhotoLibraryServices + 34288) [0x19d5ec5f0]
+                                                                                            1  ??? (PhotoLibraryServices + 34980) [0x19d5ec8a4]
+                                                                                              1  ??? (CoreData + 20476) [0x18bb0effc]
+                                                                                                1  ??? (CoreData + 27636) [0x18bb10bf4]
+                                                                                                  1  ??? (CoreData + 33860) [0x18bb12444]
+                                                                                                    1  ??? (CoreData + 1804652) [0x18bcc296c]
+                                                                                                      1  ??? (CoreData + 40936) [0x18bb13fe8]
+                                                                                                        1  ??? (CoreData + 62180) [0x18bb192e4]
+                                                                                                          1  ??? (CoreData + 62972) [0x18bb195fc]
+                                                                                                            1  ??? (CoreData + 51100) [0x18bb1679c]
+                                                                                                              1  ??? (CoreData + 50424) [0x18bb164f8]
+                                                                                                                1  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                                                                  1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                                    1  ??? (CoreData + 50704) [0x18bb16610]
+                                                                                                                      1  ??? (CoreData + 49060) [0x18bb15fa4]
+                                                                                                                        1  ??? (CoreData + 51464) [0x18bb16908]
+                                                                                                                          1  ??? (CoreData + 64532) [0x18bb19c14]
+                                                                                                                            1  ??? (CoreData + 225580) [0x18bb4112c]
+                                                                                                                              1  ??? (CoreData + 179032) [0x18bb35b58]
+                                                                                                                                1  ??? (libobjc.A.dylib + 7364) [0x180ea5cc4]
+                        1  ??? (mediaanalysisd-service + 1268840) [0x100f59c68]
+                          1  ??? (PhotosIntelligence + 5033144) [0x259858cb8]
+                            1  ??? (PhotosIntelligence + 5032420) [0x2598589e4]
+                              1  ??? (PhotosIntelligence + 5018324) [0x2598552d4]
+                                1  ??? (PhotosIntelligence + 5023476) [0x2598566f4]
+                                  1  ??? (PhotosIntelligence + 5028236) [0x25985798c]
+                                    1  ??? (MediaAnalysis + 1663596) [0x1bd9dc26c]
+                                      1  ??? (PhotosGraph + 5334660) [0x1d3187684]
+                                        1  ??? (PhotoLibraryServices + 3170408) [0x19d8ea068]
+                                          1  ??? (PhotoLibraryServices + 6927180) [0x19dc7f34c]
+                                            1  ??? (PhotosIntelligence + 5029096) [0x259857ce8]
+                                              1  ??? (libobjc.A.dylib + 7296) [0x180ea5c80]
+                        1  ??? (mediaanalysisd-service + 1266268) [0x100f5925c]
+                          1  ??? (IntelligencePlatform + 4651732) [0x1b46f9ad4]
+                            1  ??? (IntelligencePlatform + 4650088) [0x1b46f9468]
+                              1  ??? (mediaanalysisd-service + 1274684) [0x100f5b33c]
+                                1  ??? (Photos + 1750556) [0x19d3fc61c]
+                                  1  ??? (Photos + 129588) [0x19d270a34]
+                                    1  ??? (Photos + 1750748) [0x19d3fc6dc]
+                                      1  ??? (Photos + 131296) [0x19d2710e0]
+                                        1  ??? (Photos + 131692) [0x19d27126c]
+                                          1  ??? (Photos + 12248) [0x19d253fd8]
+                                            1  ??? (Photos + 276604) [0x19d29487c]
+                                              1  ??? (PhotoLibraryServices + 33656) [0x19d5ec378]
+                                                1  ??? (PhotoLibraryServices + 33828) [0x19d5ec424]
+                                                  1  ??? (CoreData + 18588) [0x18bb0e89c]
+                                                    1  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                      1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                        1  ??? (CoreData + 18904) [0x18bb0e9d8]
+                                                          1  ??? (PhotoLibraryServices + 26948) [0x19d5ea944]
+                                                            1  ??? (Photos + 264104) [0x19d2917a8]
+                                                              1  ??? (PhotoLibraryServices + 175600) [0x19d60edf0]
+                                                                1  ??? (CoreData + 707524) [0x18bbb6bc4]
+                                                                  1  ??? (CoreData + 705160) [0x18bbb6288]
+                                                                    1  ??? (CoreData + 707812) [0x18bbb6ce4]
+                                                                      1  ??? (CoreData + 27636) [0x18bb10bf4]
+                                                                        1  ??? (CoreData + 33860) [0x18bb12444]
+                                                                          1  ??? (CoreData + 1804652) [0x18bcc296c]
+                                                                            1  ??? (CoreData + 39516) [0x18bb13a5c]
+                                                                              1  ??? (CoreData + 62180) [0x18bb192e4]
+                                                                                1  ??? (CoreData + 62972) [0x18bb195fc]
+                                                                                  1  ??? (CoreData + 51100) [0x18bb1679c]
+                                                                                    1  ??? (CoreData + 50424) [0x18bb164f8]
+                                                                                      1  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                                        1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                          1  ??? (CoreData + 50704) [0x18bb16610]
+                                                                                            1  ??? (CoreData + 49060) [0x18bb15fa4]
+                                                                                              1  ??? (CoreData + 51464) [0x18bb16908]
+                                                                                                1  ??? (CoreData + 709200) [0x18bbb7250]
+                                                                                                  1  ??? (CoreData + 709540) [0x18bbb73a4]
+                                                                                                    1  ??? (CoreData + 712984) [0x18bbb8118]
+                                                                                                      1  ??? (CoreData + 191420) [0x18bb38bbc]
+                                                                                                        1  ??? (CoreData + 192228) [0x18bb38ee4]
+                                                                                                          1  ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+                                                                                                            1  ??? (libsqlite3.dylib + 181736) [0x1b28555e8]
+                                                                                                              1  ??? (libsqlite3.dylib + 679252) [0x1b28ced54]
+                                                                                                                1  ??? (libsqlite3.dylib + 691036) [0x1b28d1b5c]
+                                                                                                                  1  ??? (libsqlite3.dylib + 638780) [0x1b28c4f3c]
+                                                                                                                    1  ??? (libsqlite3.dylib + 105936) [0x1b2842dd0]
+                                                                                                                      1  ??? (libsqlite3.dylib + 25932) [0x1b282f54c]
+                                                                                                                        1  ??? (libsystem_kernel.dylib + 4564) [0x1d52461d4]
+  1  ??? (libsystem_pthread.dylib + 2724) [0x20e9d7aa4]
+
+  Binary Images:
+           0x100e24000 -                ???  mediaanalysisd-service   <77F5E50A-9210-3828-AB2F-11C65A00C013>  /System/Library/PrivateFrameworks/MediaAnalysis.framework/mediaanalysisd-service
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib          <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x183921000 -        0x183e9efff  CoreFoundation           <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib        <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18bb0a000 -        0x18bf0297f  CoreData                 <27604DD2-5D7F-364B-9601-28D050FFB5A9>  /System/Library/Frameworks/CoreData.framework/CoreData
+           0x19d251000 -        0x19d5e3c1f  Photos                   <2DD1196A-5131-3B34-9D4C-939D662E9279>  /System/Library/Frameworks/Photos.framework/Photos
+           0x19d5e4000 -        0x19df2fc3f  PhotoLibraryServices     <3DE442D5-CB06-3978-83AD-278FA3F8C127>  /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/PhotoLibraryServices
+           0x19df30000 -        0x19e05193f  PhotoLibraryServicesCore <62BF0F94-B6F2-3611-B44F-E9334D39320E>  /System/Library/PrivateFrameworks/PhotoLibraryServicesCore.framework/PhotoLibraryServicesCore
+           0x1b2829000 -        0x1b29a9683  libsqlite3.dylib         <662E6C63-0D76-377F-B339-B04AA884117C>  /usr/lib/libsqlite3.dylib
+           0x1b428a000 -        0x1b48869ff  IntelligencePlatform     <FDBE971B-661D-3784-9FD0-ECEB7DC80194>  /System/Library/PrivateFrameworks/IntelligencePlatform.framework/IntelligencePlatform
+           0x1bd846000 -        0x1bdd265bf  MediaAnalysis            <16C0B97D-1E88-3622-9D35-A2E29E8F6B3A>  /System/Library/PrivateFrameworks/MediaAnalysis.framework/MediaAnalysis
+           0x1d2c71000 -        0x1d34d927f  PhotosGraph              <CE105345-3600-3B12-9D22-4ECABE261CEC>  /System/Library/PrivateFrameworks/PhotosGraph.framework/PhotosGraph
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib   <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib  <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x25938c000 -        0x25999401f  PhotosIntelligence       <628C4AD4-50E8-38DB-BD27-BBDC20B743D1>  /System/Library/PrivateFrameworks/PhotosIntelligence.framework/PhotosIntelligence
+
+
+Powerstats for:   kernel_task
+UUID:             CE9A111E-EB70-35E0-9263-12D622143384
+Version:          Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020
+Resource Coalition: 2 samples 1
+Architecture:     arm64
+Start time:       2026-12-08 23:54:42.228 +0700
+End time:         2026-12-08 23:54:54.656 +0700
+Num samples:      2 (14%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    2 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+ *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7277680) [0xfffffff0084f8c70]
+   *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7275200) [0xfffffff0084f82c0]
+     *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7289868) [0xfffffff0084fbc0c]
+       *2  ??? (IONVMeFamily + 178288) [0xfffffff009aa19b0]
+         *2  ??? (IONVMeFamily + 188592) [0xfffffff009aa41f0]
+           *2  ??? (IONVMeFamily + 240296) [0xfffffff009ab0be8]
+             *2  ??? (IOStorageFamily + 23056) [0xfffffff009b95550]
+               *1  ??? (IOStorageFamily + 100160) [0xfffffff009ba8280]
+                 *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7402240) [0xfffffff008517300]
+                   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7408584) [0xfffffff008518bc8]
+                     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 828268) [0xfffffff007ed236c]
+               *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1802088) [0xfffffff007fbff68]
+                 *1  ??? (apfs + 342228) [0xfffffff009ed9a94]
+                   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1854336) [0xfffffff007fccb80]
+                     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 516172) [0xfffffff007e8604c]
+                       *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 773404) [0xfffffff007ec4d1c]
+                         *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1684776) [0xfffffff007fa3528]
+
+  Binary Images:
+   *0xfffffff007e08000 - 0xfffffff0085f3fff  ??? (24.6.0)                             <CE9A111E-EB70-35E0-9263-12D622143384>__TEXT_EXEC
+   *0xfffffff009a76140 - 0xfffffff009ad69cb  com.apple.iokit.IONVMeFamily (2.1.0)     <D5676285-7F93-331C-85BA-6F39760BEB20>__TEXT_EXEC  /System/Library/Extensions/IONVMeFamily.kext/IONVMeFamily
+   *0xfffffff009b8fb40 - 0xfffffff009bad4df  com.apple.iokit.IOStorageFamily (2.1)    <AD100128-A6AC-38B0-A6AB-D2FF312F1CED>__TEXT_EXEC  /System/Library/Extensions/IOStorageFamily.kext/IOStorageFamily
+   *0xfffffff009e861c0 - 0xfffffff009fc6be7  com.apple.filesystems.apfs (2332.140.13) <B83192BC-3920-373C-A9C3-EAFF69828A39>__TEXT_EXEC  /System/Library/Extensions/apfs.kext/apfs

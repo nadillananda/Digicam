@@ -1,0 +1,2836 @@
+{"bug_type":"278","os_version":"iPhone OS 18.7.12 (22H390)"}
+{
+  "energy_consumed" : 11863081,
+  "log_timestamp" : "2026-12-05T01:50:57+0000",
+  "hangtracer_enabled" : 500,
+  "init_count" : 2,
+  "gms_opt_in" : false,
+  "machine_config" : "iPhone11,8",
+  "language" : "en-ID",
+  "total_drain" : 87,
+  "os_variant" : 0,
+  "plugged_in_duration" : 20568,
+  "region_format" : "001",
+  "os_version" : "iPhone OS 18.7.12 (22H390)",
+  "log_version" : 13,
+  "metrics" : [
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.1",
+      "app_adamid" : 0,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.apple.mobiletimer",
+      "slice_uuid" : "DE2CDCD6-70FC-3F70-A113-F7B8075DD3BC",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "display_apl" : {
+          "totalFrameCount" : 382,
+          "averagePixelLuminance" : 6
+        },
+        "app_energy" : {
+          "bg" : {
+            "2" : 1158,
+            "4" : 537,
+            "6" : 446
+          },
+          "fg" : {
+            "3" : 14,
+            "1" : 422,
+            "6" : 92,
+            "4" : 44,
+            "2" : 87
+          },
+          "total" : {
+            "3" : 14,
+            "1" : 422,
+            "6" : 763,
+            "4" : 792,
+            "2" : 1593
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 1,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 2,
+            "location" : 0
+          },
+          "fg_total" : 6,
+          "fg_unplugged" : 6,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 4,
+            "signalBar0" : 1,
+            "signalBar4" : 0,
+            "signalBar3" : 0,
+            "signalBar2" : 0
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 7,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 0,
+          "totalReads" : 74272768
+        },
+        "memory" : {
+          "average" : 13083588,
+          "peak" : 16024496
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "8621.10.1",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "18.7.9",
+      "app_adamid" : 0,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.apple.mobilesafari",
+      "slice_uuid" : "580722E0-B2D7-34E6-A6FB-B2B755D952FE",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 1082199,
+            "totalDownload" : 10110057
+          },
+          "wifi" : {
+            "totalUpload" : 289912,
+            "totalDownload" : 2800208
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 30666,
+          "averagePixelLuminance" : 45
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 352,
+            "6" : 4569,
+            "4" : 3640,
+            "2" : 5696,
+            "11" : 2102
+          },
+          "fg" : {
+            "3" : 4258,
+            "11" : 12794,
+            "4" : 22153,
+            "1" : 44977,
+            "6" : 27805,
+            "2" : 34666,
+            "10" : 2143
+          },
+          "total" : {
+            "3" : 4258,
+            "11" : 14896,
+            "4" : 25793,
+            "1" : 44977,
+            "6" : 32374,
+            "2" : 40362,
+            "10" : 2495
+          }
+        },
+        "app_time" : {
+          "GPU" : 282,
+          "CPU" : 184,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 4507,
+            "location" : 0
+          },
+          "fg_total" : 511,
+          "fg_unplugged" : 511,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 159,
+            "signalBar0" : 0,
+            "signalBar4" : 100,
+            "signalBar3" : 0,
+            "signalBar2" : 335
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 4541,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 34586624,
+          "totalReads" : 4196196352
+        },
+        "memory" : {
+          "average" : 49536849,
+          "peak" : 107791960
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "881.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "5.1",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.weather",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 323169,
+            "totalDownload" : 1014835
+          },
+          "wifi" : {
+            "totalUpload" : 229302,
+            "totalDownload" : 417136
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 726,
+            "6" : 32370,
+            "4" : 2688,
+            "2" : 4544,
+            "11" : 16951
+          },
+          "fg" : {
+            "3" : 70
+          },
+          "total" : {
+            "3" : 70,
+            "10" : 726,
+            "6" : 32370,
+            "4" : 2688,
+            "2" : 4544,
+            "11" : 16951
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 336,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 240,
+            "location" : 0
+          },
+          "location_activity" : {
+            "threeKilometersAccuracy" : 0,
+            "bestAccuracyForNavigation" : 0,
+            "kilometerAccuracy" : 75,
+            "bestAccuracy" : 0,
+            "nearestTenMetersAccuracy" : 0,
+            "hundredMetersAccuracy" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "33AD9BA2-38B4-423F-B066-706466528560",
+      "app_build_version" : "183934987.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1756828800000&sf=143476&pgtp=Search&pgid=cfa714e0-86d6-4e8d-9e9d-f26f7bd90eec&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "5.84.1",
+      "app_adamid" : 944875099,
+      "app_arch" : "",
+      "app_bundleid" : "com.go-jek.ios",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 11843,
+            "totalDownload" : 27635
+          },
+          "wifi" : {
+            "totalUpload" : 11875,
+            "totalDownload" : 26100
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 10,
+            "6" : 615,
+            "4" : 14,
+            "2" : 20,
+            "11" : 739
+          },
+          "total" : {
+            "10" : 10,
+            "6" : 615,
+            "4" : 14,
+            "2" : 20,
+            "11" : 739
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 33,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 33,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "415.36.4",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "4.0",
+      "app_adamid" : 0,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.apple.findmy",
+      "slice_uuid" : "DB89E42B-C140-3E6E-9CA6-3E6A8C8618F8",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 447779,
+            "totalDownload" : 9496415
+          },
+          "wifi" : {
+            "totalUpload" : 136221,
+            "totalDownload" : 220717
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 1889,
+          "averagePixelLuminance" : 28
+        },
+        "app_energy" : {
+          "bg" : {
+            "6" : 49,
+            "4" : 9,
+            "2" : 13,
+            "11" : 140
+          },
+          "fg" : {
+            "3" : 170,
+            "1" : 2326,
+            "6" : 6649,
+            "4" : 1279,
+            "2" : 1842,
+            "11" : 18887
+          },
+          "total" : {
+            "3" : 170,
+            "1" : 2326,
+            "6" : 6698,
+            "4" : 1288,
+            "2" : 1855,
+            "11" : 19027
+          }
+        },
+        "app_time" : {
+          "GPU" : 52,
+          "CPU" : 10,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 5,
+            "location" : 0
+          },
+          "fg_total" : 31,
+          "fg_unplugged" : 31,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 31,
+            "signalBar0" : 0,
+            "signalBar4" : 0,
+            "signalBar3" : 0,
+            "signalBar2" : 0
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 5,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 499712,
+          "totalReads" : 173568000
+        },
+        "memory" : {
+          "average" : 140936592,
+          "peak" : 204096912
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "4380819E-AB91-4C2E-86C0-23EF315D567B",
+      "app_build_version" : "920402656.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578310200000&sf=143476&pgtp=Search&pgid=2308da2c-3a2f-49f9-8f2c-eb64cfa4bfed&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "9.2.4",
+      "app_adamid" : 324684580,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.spotify.client",
+      "slice_uuid" : "D7A6A3AE-1B3A-3F7C-9F90-29D39340D28E",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "app_energy" : {
+          "bg" : {
+            "2" : 782,
+            "4" : 361,
+            "6" : 302
+          },
+          "total" : {
+            "2" : 782,
+            "4" : 361,
+            "6" : 302
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "007FC551-9267-4C1A-AAB8-AEE354A4B319",
+      "app_build_version" : "1012197765.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1591191000000&sf=143476&pgtp=Search&pgid=e6fdf425-d8af-4628-bd98-69c7209df70b&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "9.4.1",
+      "app_adamid" : 651412430,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.telkomsel.my",
+      "slice_uuid" : "1767C27C-3F56-3E27-B010-8CA54D149B56",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 47216,
+            "totalDownload" : 84629
+          },
+          "wifi" : {
+            "totalUpload" : 127385,
+            "totalDownload" : 184494
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 174,
+            "6" : 5225,
+            "4" : 1330,
+            "2" : 2482,
+            "11" : 2393
+          },
+          "total" : {
+            "10" : 174,
+            "6" : 5225,
+            "4" : 1330,
+            "2" : 2482,
+            "11" : 2393
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 40,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 85,
+            "location" : 0
+          },
+          "fg_total" : 0,
+          "fg_unplugged" : 0,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 0,
+            "signalBar0" : 0,
+            "signalBar4" : 0,
+            "signalBar3" : 17,
+            "signalBar2" : 25
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 85,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 3219456,
+          "totalReads" : 1010409472
+        },
+        "memory" : {
+          "average" : 44795320,
+          "peak" : 48596448
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "90E0F23B-42E5-4273-B9C2-60CC3E4E96EB",
+      "app_build_version" : "48039.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1736440200000&sf=143476&pgtp=Search&pgid=fe9f34e1-06d7-4d2a-a6ac-4c5b83409f25&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "2.153.0",
+      "app_adamid" : 1437123008,
+      "app_arch" : "",
+      "app_bundleid" : "id.dana.app",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 11,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 11,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "BBE90AE9-9CB8-46DB-832B-ABDFE5E6A2AF",
+      "app_build_version" : "2.748.1526",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1769072400000&sf=143476&app=com.apple.AppStore&pgtp=Search&pgid=SearchTopResults&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "2.748.1526",
+      "app_adamid" : 431946152,
+      "app_arch" : "",
+      "app_bundleid" : "com.roblox.robloxmobile",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "770.0.182",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.mobileslideshow",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 18196974,
+            "totalDownload" : 1563482
+          },
+          "wifi" : {
+            "totalUpload" : 10547040,
+            "totalDownload" : 758592
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 7281,
+            "6" : 4621,
+            "4" : 653,
+            "2" : 1055,
+            "11" : 1699
+          },
+          "total" : {
+            "10" : 7281,
+            "6" : 4621,
+            "4" : 653,
+            "2" : 1055,
+            "11" : 1699
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 368,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 115,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "2469A182-36AF-44BE-A35D-4449D232E80A",
+      "app_build_version" : "1119078847.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1750681800000&sf=143476&pgtp=Search&pgid=940268e7-e46e-466a-abd6-b5204d2ff9df&prpg=Today_today&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "588.1.0",
+      "app_adamid" : 284882215,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.facebook.Facebook",
+      "slice_uuid" : "4C4C44DD-5555-3144-A173-3C785B3D3973",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 755569,
+            "totalDownload" : 2506899
+          },
+          "wifi" : {
+            "totalUpload" : 1626693,
+            "totalDownload" : 4756278
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 7018,
+            "6" : 30516,
+            "4" : 3567,
+            "2" : 5261,
+            "11" : 20762
+          },
+          "total" : {
+            "10" : 7018,
+            "6" : 30516,
+            "4" : 3567,
+            "2" : 5261,
+            "11" : 20762
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 187,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 275,
+            "location" : 0
+          },
+          "fg_total" : 0,
+          "fg_unplugged" : 0,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 41,
+            "signalBar0" : 0,
+            "signalBar4" : 5,
+            "signalBar3" : 62,
+            "signalBar2" : 116
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 306,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 25911296,
+          "totalReads" : 6191820800
+        },
+        "memory" : {
+          "average" : 66162230,
+          "peak" : 99337576
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "D307B73B-D25B-405A-906E-B8C1D33F557E",
+      "app_build_version" : "1.261030.2",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1793145600000&app=com.apple.AppStore&pgtp=Search&pgid=SearchTopResults&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&kind=iosSoftware",
+      "app_version" : "3.23.1",
+      "app_adamid" : 1436799971,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.czzhao.binance",
+      "slice_uuid" : "79E0C405-E2B4-3E94-93D1-3C05DD38C382",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 18414398,
+            "totalDownload" : 220059232
+          },
+          "wifi" : {
+            "totalUpload" : 79747108,
+            "totalDownload" : 1895092235
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 315762,
+          "averagePixelLuminance" : 18
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 32928,
+            "6" : 75189,
+            "4" : 40369,
+            "2" : 72072,
+            "11" : 61916
+          },
+          "fg" : {
+            "3" : 41150,
+            "11" : 518976,
+            "4" : 334120,
+            "1" : 483124,
+            "6" : 626697,
+            "2" : 594904,
+            "10" : 276004
+          },
+          "total" : {
+            "3" : 41150,
+            "11" : 580892,
+            "4" : 374489,
+            "1" : 483124,
+            "6" : 701886,
+            "2" : 666976,
+            "10" : 308932
+          }
+        },
+        "app_time" : {
+          "GPU" : 9051,
+          "CPU" : 3657,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 634,
+            "location" : 0
+          },
+          "fg_total" : 5262,
+          "fg_unplugged" : 5262,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 1740,
+            "signalBar0" : 167,
+            "signalBar4" : 211,
+            "signalBar3" : 1122,
+            "signalBar2" : 2744
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 636,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 5718257664,
+          "totalReads" : 18318020608
+        },
+        "memory" : {
+          "average" : 482598810,
+          "peak" : 704695608
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "B90818E1-D00A-43D5-B304-11F7EE8F1856",
+      "app_build_version" : "25.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1674082800000&sf=143476&rapp=com.apple.Spotlight",
+      "app_version" : "12.48",
+      "app_adamid" : 333903271,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.atebits.Tweetie2",
+      "slice_uuid" : "10A282C9-EE91-384E-BC48-D2A97E30E357",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 2717941,
+            "totalDownload" : 28542653
+          },
+          "wifi" : {
+            "totalUpload" : 8220904,
+            "totalDownload" : 219603103
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 87721,
+          "averagePixelLuminance" : 17
+        },
+        "app_energy" : {
+          "bg_audio" : {
+            "10" : 15,
+            "6" : 41,
+            "4" : 17,
+            "2" : 29,
+            "7" : 3,
+            "11" : 97
+          },
+          "bg" : {
+            "7" : 1843,
+            "11" : 54039,
+            "4" : 9887,
+            "5" : 161,
+            "6" : 22857,
+            "10" : 8755,
+            "2" : 16292
+          },
+          "fg" : {
+            "7" : 11279,
+            "3" : 5740,
+            "11" : 63011,
+            "4" : 59840,
+            "5" : 992,
+            "1" : 143055,
+            "6" : 124730,
+            "2" : 98194,
+            "10" : 35487
+          },
+          "total" : {
+            "7" : 13126,
+            "3" : 5740,
+            "11" : 117148,
+            "4" : 69745,
+            "5" : 1154,
+            "1" : 143055,
+            "6" : 147629,
+            "2" : 114516,
+            "10" : 44258
+          }
+        },
+        "app_time" : {
+          "GPU" : 4,
+          "CPU" : 539,
+          "bg_unplugged" : {
+            "audio" : 1,
+            "location_audio" : 0,
+            "total" : 554,
+            "location" : 0
+          },
+          "fg_total" : 1461,
+          "fg_unplugged" : 1461,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 836,
+            "signalBar0" : 484,
+            "signalBar4" : 55,
+            "signalBar3" : 88,
+            "signalBar2" : 305
+          },
+          "bg_total" : {
+            "audio" : 1,
+            "location_audio" : 0,
+            "total" : 640,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 203018240,
+          "totalReads" : 13296930816
+        },
+        "memory" : {
+          "average" : 125119958,
+          "peak" : 188352888
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "846F8030-45CB-474E-BCE3-EDD088A53437",
+      "app_build_version" : "479031.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578308400000&sf=143476&pgtp=Search&pgid=f7ded417-dd27-484f-aec9-e9a4a9d9551f&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "47.9.0",
+      "app_adamid" : 1235601864,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.ss.iphone.ugc.Ame",
+      "slice_uuid" : "3B3B0FA2-37E8-3292-9642-BC04E8D309F9",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 46349,
+            "totalDownload" : 226983
+          },
+          "wifi" : {
+            "totalUpload" : 35306,
+            "totalDownload" : 441548
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 936,
+            "6" : 944,
+            "4" : 30,
+            "2" : 51,
+            "11" : 3235
+          },
+          "total" : {
+            "10" : 936,
+            "6" : 944,
+            "4" : 30,
+            "2" : 51,
+            "11" : 3235
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 64,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 64,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "36.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "36",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.mobilephone",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 52034,
+            "totalDownload" : 65417
+          },
+          "wifi" : {
+            "totalUpload" : 28709,
+            "totalDownload" : 39259
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 63,
+            "6" : 143,
+            "4" : 35,
+            "2" : 70,
+            "11" : 1664
+          },
+          "total" : {
+            "10" : 63,
+            "6" : 143,
+            "4" : 35,
+            "2" : 70,
+            "11" : 1664
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1402.700.63",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "14.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.MobileSMS",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "FBC26B9C-DA62-4CEC-AFE2-8E8DC0992E4C",
+      "app_build_version" : "5.2.3",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1795996800000&rapp=com.binanceCloudtoko.binance&happ=com.binanceCloudtoko.binance&app=com.apple.AppStore.ProductPageExtension&pgtp=Software&pgid=388497605&ctxt=Sheet",
+      "app_version" : "5.2.3",
+      "app_adamid" : 388497605,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.google.Authenticator",
+      "slice_uuid" : "B2B971EC-F4F1-3E9D-993E-02C026E71172",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 160,
+            "totalDownload" : 980
+          },
+          "wifi" : {
+            "totalUpload" : 52315,
+            "totalDownload" : 124174
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 192,
+          "averagePixelLuminance" : 10
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 546,
+            "6" : 4470,
+            "4" : 885,
+            "2" : 1626
+          },
+          "fg" : {
+            "3" : 27,
+            "1" : 386,
+            "6" : 233,
+            "4" : 47,
+            "2" : 85,
+            "10" : 29
+          },
+          "total" : {
+            "3" : 27,
+            "1" : 386,
+            "6" : 4703,
+            "4" : 932,
+            "2" : 1711,
+            "10" : 575
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 63,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 61,
+            "location" : 0
+          },
+          "fg_total" : 3,
+          "fg_unplugged" : 3,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 4,
+            "signalBar0" : 0,
+            "signalBar4" : 0,
+            "signalBar3" : 0,
+            "signalBar2" : 16
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 61,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 1597440,
+          "totalReads" : 304754688
+        },
+        "memory" : {
+          "average" : 33560877,
+          "peak" : 58082304
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "E61DF049-BBB1-4407-BDEF-509D4A915C17",
+      "app_build_version" : "1120547232.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1726788600000&sf=143476&pgtp=Search&pgid=d51292ee-c352-4e43-a8e3-98b0f5e5b2df&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "457.0.0",
+      "app_adamid" : 389801252,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.burbn.instagram",
+      "slice_uuid" : "4C4C4489-5555-3144-A174-BDF9AFFC8A35",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 73269,
+            "totalDownload" : 685069
+          },
+          "wifi" : {
+            "totalUpload" : 15796744,
+            "totalDownload" : 435872140
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 45574,
+          "averagePixelLuminance" : 19
+        },
+        "app_energy" : {
+          "bg" : {
+            "7" : 352,
+            "11" : 13609,
+            "4" : 10486,
+            "5" : 14,
+            "6" : 14487,
+            "10" : 10623,
+            "2" : 18137
+          },
+          "fg" : {
+            "7" : 1958,
+            "3" : 1446,
+            "4" : 57984,
+            "5" : 83,
+            "1" : 91105,
+            "6" : 71836,
+            "2" : 99782,
+            "10" : 51211
+          },
+          "total" : {
+            "7" : 2310,
+            "3" : 1446,
+            "11" : 13609,
+            "4" : 68470,
+            "5" : 97,
+            "1" : 91105,
+            "6" : 86323,
+            "2" : 117919,
+            "10" : 61834
+          }
+        },
+        "app_time" : {
+          "GPU" : 36,
+          "CPU" : 649,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 170,
+            "location" : 0
+          },
+          "fg_total" : 759,
+          "location_activity" : {
+            "threeKilometersAccuracy" : 2,
+            "bestAccuracyForNavigation" : 0,
+            "kilometerAccuracy" : 0,
+            "bestAccuracy" : 11,
+            "nearestTenMetersAccuracy" : 0,
+            "hundredMetersAccuracy" : 0
+          },
+          "fg_unplugged" : 759,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 638,
+            "signalBar0" : 23,
+            "signalBar4" : 0,
+            "signalBar3" : 0,
+            "signalBar2" : 231
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 190,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 395345920,
+          "totalReads" : 5469462528
+        },
+        "memory" : {
+          "average" : 354067113,
+          "peak" : 674777904
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "3.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.AppStore",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 1582154,
+            "totalDownload" : 477847586
+          },
+          "wifi" : {
+            "totalUpload" : 2761938,
+            "totalDownload" : 56291204
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 1968,
+            "6" : 1249,
+            "4" : 62,
+            "2" : 91,
+            "11" : 3309
+          },
+          "total" : {
+            "10" : 1968,
+            "6" : 1249,
+            "4" : 62,
+            "2" : 91,
+            "11" : 3309
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "FBC26B9C-DA62-4CEC-AFE2-8E8DC0992E4C",
+      "app_build_version" : "26.48",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1584010800000&sf=143476&pgtp=Search&pgid=a27d8364-c32b-4954-a1a3-fed164c65710&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "26.48.0",
+      "app_adamid" : 585027354,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.google.Maps",
+      "slice_uuid" : "08BFB75F-37F5-34AD-9D7A-E3BABB7771A2",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 2160840,
+            "totalDownload" : 10631975
+          },
+          "wifi" : {
+            "totalUpload" : 157029,
+            "totalDownload" : 391015
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 4156,
+          "averagePixelLuminance" : 73
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 587,
+            "6" : 17263,
+            "4" : 6704,
+            "2" : 12720,
+            "11" : 18983,
+            "14" : 110
+          },
+          "fg" : {
+            "3" : 563,
+            "11" : 5880,
+            "4" : 1981,
+            "14" : 35,
+            "1" : 5093,
+            "6" : 5194,
+            "2" : 3751,
+            "10" : 183
+          },
+          "total" : {
+            "3" : 563,
+            "11" : 24863,
+            "4" : 8685,
+            "14" : 145,
+            "1" : 5093,
+            "6" : 22457,
+            "2" : 16471,
+            "10" : 770
+          }
+        },
+        "app_time" : {
+          "GPU" : 73,
+          "CPU" : 171,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 212,
+            "location" : 0
+          },
+          "fg_total" : 69,
+          "location_activity" : {
+            "threeKilometersAccuracy" : 0,
+            "bestAccuracyForNavigation" : 0,
+            "kilometerAccuracy" : 0,
+            "bestAccuracy" : 67,
+            "nearestTenMetersAccuracy" : 0,
+            "hundredMetersAccuracy" : 0
+          },
+          "fg_unplugged" : 69,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 95,
+            "signalBar0" : 0,
+            "signalBar4" : 34,
+            "signalBar3" : 122,
+            "signalBar2" : 35
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 232,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 47337472,
+          "totalReads" : 2871267328
+        },
+        "memory" : {
+          "average" : 60621092,
+          "peak" : 368298160
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "5A2857E4-FE55-4AF4-901F-36FCE2DE868D",
+      "app_build_version" : "131827.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1788498000000&sf=143476&app=com.apple.AppStore&pgtp=Search&pgid=SearchTopResults&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&imptyp=card&kind=iosSoftware&lngid=2",
+      "app_version" : "3.56.2",
+      "app_adamid" : 1525477806,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "id.co.bankbkemobile.digitalbank",
+      "slice_uuid" : "37E79FDD-DAD5-3FF7-BF7B-E06893612BDA",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 1194255,
+            "totalDownload" : 1408314
+          },
+          "wifi" : {
+            "totalUpload" : 725557,
+            "totalDownload" : 705481
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 223,
+          "averagePixelLuminance" : 86
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 2323,
+            "6" : 20320,
+            "4" : 3773,
+            "2" : 4804,
+            "11" : 54265
+          },
+          "fg" : {
+            "10" : 83,
+            "1" : 296,
+            "6" : 718,
+            "4" : 134,
+            "2" : 170,
+            "11" : 1918
+          },
+          "total" : {
+            "10" : 2406,
+            "1" : 296,
+            "6" : 21038,
+            "4" : 3907,
+            "2" : 4974,
+            "11" : 56183
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 151,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 105,
+            "location" : 0
+          },
+          "fg_total" : 3,
+          "location_activity" : {
+            "threeKilometersAccuracy" : 0,
+            "bestAccuracyForNavigation" : 0,
+            "kilometerAccuracy" : 0,
+            "bestAccuracy" : 0,
+            "nearestTenMetersAccuracy" : 0,
+            "hundredMetersAccuracy" : 0
+          },
+          "fg_unplugged" : 3,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 25,
+            "signalBar0" : 0,
+            "signalBar4" : 34,
+            "signalBar3" : 13,
+            "signalBar2" : 45
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 105,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 14327808,
+          "totalReads" : 2045771776
+        },
+        "memory" : {
+          "average" : 105747138,
+          "peak" : 187467152
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "4C197990-4158-4022-92E8-E5FC7F1DD525",
+      "app_build_version" : "7.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1751625000000&sf=143476&cmp=banner&cpr=118302550&cid=1205990992&rdom=tradingview.com&rapp=com.apple.mobilesafari&pgtp=Software&pgid=1205990992&prpg=Software_1205990992&ctxt=Today&lngid=2",
+      "app_version" : "2.144.1",
+      "app_adamid" : 1205990992,
+      "app_arch" : "",
+      "app_bundleid" : "com.tradingview.tradingviewapp",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 12,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "F3801403-94EB-4D0D-9D0C-B37B4C5E12CD",
+      "app_build_version" : "5248.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1633503600000&sf=143476&pgtp=Search&pgid=8e77b4a6-a87f-439c-a5d6-f84b29bc86de&ctxt=Search&issrch=1",
+      "app_version" : "3.10.0",
+      "app_adamid" : 1555414743,
+      "app_arch" : "",
+      "app_bundleid" : "id.bmri.livin",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 14044,
+            "totalDownload" : 285599
+          },
+          "wifi" : {
+            "totalUpload" : 0,
+            "totalDownload" : 0
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "6" : 2389,
+            "4" : 343,
+            "2" : 569,
+            "11" : 7221
+          },
+          "total" : {
+            "6" : 2389,
+            "4" : 343,
+            "2" : 569,
+            "11" : 7221
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 40,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 40,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.siri",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 91121,
+            "totalDownload" : 93684
+          },
+          "wifi" : {
+            "totalUpload" : 57136,
+            "totalDownload" : 59490
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 102,
+            "6" : 83,
+            "2" : 44,
+            "11" : 3012
+          },
+          "total" : {
+            "10" : 102,
+            "6" : 83,
+            "2" : 44,
+            "11" : 3012
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.MobileAddressBook",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 243125,
+            "totalDownload" : 350081
+          },
+          "wifi" : {
+            "totalUpload" : 125186,
+            "totalDownload" : 133170
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 156,
+            "6" : 434,
+            "4" : 38,
+            "2" : 63,
+            "11" : 3998
+          },
+          "total" : {
+            "10" : 156,
+            "6" : 434,
+            "4" : 38,
+            "2" : 63,
+            "11" : 3998
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "FBC26B9C-DA62-4CEC-AFE2-8E8DC0992E4C",
+      "app_build_version" : "6.0.261109",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578310200000&sf=143476&cmp=XPAG-E-GAM-NDN-FIX-SA2-F&cpr=9008&cid=422689480&rdom=google.com&rapp=com.apple.mobilesafari&pgtp=Software&pgid=422689480&ctxt=Today",
+      "app_version" : "6.0.261109",
+      "app_adamid" : 422689480,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.google.Gmail",
+      "slice_uuid" : "9F5DE91D-8316-36A8-940C-DC71E773A22E",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 1014475,
+            "totalDownload" : 4048997
+          },
+          "wifi" : {
+            "totalUpload" : 2363886,
+            "totalDownload" : 6803878
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 1764,
+          "averagePixelLuminance" : 14
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 9193,
+            "6" : 108784,
+            "4" : 23821,
+            "2" : 41191,
+            "11" : 61421
+          },
+          "fg" : {
+            "3" : 150,
+            "11" : 1498,
+            "4" : 615,
+            "1" : 2691,
+            "6" : 2707,
+            "2" : 1059,
+            "10" : 240
+          },
+          "total" : {
+            "3" : 150,
+            "11" : 62919,
+            "4" : 24436,
+            "1" : 2691,
+            "6" : 111491,
+            "2" : 42250,
+            "10" : 9433
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 1266,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 1047,
+            "location" : 0
+          },
+          "fg_total" : 29,
+          "fg_unplugged" : 29,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 243,
+            "signalBar0" : 53,
+            "signalBar4" : 178,
+            "signalBar3" : 30,
+            "signalBar2" : 440
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 1167,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 92872704,
+          "totalReads" : 16758456320
+        },
+        "memory" : {
+          "average" : 181875675,
+          "peak" : 266389520
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.Fitness",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 11167,
+            "totalDownload" : 19536
+          },
+          "wifi" : {
+            "totalUpload" : 4567,
+            "totalDownload" : 8038
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "6" : 75,
+            "4" : 7,
+            "2" : 8,
+            "11" : 276
+          },
+          "total" : {
+            "6" : 75,
+            "4" : 7,
+            "2" : 8,
+            "11" : 276
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "3612.0.1",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "7.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.shortcuts",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 57736,
+            "totalDownload" : 59234
+          },
+          "wifi" : {
+            "totalUpload" : 30697,
+            "totalDownload" : 31633
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 35,
+            "6" : 9316,
+            "4" : 2637,
+            "2" : 3669,
+            "11" : 1233
+          },
+          "total" : {
+            "10" : 35,
+            "6" : 9316,
+            "4" : 2637,
+            "2" : 3669,
+            "11" : 1233
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "E61DF049-BBB1-4407-BDEF-509D4A915C17",
+      "app_build_version" : "1120612652.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1775838600000&sf=143476&cmp=IGTifu&cpr=428156&cid=6446901002&rapp=com.burbn.instagram&app=com.apple.AppStore&pgtp=Software&pgid=6446901002&ctxt=Today&lngid=2",
+      "app_version" : "457.0.0",
+      "app_adamid" : 6446901002,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.burbn.barcelona",
+      "slice_uuid" : "4C4C4434-5555-3144-A19A-724E92AF2FFB",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 321138,
+            "totalDownload" : 632306
+          },
+          "wifi" : {
+            "totalUpload" : 364998,
+            "totalDownload" : 1337298
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 2029,
+            "6" : 16060,
+            "4" : 1143,
+            "2" : 1925,
+            "11" : 21595
+          },
+          "total" : {
+            "10" : 2029,
+            "6" : 16060,
+            "4" : 1143,
+            "2" : 1925,
+            "11" : 21595
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 39,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 187,
+            "location" : 0
+          },
+          "fg_total" : 0,
+          "fg_unplugged" : 0,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 43,
+            "signalBar0" : 0,
+            "signalBar4" : 0,
+            "signalBar3" : 30,
+            "signalBar2" : 89
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 187,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 2678784,
+          "totalReads" : 1183776768
+        },
+        "memory" : {
+          "average" : 79704640,
+          "peak" : 87671968
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "26153C20-4D37-4886-A157-004F1320F513",
+      "app_build_version" : "124114.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1759854600000&sf=143476&pgtp=Software&pgid=985746746&prpg=Error&ctxt=Today&lngid=2",
+      "app_version" : "355.0",
+      "app_adamid" : 985746746,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.hammerandchisel.discord",
+      "slice_uuid" : "334CF91C-82CC-305E-9AC6-FDF9D1F6B1F7",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 33136,
+            "totalDownload" : 78951
+          },
+          "wifi" : {
+            "totalUpload" : 17269,
+            "totalDownload" : 438202
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 765,
+            "6" : 1031,
+            "4" : 26,
+            "2" : 28,
+            "11" : 934
+          },
+          "total" : {
+            "10" : 765,
+            "6" : 1031,
+            "4" : 26,
+            "2" : 28,
+            "11" : 934
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 55,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 43,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "5E1EA9A8-CA6B-481F-B9B1-E9A4E26F8739",
+      "app_build_version" : "8.23.1",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578308400000&sf=143476&pgtp=Search&pgid=08577614-99d5-4ee0-ad56-009da1c7846f&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "8.23.1",
+      "app_adamid" : 364901807,
+      "app_arch" : "",
+      "app_bundleid" : "com.readdle.ReaddleDocsIPad",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "2802.63",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "2.12.7",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.mobilenotes",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 0,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "C56DF866-C47F-433B-AA24-06AF74DF5E69",
+      "app_build_version" : "7.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1795392000000&cmp=x-lite-qr-code&cpr=9551&cid=333903271&app=com.apple.AppStore&pgtp=Search&pgid=SearchTopResults&prpg=Today_today&ctxt=Search&issrch=1&kind=iosSoftware",
+      "app_version" : "2.42.0",
+      "app_adamid" : 1538556690,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.binanceCloudtoko.binance",
+      "slice_uuid" : "525ABEA8-F220-3AA0-B1D5-AD5C4FA7A3A6",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 441324,
+            "totalDownload" : 1986496
+          },
+          "wifi" : {
+            "totalUpload" : 1018424,
+            "totalDownload" : 3975123
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 11855,
+          "averagePixelLuminance" : 15
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 50,
+            "6" : 999,
+            "4" : 456,
+            "2" : 887,
+            "11" : 338
+          },
+          "fg" : {
+            "3" : 1148,
+            "11" : 6595,
+            "4" : 8890,
+            "1" : 20877,
+            "6" : 19458,
+            "2" : 17267,
+            "10" : 993
+          },
+          "total" : {
+            "3" : 1148,
+            "11" : 6933,
+            "4" : 9346,
+            "1" : 20877,
+            "6" : 20457,
+            "2" : 18154,
+            "10" : 1043
+          }
+        },
+        "app_time" : {
+          "GPU" : 4,
+          "CPU" : 59,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 10,
+            "location" : 0
+          },
+          "fg_total" : 197,
+          "fg_unplugged" : 197,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 156,
+            "signalBar0" : 0,
+            "signalBar4" : 48,
+            "signalBar3" : 0,
+            "signalBar2" : 0
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 10,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 72400896,
+          "totalReads" : 1981239296
+        },
+        "memory" : {
+          "average" : 83985990,
+          "peak" : 147474368
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "F3A6C2A7-2E32-48AD-B47A-9709F90032D1",
+      "app_build_version" : "3.85.51",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578308400000&sf=143476&pgtp=Search&pgid=e72b1aaa-66ab-4b0b-9e35-6b927bb10143&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "3.85.51",
+      "app_adamid" : 959841443,
+      "app_arch" : "",
+      "app_bundleid" : "com.beeasy.shopee.id",
+      "slice_uuid" : "",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 7523,
+            "totalDownload" : 154470
+          },
+          "wifi" : {
+            "totalUpload" : 0,
+            "totalDownload" : 0
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 12,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 6,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "4026.140.3",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "2.0",
+      "app_adamid" : 0,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.apple.camera",
+      "slice_uuid" : "1ADF5153-BC33-309A-8769-BF9B39DFA7D5",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "app_energy" : {
+          "bg" : {
+            "14" : 4,
+            "6" : 6257,
+            "4" : 840,
+            "2" : 660,
+            "5" : 114
+          },
+          "fg" : {
+            "7" : 4768,
+            "3" : 33,
+            "8" : 37914,
+            "4" : 4402,
+            "14" : 832,
+            "5" : 13886,
+            "1" : 18515,
+            "6" : 32752,
+            "2" : 3455
+          },
+          "total" : {
+            "7" : 4768,
+            "3" : 33,
+            "8" : 37914,
+            "4" : 5242,
+            "14" : 836,
+            "5" : 14000,
+            "1" : 18515,
+            "6" : 39009,
+            "2" : 4115
+          }
+        },
+        "app_time" : {
+          "GPU" : 3,
+          "CPU" : 19,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 5,
+            "location" : 0
+          },
+          "fg_total" : 30,
+          "location_activity" : {
+            "threeKilometersAccuracy" : 0,
+            "bestAccuracyForNavigation" : 0,
+            "kilometerAccuracy" : 0,
+            "bestAccuracy" : 351,
+            "nearestTenMetersAccuracy" : 0,
+            "hundredMetersAccuracy" : 0
+          },
+          "fg_unplugged" : 30,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 20,
+            "signalBar0" : 0,
+            "signalBar4" : 1,
+            "signalBar3" : 0,
+            "signalBar2" : 339
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 5,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 2166784,
+          "totalReads" : 708485120
+        },
+        "memory" : {
+          "average" : 17684792,
+          "peak" : 48497664
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "1.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "1.0",
+      "app_adamid" : 0,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.apple.mobilecal",
+      "slice_uuid" : "7497BF56-FA50-3385-B478-246C7F3B786E",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 84410,
+            "totalDownload" : 119879
+          },
+          "wifi" : {
+            "totalUpload" : 139982,
+            "totalDownload" : 146948
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 144,
+            "6" : 771,
+            "4" : 51,
+            "2" : 147
+          },
+          "total" : {
+            "10" : 144,
+            "6" : 771,
+            "4" : 51,
+            "2" : 147
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 1,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 22,
+            "location" : 0
+          },
+          "fg_total" : 0,
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 39,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 16384,
+          "totalReads" : 103194624
+        },
+        "memory" : {
+          "average" : 20241861,
+          "peak" : 23544912
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "00881C24-2C7C-4C2C-9C0F-27669E244A41",
+      "app_build_version" : "1432.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1600660800000&sf=143476&pgtp=Search&pgid=a5dcaf0f-1ef4-4e49-bbac-f4d79c9685cf&prpg=Today_today&ctxt=Search&issrch=1",
+      "app_version" : "9.0.1",
+      "app_adamid" : 1523682319,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.crossforward.WidgetSmith",
+      "slice_uuid" : "DD782482-B4D5-3C4D-905A-29ADFD36B513",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 234,
+            "totalDownload" : 2710
+          },
+          "wifi" : {
+            "totalUpload" : 325506,
+            "totalDownload" : 2923945
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 2768,
+          "averagePixelLuminance" : 5
+        },
+        "app_energy" : {
+          "bg" : {
+            "10" : 982,
+            "6" : 18219,
+            "4" : 2267,
+            "2" : 3858,
+            "11" : 42
+          },
+          "fg" : {
+            "3" : 17,
+            "11" : 56,
+            "4" : 1166,
+            "1" : 4417,
+            "6" : 7758,
+            "2" : 2192,
+            "10" : 1301
+          },
+          "total" : {
+            "3" : 17,
+            "11" : 98,
+            "4" : 3433,
+            "1" : 4417,
+            "6" : 25977,
+            "2" : 6050,
+            "10" : 2283
+          }
+        },
+        "app_time" : {
+          "GPU" : 1,
+          "CPU" : 16,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 190,
+            "location" : 0
+          },
+          "fg_total" : 46,
+          "fg_unplugged" : 46,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 94,
+            "signalBar0" : 0,
+            "signalBar4" : 0,
+            "signalBar3" : 0,
+            "signalBar2" : 4
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 215,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 7684096,
+          "totalReads" : 611745792
+        },
+        "memory" : {
+          "average" : 38397228,
+          "peak" : 84919776
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "5B412726-8D96-48D4-9986-C18CDF48009D",
+      "app_build_version" : "1123376913.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "7|date=1578308400000&sf=143476&pgtp=Search&pgid=d37678cd-75de-4e87-a27c-a9041c504699&prpg=Genre_179183&ctxt=Search&issrch=1",
+      "app_version" : "26.46.74",
+      "app_adamid" : 310633997,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "net.whatsapp.WhatsApp",
+      "slice_uuid" : "4C4C44CB-5555-3144-A13B-F100746A328C",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 2574308,
+            "totalDownload" : 5275385
+          },
+          "wifi" : {
+            "totalUpload" : 8932920,
+            "totalDownload" : 23397771
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 57103,
+          "averagePixelLuminance" : 17
+        },
+        "app_energy" : {
+          "bg_audio" : {
+            "10" : 508,
+            "6" : 8281,
+            "4" : 1261,
+            "2" : 2222,
+            "7" : 8,
+            "11" : 3656
+          },
+          "bg" : {
+            "10" : 20236,
+            "6" : 329600,
+            "4" : 50199,
+            "2" : 88469,
+            "7" : 331,
+            "11" : 145540
+          },
+          "fg" : {
+            "7" : 74,
+            "3" : 3356,
+            "8" : 721,
+            "4" : 9260,
+            "11" : 26776,
+            "5" : 580,
+            "1" : 70799,
+            "6" : 57035,
+            "2" : 16476,
+            "10" : 2953
+          },
+          "total" : {
+            "7" : 414,
+            "3" : 3356,
+            "8" : 721,
+            "4" : 60721,
+            "11" : 175973,
+            "5" : 580,
+            "1" : 70799,
+            "6" : 394917,
+            "2" : 107168,
+            "10" : 23698
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 1266,
+          "bg_unplugged" : {
+            "audio" : 115,
+            "location_audio" : 0,
+            "total" : 4692,
+            "location" : 0
+          },
+          "fg_total" : 949,
+          "fg_unplugged" : 949,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 1330,
+            "signalBar0" : 146,
+            "signalBar4" : 628,
+            "signalBar3" : 602,
+            "signalBar2" : 2750
+          },
+          "bg_total" : {
+            "audio" : 115,
+            "location_audio" : 0,
+            "total" : 5700,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 468111360,
+          "totalReads" : 28813803520
+        },
+        "memory" : {
+          "average" : 177649988,
+          "peak" : 337676424
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "144690DE-405F-44DB-8639-30F1347C9A5F",
+      "app_build_version" : "9.32.6060",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "10|date=1758177000000&sf=143476&pgtp=Software&pgid=288429040&prpg=Software_288429040&ctxt=Search&issrch=1&lngid=2",
+      "app_version" : "2026.1123.1430",
+      "app_adamid" : 288429040,
+      "app_arch" : "arm-64bit",
+      "app_bundleid" : "com.linkedin.LinkedIn",
+      "slice_uuid" : "F10187CF-F76F-3C67-8074-653B33F45E34",
+      "app_storefront" : 143476,
+      "app_distributorid" : "com.apple.AppStore",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 4293521,
+            "totalDownload" : 74872510
+          },
+          "wifi" : {
+            "totalUpload" : 242243,
+            "totalDownload" : 411936
+          }
+        },
+        "display_apl" : {
+          "totalFrameCount" : 20136,
+          "averagePixelLuminance" : 70
+        },
+        "app_energy" : {
+          "bg" : {
+            "7" : 206,
+            "11" : 51890,
+            "4" : 7533,
+            "5" : 29,
+            "6" : 19538,
+            "10" : 261,
+            "2" : 12437
+          },
+          "fg" : {
+            "7" : 422,
+            "3" : 2227,
+            "11" : 106125,
+            "4" : 15408,
+            "5" : 62,
+            "1" : 22855,
+            "6" : 39961,
+            "2" : 25437,
+            "10" : 405
+          },
+          "total" : {
+            "7" : 628,
+            "3" : 2227,
+            "11" : 158015,
+            "4" : 22941,
+            "5" : 91,
+            "1" : 22855,
+            "6" : 59499,
+            "2" : 37874,
+            "10" : 666
+          }
+        },
+        "app_time" : {
+          "GPU" : 0,
+          "CPU" : 200,
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 183,
+            "location" : 0
+          },
+          "fg_total" : 334,
+          "fg_unplugged" : 334,
+          "cellular_condition" : {
+            "signalBarUnknown" : 0,
+            "signalBar1" : 0,
+            "signalBar0" : 0,
+            "signalBar4" : 387,
+            "signalBar3" : 1,
+            "signalBar2" : 107
+          },
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 183,
+            "location" : 0
+          }
+        }
+      },
+      "performance_metrics" : {
+        "disk_io" : {
+          "totalWrites" : 432513024,
+          "totalReads" : 2644598784
+        },
+        "memory" : {
+          "average" : 152284678,
+          "peak" : 313739680
+        }
+      },
+      "app_is_clip" : "false"
+    },
+    {
+      "app_sessionreporter_key" : "CBA0D471-05E0-45C7-91DC-A156527C3A7A",
+      "app_build_version" : "3740.0",
+      "app_is_beta" : "false",
+      "app_multiple_versions" : 0,
+      "app_cohort" : "",
+      "app_version" : "7.0",
+      "app_adamid" : 0,
+      "app_arch" : "",
+      "app_bundleid" : "com.apple.reminders",
+      "slice_uuid" : "",
+      "app_storefront" : 0,
+      "app_distributorid" : "",
+      "power_metrics" : {
+        "network_io" : {
+          "cellular" : {
+            "totalUpload" : 2880,
+            "totalDownload" : 12081
+          },
+          "wifi" : {
+            "totalUpload" : 0,
+            "totalDownload" : 0
+          }
+        },
+        "app_energy" : {
+          "bg" : {
+            "6" : 11457,
+            "4" : 1034,
+            "2" : 2049,
+            "11" : 142
+          },
+          "fg" : {
+            "3" : 9
+          },
+          "total" : {
+            "3" : 9,
+            "6" : 11457,
+            "4" : 1034,
+            "2" : 2049,
+            "11" : 142
+          }
+        },
+        "app_time" : {
+          "fg_unplugged" : 0,
+          "bg_total" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 6,
+            "location" : 0
+          },
+          "bg_unplugged" : {
+            "audio" : 0,
+            "location_audio" : 0,
+            "total" : 2,
+            "location" : 0
+          },
+          "fg_total" : 0
+        }
+      },
+      "app_is_clip" : "false"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{"roots_installed":0,"app_name":"Instagram","timestamp":"2026-12-09 12:13:10.00 +0700","app_version":"457.1.0","slice_uuid":"4C4C4489-5555-3144-A174-BDF9AFFC8A35","adam_id":"389801252","build_version":"1129899303","bundleID":"com.burbn.instagram","duration_ms":"10045770","is_first_party":0,"share_with_app_devs":1,"bug_type":"145","os_version":"iPhone OS 18.7.12 (22H390)","distributor_id":"com.apple.AppStore","name":"Instagram","incident_id":"668B6964-5AC2-4CE8-BE8E-AC6BF2E1CFB7"}
+Date/Time:        2026-12-09 09:25:38.223 +0700
+End time:         2026-12-09 12:13:03.993 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 668B6964-5AC2-4CE8-BE8E-AC6BF2E1CFB7
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          Instagram
+Path:             /private/var/containers/Bundle/Application/BE660DFF-498C-4846-83CE-FE9C34ACA86F/Instagram.app/Instagram
+Identifier:       com.burbn.instagram
+Version:          457.1.0 (1129899303)
+Adam ID:          389801252
+Is First Party:   No
+Beta Identifier:  E61DF049-BBB1-4407-BDEF-509D4A915C17
+Resource Coalition: 11446
+Architecture:     arm64
+PID:              55659
+
+Event:            disk writes
+Action taken:     none
+Writes:           1073.74 MB of file backed memory dirtied over 10046 seconds (106.89 KB per second average), exceeding limit of 12.43 KB per second over 86400 seconds
+Writes limit:     1073.74 MB
+Limit duration:   86400s
+Writes caused:    1073.74 MB
+Writes duration:  10046s
+Duration:         10045.77s
+Duration Sampled: 2.64s (event starts 10043.07s before samples)
+Steps:            2 (10.49 MB/step)
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+
+Models:           UNKNOWN
+
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+  1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+  1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+  1  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+  1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+  1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+  1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 12443244) [0x11ee1de6c]
+  1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 26498184) [0x11fb85488]
+  1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 7205416) [0x11e91f228]
+  1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 7186516) [0x11e91a854]
+  1  ??? (Foundation + 895040) [0x182676840]
+  1  ??? (Foundation + 896268) [0x182676d0c]
+  1  ??? (Foundation + 905840) [0x182679270]
+  1  ??? (libsystem_kernel.dylib + 26068) [0x1d524b5d4]
+
+
+Powerstats for:   Instagram [55659] [unique pid 155540]
+UUID:             4C4C4489-5555-3144-A174-BDF9AFFC8A35
+Path:             /private/var/containers/Bundle/Application/BE660DFF-498C-4846-83CE-FE9C34ACA86F/Instagram.app/Instagram
+Identifier:       com.burbn.instagram
+Version:          457.1.0 (1129899303)
+Adam ID:          389801252
+Is First Party:   No
+Beta Identifier:  E61DF049-BBB1-4407-BDEF-509D4A915C17
+Resource Coalition: 2 samples 11446
+Architecture:     arm64
+Footprint:        225.38 MB -> 264.48 MB (+39.11 MB)
+Pageins:          1212 pages
+Start time:       2026-12-09 12:13:01.294 +0700
+End time:         2026-12-09 12:13:03.937 +0700
+Num samples:      2 (100%)
+Num threads:      2
+Primary state:    1 samples Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 2 samples Active
+Power Source:     2 samples on Battery, 0 samples on AC
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 12443244) [0x11ee1de6c]
+                    1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 26498184) [0x11fb85488]
+                      1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 7205416) [0x11e91f228]
+                        1  ??? (<4C4C4472-5555-3144-A116-09AEF63BE521> + 7186516) [0x11e91a854]
+                          1  ??? (Foundation + 895040) [0x182676840]
+                            1  ??? (Foundation + 896268) [0x182676d0c]
+                              1  ??? (Foundation + 905840) [0x182679270]
+                                1  ??? (libsystem_kernel.dylib + 26068) [0x1d524b5d4]
+                                  1  <Effective Thread QoS Default, Requested Thread QoS Default>
+  1  ??? (libswift_Concurrency.dylib + 414272) [0x18f394240]
+    1  ??? (Instagram + 122234808) [0x10a3fe7b8]
+      1  ??? (Instagram + 117468964) [0x109f72f24]
+        1  ??? (Instagram + 122258752) [0x10a404540]
+          1  ??? (Instagram + 122258284) [0x10a40436c]
+            1  ??? (Instagram + 122254056) [0x10a4032e8]
+              1  ??? (Instagram + 122254604) [0x10a40350c]
+                1  ??? (Foundation + 1474824) [0x182704108]
+                  1  ??? (Foundation + 947964) [0x1826836fc]
+                    1  ??? (Foundation + 948164) [0x1826837c4]
+                      1  ??? (Foundation + 1475324) [0x1827042fc]
+                        1  ??? (Foundation + 1475588) [0x182704404]
+                          1  ??? (Foundation + 1471036) [0x18270323c]
+                            1  ??? (Foundation + 915120) [0x18267b6b0]
+                              1  ??? (libsystem_kernel.dylib + 20680) [0x1d524a0c8]
+
+  Binary Images:
+           0x102f6c000 -                ???  com.burbn.instagram 457.1.0 (1129899303) <4C4C4489-5555-3144-A174-BDF9AFFC8A35>  /private/var/containers/Bundle/Application/BE660DFF-498C-4846-83CE-FE9C34ACA86F/Instagram.app/Instagram
+           0x11e240000 -                ???  ???                                      <4C4C4472-5555-3144-A116-09AEF63BE521>
+           0x18259c000 -        0x1832100df  Foundation                               <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib                        <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18f32f000 -        0x18f3aefff  libswift_Concurrency.dylib               <742D0AE1-B26B-3C09-BB99-E1FBE8773821>  /usr/lib/swift/libswift_Concurrency.dylib
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib                   <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib                  <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib

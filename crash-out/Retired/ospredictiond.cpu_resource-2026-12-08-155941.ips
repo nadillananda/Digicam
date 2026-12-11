@@ -1,0 +1,877 @@
+{"duration_ms":"119128","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"605C9018-5679-30B1-8533-E41DD9D4297B","is_first_party":0,"incident_id":"7294A686-10D9-4159-86D7-9B618BD39208","timestamp":"2026-12-08 15:59:41.00 +0700","app_name":"ospredictiond","name":"ospredictiond"}
+Date/Time:        2026-12-08 15:57:34.893 +0700
+End time:         2026-12-08 15:59:34.021 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 7294A686-10D9-4159-86D7-9B618BD39208
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Shared Cache:     22411DA0-0780-3450-BCA9-E1FAF4D42379 slid base address 0x18e6e4000, slide 0xe6e4000
+
+Command:          ospredictiond
+Path:             /usr/libexec/ospredictiond
+Resource Coalition: "com.apple.ospredictiond"(782)
+On Behalf Of:     10 samples UNKNOWN [33] (10 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              41815
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 119 seconds (76% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     119s
+Duration:         119.13s
+Duration Sampled: 115.16s (event starts 2.03s before samples, event ends 1.94s after samples)
+Steps:            42
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 5.93% (290.23 MB / 4895.27 MB)
+
+Time Since Boot:  1258047s
+Time Awake Since Boot: 603553s
+Time Since Wake:  109s
+
+Total CPU Time:   128.029s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  9129.49 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 67.45% (13490/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        id_ID QWERTY;ml=3, en_US QWERTY;ml=1
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  10  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  10  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+  10  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+  10  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+  10  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+  10  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+  10  ??? (libdispatch.dylib + 128404) [0x18b8e6594]
+  10  ??? (libdispatch.dylib + 112052) [0x18b8e25b4]
+  10  ??? (libxpc.dylib + 74320) [0x20ea34250]
+  10  ??? (libxpc.dylib + 129884) [0x20ea41b5c]
+  10  ??? (libxpc.dylib + 219396) [0x20ea57904]
+  10  ??? (libxpc.dylib + 219740) [0x20ea57a5c]
+  10  ??? (libxpc.dylib + 218316) [0x20ea574cc]
+  10  ??? (ospredictiond + 15628) [0x1002b7d0c]
+  10  ??? (ospredictiond + 13996) [0x1002b76ac]
+  10  ??? (ospredictiond + 82120) [0x1002c80c8]
+  10  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+  10  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  8   ??? (ospredictiond + 83280) [0x1002c8550]
+  8   ??? (ospredictiond + 33044) [0x1002bc114]
+  4   ??? (ospredictiond + 33856) [0x1002bc440]
+  4   ??? (ospredictiond + 35928) [0x1002bcc58]
+  3   ??? (ospredictiond + 36240) [0x1002bcd90]
+  3   ??? (Foundation + 172576) [0x1825c6220]
+  3   ??? (Foundation + 172160) [0x1825c6080]
+  3   ??? (Foundation + 171772) [0x1825c5efc]
+  2   ??? (ospredictiond + 150928) [0x1002d8d90]
+  2   ??? (ospredictiond + 165280) [0x1002dc5a0]
+  1   ??? (Foundation + 83752) [0x1825b0728]
+  1   ??? (Foundation + 26280) [0x1825a26a8]
+  1   ??? (CoreFoundation + 40200) [0x18392ad08]
+  1   ??? (CoreFoundation + 40108) [0x18392acac]
+  1   ??? (CoreFoundation + 15288) [0x183924bb8]
+  1   ??? (CoreFoundation + 100792) [0x1839399b8]
+
+
+Powerstats for:   ospredictiond [41815] [unique pid 141698]
+UUID:             605C9018-5679-30B1-8533-E41DD9D4297B
+Path:             /usr/libexec/ospredictiond
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Resource Coalition: 10 samples "com.apple.ospredictiond"(782)
+On Behalf Of:     10 samples UNKNOWN [33] (10 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        4400 KB
+Pageins:          51 pages
+Start time:       2026-12-08 15:58:00.405 +0700
+End time:         2026-12-08 15:59:32.082 +0700
+Num samples:      10 (24%)
+Num threads:      1
+Primary state:    10 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 10 samples Active
+Power Source:     0 samples on Battery, 10 samples on AC
+  10  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    10  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      10  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        10  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          10  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            10  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              10  ??? (libdispatch.dylib + 128404) [0x18b8e6594]
+                10  ??? (libdispatch.dylib + 112052) [0x18b8e25b4]
+                  10  ??? (libxpc.dylib + 74320) [0x20ea34250]
+                    10  ??? (libxpc.dylib + 129884) [0x20ea41b5c]
+                      10  ??? (libxpc.dylib + 219396) [0x20ea57904]
+                        10  ??? (libxpc.dylib + 219740) [0x20ea57a5c]
+                          10  ??? (libxpc.dylib + 218316) [0x20ea574cc]
+                            10  ??? (ospredictiond + 15628) [0x1002b7d0c]
+                              10  ??? (ospredictiond + 13996) [0x1002b76ac]
+                                10  ??? (ospredictiond + 82120) [0x1002c80c8]
+                                  10  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                    10  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                      8   ??? (ospredictiond + 83280) [0x1002c8550]
+                                        8   ??? (ospredictiond + 33044) [0x1002bc114]
+                                          4   ??? (ospredictiond + 33856) [0x1002bc440]
+                                            4   ??? (ospredictiond + 35928) [0x1002bcc58]
+                                              3   ??? (ospredictiond + 36240) [0x1002bcd90]
+                                                3   ??? (Foundation + 172576) [0x1825c6220]
+                                                  3   ??? (Foundation + 172160) [0x1825c6080]
+                                                    3   ??? (Foundation + 171772) [0x1825c5efc]
+                                                      2   ??? (ospredictiond + 150928) [0x1002d8d90]
+                                                        2   ??? (ospredictiond + 165280) [0x1002dc5a0]
+                                                          1   ??? (Foundation + 83752) [0x1825b0728]
+                                                            1   ??? (Foundation + 26280) [0x1825a26a8]
+                                                              1   ??? (CoreFoundation + 40200) [0x18392ad08]
+                                                                1   ??? (CoreFoundation + 40108) [0x18392acac]
+                                                                  1   ??? (CoreFoundation + 15288) [0x183924bb8]
+                                                                    1   ??? (CoreFoundation + 100792) [0x1839399b8]
+                                                                      1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                          1   ??? (Foundation + 83724) [0x1825b070c]
+                                                            1   ??? (Foundation + 83864) [0x1825b0798]
+                                                              1   ??? (Foundation + 27636) [0x1825a2bf4]
+                                                                1   ??? (Foundation + 27336) [0x1825a2ac8]
+                                                                  1   ??? (libswiftCore.dylib + 155936) [0x181ffb120]
+                                                                    1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                      1   ??? (ospredictiond + 150992) [0x1002d8dd0]
+                                                        1   ??? (ospredictiond + 147856) [0x1002d8190]
+                                                          1   ??? (ospredictiond + 165280) [0x1002dc5a0]
+                                                            1   ??? (Foundation + 83724) [0x1825b070c]
+                                                              1   ??? (Foundation + 84016) [0x1825b0830]
+                                                                1   ??? (Foundation + 66116) [0x1825ac244]
+                                                                  1   ??? (Foundation + 65940) [0x1825ac194]
+                                                                    1   ??? (libswiftCore.dylib + 4169264) [0x1823cee30]
+                                                                      1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                              1   ??? (ospredictiond + 36312) [0x1002bcdd8]
+                                                1   ??? (ospredictiond + 168604) [0x1002dd29c]
+                                                  1   ??? (Foundation + 599132) [0x18262e45c]
+                                                    1   ??? (Foundation + 31564) [0x1825a3b4c]
+                                                      1   ??? (libobjc.A.dylib + 7208) [0x180ea5c28]
+                                                        1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                          4   ??? (ospredictiond + 33824) [0x1002bc420]
+                                            4   ??? (ospredictiond + 193980) [0x1002e35bc]
+                                              4   ??? (Foundation + 172576) [0x1825c6220]
+                                                4   ??? (Foundation + 172160) [0x1825c6080]
+                                                  4   ??? (Foundation + 363524) [0x1825f4c04]
+                                                    4   ??? (Foundation + 358076) [0x1825f36bc]
+                                                      2   ??? (Foundation + 358612) [0x1825f38d4]
+                                                        2   ??? (Foundation + 362280) [0x1825f4728]
+                                                          2   ??? (CoreFoundation + 464772) [0x183992784]
+                                                            2   ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                              1   ??? [0x186175850]
+                                                                1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                              1   ??? (CoreFoundation + 464908) [0x18399280c]
+                                                                1   ??? (CoreFoundation + 144972) [0x18394464c]
+                                                                  1   ??? (CoreFoundation + 29848) [0x183928498]
+                                                                    1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                      2   ??? (Foundation + 358996) [0x1825f3a54]
+                                                        1   ??? (Foundation + 363052) [0x1825f4a2c]
+                                                          1   ??? (Foundation + 328268) [0x1825ec24c]
+                                                            1   ??? (CoreFoundation + 464772) [0x183992784]
+                                                              1   ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                                1   ??? (libobjc.A.dylib + 7208) [0x180ea5c28]
+                                                                  1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                        1   ??? (Foundation + 362968) [0x1825f49d8]
+                                                          1   ??? (Foundation + 204152) [0x1825cdd78]
+                                                            1   ??? (Foundation + 73476) [0x1825adf04]
+                                                              1   ??? (CoreFoundation + 44392) [0x18392bd68]
+                                                                1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                      1   ??? (ospredictiond + 83504) [0x1002c8630]
+                                        1   ??? (CoreML + 4412044) [0x1a0be928c]
+                                          1   ??? (CoreML + 4455176) [0x1a0bf3b08]
+                                            1   ??? (CoreML + 3633252) [0x1a0b2b064]
+                                              1   ??? (CoreML + 3980684) [0x1a0b7fd8c]
+                                                1   ??? (CoreML + 3766468) [0x1a0b4b8c4]
+                                                  1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                      1   ??? (ospredictiond + 82452) [0x1002c8214]
+                                        1   ??? (ospredictiond + 33044) [0x1002bc114]
+                                          1   ??? (ospredictiond + 33824) [0x1002bc420]
+                                            1   ??? (ospredictiond + 193980) [0x1002e35bc]
+                                              1   ??? (Foundation + 172576) [0x1825c6220]
+                                                1   ??? (Foundation + 172160) [0x1825c6080]
+                                                  1   ??? (Foundation + 363524) [0x1825f4c04]
+                                                    1   ??? (Foundation + 358076) [0x1825f36bc]
+                                                      1   ??? (Foundation + 358996) [0x1825f3a54]
+                                                        1   ??? (Foundation + 363020) [0x1825f4a0c]
+                                                          1   ??? (Foundation + 207236) [0x1825ce984]
+                                                            1   ??? (libobjc.A.dylib + 109060) [0x180ebea04]
+                                                              1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+
+  Binary Images:
+           0x1002b4000 -        0x10032ffff  ospredictiond           <605C9018-5679-30B1-8533-E41DD9D4297B>  /usr/libexec/ospredictiond
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib         <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x181fd5000 -        0x18253e35f  libswiftCore.dylib      <A35E0675-48C6-3ACF-B42A-4CD8431BD7F7>  /usr/lib/swift/libswiftCore.dylib
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18b90d000 -        0x18b98c7cb  libsystem_c.dylib       <902F559D-CE00-33C0-8DE1-86E302A2CBEE>  /usr/lib/system/libsystem_c.dylib
+           0x1a07b4000 -        0x1a0f405df  CoreML                  <91792904-6C7C-3B1C-A297-778B060C0958>  /System/Library/Frameworks/CoreML.framework/CoreML
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib            <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+
+
+Powerstats for:   WhatsApp
+UUID:             4C4C4434-5555-3144-A185-2D44C4D451FB
+Path:             /private/var/containers/Bundle/Application/74FE85E2-C087-448B-B0B9-C5A5B42D6731/WhatsApp.app/WhatsApp
+Identifier:       net.whatsapp.WhatsApp
+Version:          26.47.74 (1129600208)
+Adam ID:          310633997
+Is First Party:   No
+Beta Identifier:  5B412726-8D96-48D4-9986-C18CDF48009D
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Resource Coalition: 5 samples "net.whatsapp.WhatsApp"(3978)
+Architecture:     arm64
+Start time:       2026-12-08 15:58:18.634 +0700
+End time:         2026-12-08 15:59:23.612 +0700
+Num samples:      5 (12%)
+Primary state:    2 samples Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 5 samples Active
+Power Source:     0 samples on Battery, 5 samples on AC
+  2  ??? (libsystem_pthread.dylib + 2744) [0x20e9d7ab8]
+    2  ??? (libsystem_pthread.dylib + 13124) [0x20e9da344]
+      2  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 18083944) [0x112fbf068]
+        2  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 40245116) [0x1144e177c]
+          2  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8953808) [0x112709fd0]
+            1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8963460) [0x11270c584]
+              1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 41446416) [0x114606c10]
+                1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 9438256) [0x112780430]
+                  1  <e-core>
+            1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8963436) [0x11270c56c]
+              1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 31404600) [0x113c73238]
+                1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 9438256) [0x112780430]
+  2  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    2  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      2  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        2  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 70328) [0x18b8d82b8]
+                  1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 1915220) [0x112053954]
+                    1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 9429140) [0x11277e094]
+                      1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 9429560) [0x11277e238]
+                        1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 9433456) [0x11277f170]
+                          1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8968020) [0x11270d754]
+                            1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8970932) [0x11270e2b4]
+                              1  <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+          1  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8881440) [0x1126f8520]
+                    1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 160244) [0x111ea71f4]
+                      1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 8878156) [0x1126f784c]
+                        1  ??? (<4C4C4487-5555-3144-A1BB-D3FDEF9E3563> + 355440) [0x111ed6c70]
+                          1  ??? (Foundation + 2488276) [0x1827fb7d4]
+                            1  ??? (Foundation + 2856572) [0x18285567c]
+                              1  ??? (DataDetectorsCore + 81576) [0x19fe19ea8]
+                                1  ??? (DataDetectorsCore + 23800) [0x19fe0bcf8]
+                                  1  ??? (DataDetectorsCore + 39912) [0x19fe0fbe8]
+                                    1  ??? (DataDetectorsCore + 35740) [0x19fe0eb9c]
+                                      1  ??? (DataDetectorsCore + 43144) [0x19fe10888]
+                                        1  <Effective Thread QoS Utility, Requested Thread QoS Utility, e-core>
+  1  ??? (dyld + 257800) [0x1aae1cf08]
+    1  ??? (WhatsApp + 1856424) [0x104db53a8]
+      1  ??? (UIKitCore + 1051176) [0x186324a28]
+        1  ??? (UIKitCore + 1266084) [0x1863591a4]
+          1  ??? (GraphicsServices + 5204) [0x1d1209454]
+            1  ??? (CoreFoundation + 75884) [0x18393386c]
+              1  ??? (CoreFoundation + 68784) [0x183931cb0]
+                1  ??? (CoreFoundation + 66352) [0x183931330]
+                  1  ??? (CoreFoundation + 66772) [0x1839314d4]
+                    1  ??? (CoreFoundation + 67260) [0x1839316bc]
+                      1  ??? (UIKitCore + 16868) [0x1862281e4]
+                        1  ??? (UIKitCore + 35508) [0x18622cab4]
+                          1  ??? (UIKitCore + 37892) [0x18622d404]
+                            1  ??? (UIKitCore + 40460) [0x18622de0c]
+                              1  ??? (UIKitCore + 40580) [0x18622de84]
+                                1  ??? (UIKitCore + 40820) [0x18622df74]
+                                  1  ??? (UIKitCore + 41556) [0x18622e254]
+                                    1  ??? (UIKitCore + 546692) [0x1862a9784]
+                                      1  ??? (UIKitCore + 546892) [0x1862a984c]
+                                        1  ??? (UIKitCore + 20301292) [0x1875805ec]
+                                          1  ??? (UIKitCore + 20300888) [0x187580458]
+                                            1  ??? (UIKitCore + 20298216) [0x18757f9e8]
+                                              1  ??? (WhatsApp + 5328784) [0x105104f90]
+                                                1  ??? (UIKitCore + 4712528) [0x1866a2850]
+                                                  1  ??? (UIKitCore + 20039076) [0x1875405a4]
+                                                    1  ??? (UIKitCore + 20039776) [0x187540860]
+                                                      1  ??? (UIKitCore + 20019816) [0x18753ba68]
+                                                        1  ??? (UIKitCore + 20019816) [0x18753ba68]
+                                                          1  ??? (UIKitCore + 20019816) [0x18753ba68]
+                                                            1  ??? (UIKitCore + 20019816) [0x18753ba68]
+                                                              1  ??? (UIKitCore + 20019660) [0x18753b9cc]
+                                                                1  ??? (UIKitCore + 5531700) [0x18676a834]
+                                                                  1  ??? (UIKitCore + 271484) [0x18626647c]
+                                                                    1  ??? (UIKitCore + 450196) [0x186291e94]
+                                                                      1  ??? (UIKitCore + 451572) [0x1862923f4]
+                                                                        1  ??? (UIKitCore + 437828) [0x18628ee44]
+                                                                          1  ??? (UIKitCore + 255232) [0x186262500]
+                                                                            1  ??? (UIKitCore + 255424) [0x1862625c0]
+                                                                              1  ??? (UIKitCore + 257316) [0x186262d24]
+                                                                                1  ??? (UIKitCore + 513996) [0x1862a17cc]
+                                                                                  1  ??? (CoreUI + 19036) [0x1a3282a5c]
+                                                                                    1  ??? (CoreUI + 18812) [0x1a328297c]
+                                                                                      1  ??? (CoreUI + 19148) [0x1a3282acc]
+                                                                                        1  ??? (CoreUI + 20008) [0x1a3282e28]
+                                                                                          1  ??? (CoreUI + 22396) [0x1a328377c]
+                                                                                            1  ??? (CoreUI + 21304) [0x1a3283338]
+                                                                                              1  ??? (CoreGraphics + 333052) [0x185aac4fc]
+                                                                                                1  ??? (CoreGraphics + 334468) [0x185aaca84]
+                                                                                                  1  ??? (CoreGraphics + 80692) [0x185a6eb34]
+                                                                                                    1  ??? (CoreGraphics + 81856) [0x185a6efc0]
+                                                                                                      1  ??? (CoreGraphics + 349096) [0x185ab03a8]
+                                                                                                        1  <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive>
+
+  Binary Images:
+           0x104bf0000 -                ???  net.whatsapp.WhatsApp 26.47.74 (1129600208) <4C4C4434-5555-3144-A185-2D44C4D451FB>  /private/var/containers/Bundle/Application/74FE85E2-C087-448B-B0B9-C5A5B42D6731/WhatsApp.app/WhatsApp
+           0x111e80000 -                ???  ???                                         <4C4C4487-5555-3144-A1BB-D3FDEF9E3563>
+           0x18259c000 -        0x1832100df  Foundation                                  <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation                              <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x185a5b000 -        0x186165eff  CoreGraphics                                <D3ABFA3D-33EA-360A-8224-C30D4B96616B>  /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics
+           0x186224000 -        0x1881663df  UIKitCore                                   <7C334577-517A-3DE9-9F2F-58123A3B9217>  /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib                           <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x19fe06000 -        0x19fe4b99f  DataDetectorsCore                           <22714971-2344-3BF1-A6DB-EE6E62D9D523>  /System/Library/PrivateFrameworks/DataDetectorsCore.framework/DataDetectorsCore
+           0x1a327e000 -        0x1a338321f  CoreUI                                      <A4195B85-0B47-3D0C-A191-98231DDFDE35>  /System/Library/PrivateFrameworks/CoreUI.framework/CoreUI
+           0x1aadde000 -        0x1aae7887b  dyld                                        <3B2B51CF-0657-3DA4-8C1F-211B13A55465>  /usr/lib/dyld
+           0x1d1208000 -        0x1d1210c7f  GraphicsServices                            <6F98303A-8A76-36DD-9B51-0AD06FE5335E>  /System/Library/PrivateFrameworks/GraphicsServices.framework/GraphicsServices
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib                     <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   kbd
+UUID:             CB2F8C89-648C-3467-BC2C-006BA3276A84
+Path:             /System/Library/TextInput/kbd
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Resource Coalition: 4 samples "com.apple.TextInput.kbd"(546)
+On Behalf Of:     4 samples WhatsApp [41371] (4 samples originated by WhatsApp [41371])
+Architecture:     arm64e
+Start time:       2026-12-08 15:58:07.060 +0700
+End time:         2026-12-08 15:59:29.882 +0700
+Num samples:      4 (10%)
+Primary state:    3 samples Frontmost App, Non-Suppressed, User mode, Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 4 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  3  ??? (dyld + 257800) [0x1aae1cf08]
+    3  ??? (kbd + 24216) [0x102d5de98]
+      3  ??? (Foundation + 82184) [0x1825b0108]
+        3  ??? (Foundation + 63388) [0x1825ab79c]
+          3  ??? (CoreFoundation + 75884) [0x18393386c]
+            3  ??? (CoreFoundation + 69924) [0x183932124]
+              3  ??? (CoreFoundation + 449012) [0x18398e9f4]
+                3  ??? (libdispatch.dylib + 68716) [0x18b8d7c6c]
+                  3  ??? (libdispatch.dylib + 68912) [0x18b8d7d30]
+                    3  ??? (libdispatch.dylib + 230636) [0x18b8ff4ec]
+                      3  ??? (libdispatch.dylib + 125852) [0x18b8e5b9c]
+                        3  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+                          3  ??? (libdispatch.dylib + 122424) [0x18b8e4e38]
+                            3  ??? (libdispatch.dylib + 112076) [0x18b8e25cc]
+                              3  ??? (libxpc.dylib + 79260) [0x20ea3559c]
+                                3  ??? (libxpc.dylib + 72120) [0x20ea339b8]
+                                  3  ??? (Foundation + 106376) [0x1825b5f88]
+                                    3  ??? (Foundation + 106728) [0x1825b60e8]
+                                      3  ??? (Foundation + 108132) [0x1825b6664]
+                                        3  ??? (Foundation + 161032) [0x1825c3508]
+                                          3  ??? (CoreFoundation + 195900) [0x183950d3c]
+                                            3  ??? (CoreFoundation + 198340) [0x1839516c4]
+                                              3  ??? (TextInputCore + 208512) [0x1e52afe80]
+                                                3  ??? (TextInputCore + 354848) [0x1e52d3a20]
+                                                  3  ??? (TextInputCore + 356872) [0x1e52d4208]
+                                                    3  ??? (TextInputCore + 358052) [0x1e52d46a4]
+                                                      3  ??? (TextInputCore + 1401808) [0x1e53d33d0]
+                                                        3  ??? (TextInputCore + 95264) [0x1e5294420]
+                                                          2  ??? (TextInputCore + 132596) [0x1e529d5f4]
+                                                            2  ??? (TextInputCore + 173680) [0x1e52a7670]
+                                                              2  ??? (TextInputCore + 368696) [0x1e52d7038]
+                                                                2  ??? (TextInputCore + 2103608) [0x1e547e938]
+                                                                  2  ??? (TextInputCore + 2105772) [0x1e547f1ac]
+                                                                    2  ??? (TextInputCore + 958588) [0x1e536707c]
+                                                                      2  ??? (TextInputCore + 343228) [0x1e52d0cbc]
+                                                                        2  ??? (TextInputCore + 344444) [0x1e52d117c]
+                                                                          2  ??? (TextInputCore + 960596) [0x1e5367854]
+                                                                            2  ??? (TextInputCore + 555600) [0x1e5304a50]
+                                                                              2  ??? (TextInputCore + 339204) [0x1e52cfd04]
+                                                                                2  ??? (TextInputCore + 340972) [0x1e52d03ec]
+                                                                                  2  ??? (LanguageModeling + 225796) [0x1a0501204]
+                                                                                    2  ??? (LanguageModeling + 195736) [0x1a04f9c98]
+                                                                                      1  ??? (LanguageModeling + 108696) [0x1a04e4898]
+                                                                                        1  ??? (LanguageModeling + 156004) [0x1a04f0164]
+                                                                                          1  ??? (LanguageModeling + 15964) [0x1a04cde5c]
+                                                                                            1  ??? (LanguageModeling + 135120) [0x1a04eafd0]
+                                                                                              1  ??? (LanguageModeling + 136240) [0x1a04eb430]
+                                                                                                1  ??? (LanguageModeling + 136768) [0x1a04eb640]
+                                                                                                  1  ??? (Lexicon + 58840) [0x1a01ba5d8]
+                                                                                                    1  ??? (Lexicon + 79584) [0x1a01bf6e0]
+                                                                                                      1  ??? (Lexicon + 70516) [0x1a01bd374]
+                                                                                                        1  ??? (Lexicon + 79804) [0x1a01bf7bc]
+                                                                                                          1  ??? (Lexicon + 80844) [0x1a01bfbcc]
+                                                                                                            1  ??? (Lexicon + 81056) [0x1a01bfca0]
+                                                                                                              1  ??? (Lexicon + 78920) [0x1a01bf448]
+                                                                                                                1  <on behalf of WhatsApp [41371] (originated by WhatsApp [41371])>
+                                                                                      1  ??? (LanguageModeling + 106224) [0x1a04e3ef0]
+                                                                                        1  ??? (LanguageModeling + 1666700) [0x1a0660e8c]
+                                                                                          1  ??? (LanguageModeling + 1499164) [0x1a063801c]
+                                                                                            1  ??? (LanguageModeling + 1526052) [0x1a063e924]
+                                                                                              1  ??? (LanguageModeling + 1525292) [0x1a063e62c]
+                                                                                                1  ??? (LanguageModeling + 1438320) [0x1a0629270]
+                                                                                                  1  ??? (LanguageModeling + 945524) [0x1a05b0d74]
+                                                                                                    1  ??? (LanguageModeling + 1646552) [0x1a065bfd8]
+                                                                                                      1  ??? (LanguageModeling + 1647020) [0x1a065c1ac]
+                                                                                                        1  ??? (Montreal + 1759452) [0x1a04648dc]
+                                                                                                          1  ??? (Montreal + 1728592) [0x1a045d050]
+                                                                                                            1  ??? (Montreal + 1076268) [0x1a03bdc2c]
+                                                                                                              1  ??? (Montreal + 1685512) [0x1a0452808]
+                                                                                                                1  ??? (libBNNS.dylib + 3184232) [0x21132c668]
+                                                                                                                  1  ??? (libBNNS.dylib + 12824) [0x211026218]
+                                                                                                                    1  ??? (libdispatch.dylib + 89772) [0x18b8dceac]
+                                                                                                                      1  ??? (libdispatch.dylib + 89380) [0x18b8dcd24]
+                                                                                                                        1  ??? (libdispatch.dylib + 93232) [0x18b8ddc30]
+                                                                                                                          1  ??? (libdispatch.dylib + 18856) [0x18b8cb9a8]
+                                                                                                                            1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                                              1  ??? (libdispatch.dylib + 91528) [0x18b8dd588]
+                                                                                                                                1  ??? (libdispatch.dylib + 112028) [0x18b8e259c]
+                                                                                                                                  1  ??? (libBNNS.dylib + 2441444) [0x2112770e4]
+                                                                                                                                    1  ??? (libBNNS.dylib + 2442016) [0x211277320]
+                                                                                                                                      1  ??? (libBNNS.dylib + 2369004) [0x2112655ec]
+                                                                                                                                        1  <on behalf of WhatsApp [41371] (originated by WhatsApp [41371]), p-core>
+                                                          1  ??? (TextInputCore + 133236) [0x1e529d874]
+                                                            1  ??? (TextInputCore + 1004968) [0x1e53725a8]
+                                                              1  ??? (TextInputCore + 1616456) [0x1e5407a48]
+                                                                1  ??? (TextInputCore + 1591944) [0x1e5401a88]
+                                                                  1  ??? (TextInputCore + 1545660) [0x1e53f65bc]
+                                                                    1  ??? (TextInputCore + 1559480) [0x1e53f9bb8]
+                                                                      1  ??? (TextInputCore + 1555148) [0x1e53f8acc]
+                                                                        1  ??? (TextInputCore + 1783872) [0x1e5430840]
+                                                                          1  ??? (TextInputCore + 33452) [0x1e52852ac]
+                                                                            1  ??? (TextInputCore + 34704) [0x1e5285790]
+                                                                              1  ??? (Lexicon + 72524) [0x1a01bdb4c]
+                                                                                1  ??? (Lexicon + 72844) [0x1a01bdc8c]
+                                                                                  1  ??? (Lexicon + 73012) [0x1a01bdd34]
+                                                                                    1  ??? (CoreFoundation + 15624) [0x183924d08]
+                                                                                      1  <on behalf of WhatsApp [41371] (originated by WhatsApp [41371]), p-core>
+  1  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    1  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      1  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        1  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libsystem_blocks.dylib + 4948) [0x20e9d4354]
+                  1  ??? (libsystem_blocks.dylib + 6248) [0x20e9d4868]
+                    1  <on behalf of WhatsApp [41371] (originated by WhatsApp [41371]), Effective Thread QoS Background, Requested Thread QoS Background>
+
+  Binary Images:
+           0x102d58000 -                ???  kbd                     <CB2F8C89-648C-3467-BC2C-006BA3276A84>  /System/Library/TextInput/kbd
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1a01ac000 -        0x1a02b6e7f  Lexicon                 <CA90F89A-327B-3B77-9881-EA7863FD85F7>  /System/Library/PrivateFrameworks/Lexicon.framework/Lexicon
+           0x1a02b7000 -        0x1a04c979f  Montreal                <7B4B1D03-65CF-3008-A620-339652714DB0>  /System/Library/PrivateFrameworks/Montreal.framework/Montreal
+           0x1a04ca000 -        0x1a06d12ff  LanguageModeling        <2D60D1F1-6670-3271-8F4F-581EA2100CC6>  /System/Library/PrivateFrameworks/LanguageModeling.framework/LanguageModeling
+           0x1aadde000 -        0x1aae7887b  dyld                    <3B2B51CF-0657-3DA4-8C1F-211B13A55465>  /usr/lib/dyld
+           0x1e527d000 -        0x1e553dc7f  TextInputCore           <FF351D09-D1CC-3115-A9AC-1561CE2335B6>  /System/Library/PrivateFrameworks/TextInputCore.framework/TextInputCore
+           0x20e9d3000 -        0x20e9d6120  libsystem_blocks.dylib  <657A18A5-04FD-37CA-A621-56B9B1B37090>  /usr/lib/system/libsystem_blocks.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib            <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+           0x211023000 -        0x211ad504f  libBNNS.dylib           <0672C3EF-B5F3-3D0D-A51F-94ADC9B07B40>  /System/Library/Frameworks/Accelerate.framework/Frameworks/vecLib.framework/libBNNS.dylib
+
+
+Powerstats for:   securityd
+UUID:             2804D622-00B6-3451-B7D4-54581FF9193F
+Path:             /usr/libexec/securityd
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Resource Coalition: 4 samples "com.apple.securityd"(257)
+On Behalf Of:     4 samples UNKNOWN [43987] (4 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Start time:       2026-12-08 15:57:40.547 +0700
+End time:         2026-12-08 15:57:55.300 +0700
+Num samples:      4 (10%)
+Primary state:    4 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 4 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  4  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    4  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      4  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        4  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          4  ??? (libdispatch.dylib + 125852) [0x18b8e5b9c]
+            4  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              4  ??? (libdispatch.dylib + 122424) [0x18b8e4e38]
+                4  ??? (libdispatch.dylib + 112076) [0x18b8e25cc]
+                  4  ??? (libxpc.dylib + 79260) [0x20ea3559c]
+                    4  ??? (libxpc.dylib + 72120) [0x20ea339b8]
+                      4  ??? (securityd + 12648) [0x102aef168]
+                        4  ??? (securityd + 1364428) [0x102c391cc]
+                          4  ??? (securityd + 32468) [0x102af3ed4]
+                            4  ??? (securityd + 1364852) [0x102c39374]
+                              4  ??? (securityd + 66896) [0x102afc550]
+                                4  ??? (securityd + 67204) [0x102afc684]
+                                  4  ??? (securityd + 67836) [0x102afc8fc]
+                                    4  ??? (securityd + 1365104) [0x102c39470]
+                                      4  ??? (securityd + 1365712) [0x102c396d0]
+                                        4  ??? (securityd + 1312588) [0x102c2c74c]
+                                          4  ??? (securityd + 39392) [0x102af59e0]
+                                            4  ??? (securityd + 41972) [0x102af63f4]
+                                              4  ??? (securityd + 39088) [0x102af58b0]
+                                                4  ??? (securityd + 58128) [0x102afa310]
+                                                  4  ??? (securityd + 58312) [0x102afa3c8]
+                                                    4  ??? (securityd + 1313764) [0x102c2cbe4]
+                                                      4  ??? (securityd + 43464) [0x102af69c8]
+                                                        3  ??? (securityd + 48308) [0x102af7cb4]
+                                                          3  ??? (securityd + 88316) [0x102b018fc]
+                                                            3  ??? (securityd + 90976) [0x102b02360]
+                                                              3  ??? (securityd + 94396) [0x102b030bc]
+                                                                3  ??? (securityd + 95288) [0x102b03438]
+                                                                  3  ??? (AppleKeyStore + 7740) [0x2250d2e3c]
+                                                                    3  ??? (IOKit + 5088) [0x18c46c3e0]
+                                                                      3  ??? (IOKit + 4376) [0x18c46c118]
+                                                                        3  ??? (libsystem_kernel.dylib + 3300) [0x1d5245ce4]
+                                                                          3  <on behalf of UNKNOWN [43987] (originated by UNKNOWN [33])>
+                                                        1  ??? (securityd + 47672) [0x102af7a38]
+                                                          1  ??? (securityd + 56016) [0x102af9ad0]
+                                                            1  ??? (securityd + 62296) [0x102afb358]
+                                                              1  ??? (Foundation + 732640) [0x18264ede0]
+                                                                1  ??? (Foundation + 403316) [0x1825fe774]
+                                                                  1  ??? (Foundation + 179204) [0x1825c7c04]
+                                                                    1  ??? (CoreFoundation + 415844) [0x183986864]
+                                                                      1  ??? (CoreFoundation + 41932) [0x18392b3cc]
+                                                                        1  <on behalf of UNKNOWN [43987] (originated by UNKNOWN [33])>
+
+  Binary Images:
+           0x102aec000 -                ???  securityd               <2804D622-00B6-3451-B7D4-54581FF9193F>  /usr/libexec/securityd
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18c46b000 -        0x18c52fc1f  IOKit                   <F4F8ED0E-3429-33F9-B810-8817BB4A5F32>  /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib  <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib            <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+           0x2250d1000 -        0x225126c27  AppleKeyStore           <FEBFCB56-28EE-314A-BED3-650D37FD2F2F>  /System/Library/PrivateFrameworks/AppleKeyStore.framework/AppleKeyStore
+
+
+Powerstats for:   backboardd
+UUID:             D62B7F32-93F4-385F-AAFF-01059FFCC1CF
+Path:             /usr/libexec/backboardd
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+Resource Coalition: 3 samples "com.apple.backboardd"(79)
+Architecture:     arm64e
+Start time:       2026-12-08 15:57:36.923 +0700
+End time:         2026-12-08 15:58:44.635 +0700
+Num samples:      3 (7%)
+Primary state:    3 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 3 samples Active
+Power Source:     0 samples on Battery, 3 samples on AC
+  2  ??? (libsystem_pthread.dylib + 2744) [0x20e9d7ab8]
+    2  ??? (libsystem_pthread.dylib + 13124) [0x20e9da344]
+      2  ??? (QuartzCore + 3014316) [0x185788eac]
+        2  ??? (QuartzCore + 2963876) [0x18577c9a4]
+          2  ??? (CoreFoundation + 578484) [0x1839ae3b4]
+            2  ??? (CoreFoundation + 75884) [0x18393386c]
+              2  ??? (CoreFoundation + 70144) [0x183932200]
+                2  ??? (CoreFoundation + 78040) [0x1839340d8]
+                  2  ??? (CoreFoundation + 79776) [0x1839347a0]
+                    2  ??? (CoreFoundation + 77420) [0x183933e6c]
+                      2  ??? (QuartzCore + 7904) [0x1854aaee0]
+                        2  ??? (QuartzCore + 11248) [0x1854abbf0]
+                          1  ??? (QuartzCore + 153012) [0x1854ce5b4]
+                            1  ??? (QuartzCore + 642524) [0x185545ddc]
+                              1  ??? (QuartzCore + 642860) [0x185545f2c]
+                                1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                  1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                    1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                      1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                        1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                          1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                            1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                              1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                  1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                    1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                      1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                        1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                          1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                            1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                              1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                  1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                    1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                      1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                        1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                          1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                            1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                              1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                  1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                    1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                      1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                        1  ??? (QuartzCore + 628988) [0x1855428fc]
+                                                                                          1  ??? (QuartzCore + 628960) [0x1855428e0]
+                          1  ??? (QuartzCore + 143588) [0x1854cc0e4]
+                            1  ??? (QuartzCore + 387588) [0x185507a04]
+                              1  ??? (QuartzCore + 499160) [0x185522dd8]
+                                1  ??? (QuartzCore + 419256) [0x18550f5b8]
+                                  1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                    1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                      1  ??? (QuartzCore + 456320) [0x185518680]
+                                        1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                          1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                            1  ??? (QuartzCore + 456320) [0x185518680]
+                                              1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                  1  ??? (QuartzCore + 456320) [0x185518680]
+                                                    1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                      1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                        1  ??? (QuartzCore + 456320) [0x185518680]
+                                                          1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                            1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                              1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                  1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                    1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                      1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                        1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                          1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                            1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                              1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                  1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                    1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                      1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                        1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                          1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                            1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                              1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                  1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                    1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                      1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                        1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                          1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                            1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                              1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                  1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                    1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                      1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                        1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                          1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                            1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                              1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                  1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                    1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                      1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                        1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                          1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                            1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                              1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                                1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                                  1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                                    1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                                      1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                                        1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                                          1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                                            1  ??? (QuartzCore + 446420) [0x185515fd4]
+                                                                                                                                                              1  ??? (QuartzCore + 807412) [0x18556e1f4]
+                                                                                                                                                                1  ??? (QuartzCore + 807412) [0x18556e1f4]
+                                                                                                                                                                  1  ??? (QuartzCore + 456320) [0x185518680]
+                                                                                                                                                                    1  ??? (QuartzCore + 446936) [0x1855161d8]
+                                                                                                                                                                      1  ??? (QuartzCore + 441784) [0x185514db8]
+                                                                                                                                                                        1  ??? (QuartzCore + 449736) [0x185516cc8]
+                                                                                                                                                                          1  ??? (QuartzCore + 228536) [0x1854e0cb8]
+  1  ??? (CoreFoundation + 79776) [0x1839347a0]
+    1  ??? (CoreFoundation + 77420) [0x183933e6c]
+      1  ??? (QuartzCore + 7904) [0x1854aaee0]
+        1  ??? (QuartzCore + 11248) [0x1854abbf0]
+          1  ??? (QuartzCore + 143588) [0x1854cc0e4]
+            1  ??? (QuartzCore + 387588) [0x185507a04]
+              1  ??? (QuartzCore + 499160) [0x185522dd8]
+                1  ??? (QuartzCore + 419884) [0x18550f82c]
+                  1  ??? (QuartzCore + 462552) [0x185519ed8]
+                    1  ??? (QuartzCore + 462000) [0x185519cb0]
+                      1  ??? (QuartzCore + 463428) [0x18551a244]
+                        1  ??? (QuartzCore + 462552) [0x185519ed8]
+                          1  ??? (QuartzCore + 462000) [0x185519cb0]
+                            1  ??? (QuartzCore + 463428) [0x18551a244]
+                              1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                  1  ??? (QuartzCore + 463428) [0x18551a244]
+                                    1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                      1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                        1  ??? (QuartzCore + 463428) [0x18551a244]
+                                          1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                            1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                              1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                  1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                    1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                      1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                        1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                          1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                            1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                              1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                  1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                    1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                      1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                        1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                          1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                            1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                              1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                  1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                    1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                      1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                        1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                          1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                            1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                              1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                  1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                    1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                      1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                        1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                          1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                            1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                              1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                  1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                    1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                      1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                        1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                          1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                            1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                              1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                  1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                    1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                      1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                        1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                          1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                            1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                              1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                  1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                    1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                      1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                        1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                          1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                            1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                              1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                  1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                    1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                      1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                        1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                          1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                            1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                              1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                  1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                    1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                      1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                        1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                          1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                            1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                              1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                  1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                    1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                      1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                        1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                          1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                            1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                              1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                                1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                                  1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                                    1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                                      1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                                        1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                                          1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                                            1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                                              1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                                                1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                                                  1  ??? (QuartzCore + 463428) [0x18551a244]
+                                                                                                                                                                                                                                    1  ??? (QuartzCore + 462552) [0x185519ed8]
+                                                                                                                                                                                                                                      1  ??? (QuartzCore + 462000) [0x185519cb0]
+                                                                                                                                                                                                                                        1  ??? (QuartzCore + 463304) [0x18551a1c8]
+                                                                                                                                                                                                                                          1  ??? (QuartzCore + 464396) [0x18551a60c]
+                                                                                                                                                                                                                                            1  ??? (QuartzCore + 473316) [0x18551c8e4]
+                                                                                                                                                                                                                                              1  ??? (QuartzCore + 475560) [0x18551d1a8]
+                                                                                                                                                                                                                                                1  ??? (QuartzCore + 479228) [0x18551dffc]
+                                                                                                                                                                                                                                                  1  ??? (QuartzCore + 639856) [0x185545370]
+                                                                                                                                                                                                                                                    1  ??? (QuartzCore + 600096) [0x18553b820]
+                                                                                                                                                                                                                                                      1  ??? (QuartzCore + 529088) [0x18552a2c0]
+                                                                                                                                                                                                                                                        1  ??? (QuartzCore + 483404) [0x18551f04c]
+                                                                                                                                                                                                                                                          1  ??? (QuartzCore + 496160) [0x185522220]
+                                                                                                                                                                                                                                                            1  ??? (QuartzCore + 494148) [0x185521a44]
+                                                                                                                                                                                                                                                              1  ??? (AGXMetalA12 + 1328768) [0x24293d680]
+                                                                                                                                                                                                                                                                1  ??? (AGXMetalA12 + 1318448) [0x24293ae30]
+
+  Binary Images:
+           0x102bc4000 -                ???  backboardd              <D62B7F32-93F4-385F-AAFF-01059FFCC1CF>  /usr/libexec/backboardd
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x1854a9000 -        0x1858636bf  QuartzCore              <2209349C-88B3-361D-A67F-4A24223EB208>  /System/Library/Frameworks/QuartzCore.framework/QuartzCore
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x2427f9000 -        0x242c5ba9f  AGXMetalA12             <75E1C62C-DEC3-319D-B221-85F6DD9014A9>  /System/Library/Extensions/AGXMetalA12.bundle/AGXMetalA12
+
+
+Powerstats for:   kernel_task
+UUID:             CE9A111E-EB70-35E0-9263-12D622143384
+Version:          Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020
+Resource Coalition: 3 samples 1
+Architecture:     arm64
+Start time:       2026-12-08 15:57:46.836 +0700
+End time:         2026-12-08 15:59:29.160 +0700
+Num samples:      3 (7%)
+Primary state:    3 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 3 samples Active
+Power Source:     0 samples on Battery, 3 samples on AC
+ *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7277680) [0xfffffff0084f8c70]
+   *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7275200) [0xfffffff0084f82c0]
+     *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7289868) [0xfffffff0084fbc0c]
+       *1  ??? (AppleM2ScalerCSC + 955996) [0xfffffff008f1999c]
+         *1  ??? (AppleMobileDispH11P + 85348) [0xfffffff008fb49a4]
+           *1  ??? (AppleMobileDispH11P + 549376) [0xfffffff009025e40]
+             *1  ??? (AppleMobileDispH11P + 313512) [0xfffffff008fec4e8]
+       *1  ??? (AppleHIDTransportSPI + 97052) [0xfffffff008d4c43c]
+         *1  ??? (AppleHIDTransportSPI + 114748) [0xfffffff008d5095c]
+           *1  ??? (AppleHIDTransportSPI + 95372) [0xfffffff008d4bdac]
+             *1  ??? (AppleHIDTransportSPI + 95716) [0xfffffff008d4bf04]
+               *1  ??? (AppleHIDTransportSPI + 171000) [0xfffffff008d5e518]
+                 *1  ??? (AppleARMPlatform + 190876) [0xfffffff0087c7b0c]
+                   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7294472) [0xfffffff0084fce08]
+                     *1  ??? (AppleARMPlatform + 185228) [0xfffffff0087c64fc]
+                       *1  ??? (AppleSamsungSPI + 5216) [0xfffffff00935aad0]
+                         *1  ??? (AppleSamsungSPI + 6904) [0xfffffff00935b168]
+                           *1  ??? (AppleSamsungSPI + 11248) [0xfffffff00935c260]
+                             *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7274940) [0xfffffff0084f81bc]
+                               *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 433672) [0xfffffff007e71e08]
+                                 *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 503644) [0xfffffff007e82f5c]
+                                   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1684776) [0xfffffff007fa3528]
+ *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 535140) [0xfffffff007e8aa64]
+   *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 534424) [0xfffffff007e8a798]
+     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 1687016) [0xfffffff007fa3de8]
+        1  <p-core>
+
+  Binary Images:
+   *0xfffffff007e08000 - 0xfffffff0085f3fff  ??? (24.6.0)                                      <CE9A111E-EB70-35E0-9263-12D622143384>__TEXT_EXEC
+   *0xfffffff008799170 - 0xfffffff0087ee35b  com.apple.driver.AppleARMPlatform (1.0.2)         <20FE7225-0128-312E-A3B5-018373D802CB>__TEXT_EXEC  /System/Library/Extensions/AppleARMPlatform.kext/AppleARMPlatform
+   *0xfffffff008d34920 - 0xfffffff008d78173  com.apple.driver.AppleHIDTransportSPI (8150.1)    <C0C5E792-1908-311E-A5BC-D287785B5844>__TEXT_EXEC  /System/Library/Extensions/AppleHIDTransport.kext/PlugIns/AppleHIDTransportSPI.kext/AppleHIDTransportSPI
+   *0xfffffff008e30340 - 0xfffffff008f3b14b  com.apple.driver.AppleM2ScalerCSCDriver (265.0.0) <78BDF34B-37EE-3B35-9D19-C0B03BC83A83>__TEXT_EXEC  /System/Library/Extensions/AppleM2ScalerCSC.kext/AppleM2ScalerCSC
+   *0xfffffff008f9fc40 - 0xfffffff0090764af  com.apple.driver.AppleMobileDispH11P (140.0)      <AD2E24F7-41CF-3CF4-8E50-B6A08A8960DE>__TEXT_EXEC  /System/Library/Extensions/AppleMobileDispH11P.kext/AppleMobileDispH11P
+   *0xfffffff009359670 - 0xfffffff00935f873  com.apple.driver.AppleSamsungSPI (1)              <3F242864-BF57-3662-84F5-8D787F3530DF>__TEXT_EXEC  /System/Library/Extensions/AppleSamsungSPI.kext/AppleSamsungSPI

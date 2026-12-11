@@ -1,0 +1,148 @@
+{"app_name":"NotificationServices","timestamp":"2026-12-11 13:38:01.00 +0700","app_version":"4.36.0","slice_uuid":"779ada2a-76d8-368d-a6d3-24d7e760bb99","adam_id":"1255413338","build_version":"36558","bundleID":"com.kredivo.ios.NotificationServicesKFI","platform":2,"share_with_app_devs":1,"is_first_party":0,"bug_type":"309","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"00F6589A-F500-464E-A5EC-5C3FCF6211D2","name":"NotificationServices"}
+{
+  "uptime" : 750000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone11,8",
+  "coalitionID" : 11168,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 18.7.12",
+    "releaseType" : "User",
+    "build" : "22H390"
+  },
+  "captureTime" : "2026-12-11 13:38:01.1254 +0700",
+  "codeSigningMonitor" : 1,
+  "incident" : "00F6589A-F500-464E-A5EC-5C3FCF6211D2",
+  "pid" : 81267,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "procLaunch" : "2026-12-11 13:38:01.0113 +0700",
+  "procStartAbsTime" : 18084341538134,
+  "procExitAbsTime" : 18084342018635,
+  "procName" : "NotificationServices",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/PlugIns\/NotificationServices.appex\/NotificationServices",
+  "bundleInfo" : {"CFBundleShortVersionString":"4.36.0","CFBundleVersion":"36558","CFBundleIdentifier":"com.kredivo.ios.NotificationServicesKFI"},
+  "storeInfo" : {"itemID":"1255413338","storeCohortMetadata":"10|date=1796688000000&app=com.apple.AppStore&pgtp=Search&pgid=SearchTopResults&prpg=SearchLanding_SearchLanding&ctxt=Search&issrch=1&pgcid=f6abd219-6f5a-4fd5-8241-3e631dcfddb4&kind=iosSoftware","distributorID":"com.apple.AppStore","deviceIdentifierForVendor":"EFA7ABBB-BACF-41B1-BAD0-57824C3DF46E","softwareVersionExternalIdentifier":"896425512","applicationVariant":"1:iPhone11,8:18","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.kredivo.ios.NotificationServicesKFI",
+  "crashReporterKey" : "45178ed89161de081828aa5f8e04ac0051c19c17",
+  "appleIntelligenceStatus" : {"reasons":["deviceNotCapable"],"state":"unavailable"},
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 1,
+  "consecutiveCrashCount" : 3,
+  "throttleTimeout" : 10,
+  "codeSigningID" : "com.kredivo.ios.NotificationServicesKFI",
+  "codeSigningTeamID" : "7Q2BN84PYC",
+  "codeSigningFlags" : 570450689,
+  "codeSigningValidationCategory" : 4,
+  "codeSigningTrustLevel" : 7,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"eAAAALwAAAAoAQAAcAAAAAABAABoAAAAGAEAADgBAAAwQYDSARAA1A==","atPC":"AwEAVH8jA9X9e7+p\/QMAkZ16\/pe\/AwCR\/XvBqP8PX9bAA1\/WEC2A0g=="},
+  "bootSessionUUID" : "7E505330-C18D-4A79-A05F-6ADE13711B00",
+  "basebandVersion" : "7.03.02",
+  "exception" : {"codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"},
+  "termination" : {"code":1,"flags":518,"namespace":"DYLD","indicator":"Library missing","details":["(terminated at launch; ignore backtrace)"],"reasons":["Library not loaded: @rpath\/MoEngageRichNotification.framework\/MoEngageRichNotification","Referenced from: <779ADA2A-76D8-368D-A6D3-24D7E760BB99> \/Volumes\/VOLUME\/*\/Kredivo.app\/PlugIns\/NotificationServices.appex\/NotificationServices","Reason: tried: '\/usr\/lib\/swift\/MoEngageRichNotification.framework\/MoEngageRichNotification' (no such file, not in dyld cache), '\/private\/preboot\/Cryptexes\/OS\/usr\/lib\/swift\/MoEngageRichNotification.framework\/MoEngageRichNotification' (no such file), '\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/PlugIns\/NotificationServices.appex\/Frameworks\/MoEngageRichNotification.framework\/MoEngageRichNotification' (no such file), '\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/PlugIns\/NotificationServices.appex\/Frameworks\/MoEngageRichNotification.framework\/MoEngageRichNotification' (no such file), '\/private\/var\/containers\/Bundle\/Application\/412"]},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":9790035,"threadState":{"x":[{"value":6},{"value":1},{"value":6161114896},{"value":235},{"value":6161113872},{"value":0},{"value":65},{"value":0},{"value":32},{"value":16540713240437194947},{"value":27136},{"value":131072},{"value":76608},{"value":76592},{"value":5},{"value":0},{"value":521},{"value":14617839971675611112},{"value":0},{"value":0},{"value":6161113872},{"value":235},{"value":6161114896},{"value":1},{"value":6},{"value":520552452},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7162192000},"cpsr":{"value":2147483648},"fp":{"value":6161113824},"sp":{"value":6161113760},"esr":{"value":1442840704,"description":" Address size fault"},"pc":{"value":7162144224,"matchesCrashFrame":1},"far":{"value":0}},"frames":[{"imageOffset":509408,"symbol":"__abort_with_payload","symbolLocation":8,"imageIndex":5},{"imageOffset":557184,"symbol":"abort_with_payload_wrapper_internal","symbolLocation":104,"imageIndex":5},{"imageOffset":557236,"symbol":"abort_with_payload","symbolLocation":16,"imageIndex":5},{"imageOffset":71108,"symbol":"dyld4::halt(char const*, dyld4::StructuredError const*)","symbolLocation":312,"imageIndex":5},{"imageOffset":197856,"symbol":"dyld4::prepare(dyld4::APIs&, mach_o::Header const*)","symbolLocation":3988,"imageIndex":5},{"imageOffset":295820,"symbol":"dyld4::start(dyld4::KernelArgs*, void*, void*)::$_0::operator()() const","symbolLocation":236,"imageIndex":5},{"imageOffset":257724,"symbol":"start","symbolLocation":5964,"imageIndex":5}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4305764352,
+    "size" : 720896,
+    "uuid" : "779ada2a-76d8-368d-a6d3-24d7e760bb99",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/PlugIns\/NotificationServices.appex\/NotificationServices",
+    "name" : "NotificationServices"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4310450176,
+    "size" : 688128,
+    "uuid" : "5537f8dd-63e0-3602-ad80-136108daa8b8",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/Frameworks\/MoEngageAnalytics.framework\/MoEngageAnalytics",
+    "name" : "MoEngageAnalytics"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4313169920,
+    "size" : 1277952,
+    "uuid" : "57f77661-0234-39d1-87f4-ba5680f8ea84",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/Frameworks\/MoEngageCore.framework\/MoEngageCore",
+    "name" : "MoEngageCore"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4309925888,
+    "size" : 262144,
+    "uuid" : "411fb0ea-3219-3264-a78f-2ce64b3f35f4",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/Frameworks\/MoEngageMessaging.framework\/MoEngageMessaging",
+    "name" : "MoEngageMessaging"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4308058112,
+    "size" : 81920,
+    "uuid" : "e5485eb8-3a0c-35f0-b29e-461cb795d130",
+    "path" : "\/private\/var\/containers\/Bundle\/Application\/4121B1AB-D153-43D1-BB73-CBE49A3FAEB1\/Kredivo.app\/Frameworks\/MoEngageObjCUtils.framework\/MoEngageObjCUtils",
+    "name" : "MoEngageObjCUtils"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7161634816,
+    "size" : 632956,
+    "uuid" : "3b2b51cf-0657-3da4-8c1f-211b13a55465",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6456721408,
+  "size" : 4390305792,
+  "uuid" : "b5aed713-b352-3a80-8e77-e4f8a7c8e953"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=181.1M resident=0K(0%) swapped_out_or_unallocated=181.1M(100%)\nWritable regions: Total=2192K written=80K(4%) resident=80K(4%) swapped_out=0K(0%) unallocated=2112K(96%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nSTACK GUARD                         16K        1 \nStack                             1008K        1 \nVM_ALLOCATE                         16K        1 \n__DATA                             420K        9 \n__DATA_CONST                       107K        2 \n__DATA_DIRTY                        12K        1 \n__LINKEDIT                       177.6M        6 \n__TEXT                            3580K        8 \n__TPRO_CONST                       128K        1 \ndyld private memory               1024K        1 \npage table in kernel                80K        1 \n===========                     =======  ======= \nTOTAL                            183.8M       32 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+
+  }
+},
+  "logWritingSignature" : "23ce2fdbdd5f09f9b7ecb3355a08837a822e0d92",
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "6081eda9c724863038027c4f",
+      "factorPackIds" : {
+        "BIFROST_PROD_2" : "6afe474254f743076657ad18"
+      },
+      "deploymentId" : 240002203
+    },
+    {
+      "rolloutId" : "654439cdafbf5b61207873a9",
+      "factorPackIds" : {
+        "SIRI_DATA_SHARING_MTE_OPT_OUT" : "65443a1cf764584e3e121675"
+      },
+      "deploymentId" : 240000004
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

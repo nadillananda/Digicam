@@ -23,21 +23,32 @@ xcodebuild -project Digicam.xcodeproj -target Digicam -sdk iphoneos -configurati
   ASSETCATALOG_COMPILER_APPICON_NAME= build | grep -E 'error:|BUILD (SUCCEEDED|FAILED)'
 
 echo "==> Installing"
+# Close a running copy first; installing over a live process can fail.
+xcrun devicectl device process terminate --device "$DEVICE" --pid \
+  "$(xcrun devicectl device info processes --device "$DEVICE" 2>/dev/null | awk '/Digicam.app\/Digicam/ {print $1; exit}')" \
+  >/dev/null 2>&1 || true
 xcrun devicectl device install app --device "$DEVICE" build/Debug-iphoneos/Digicam.app >/dev/null
 
-echo "==> Running the walk-through (about 90 seconds)"
+echo "==> Running the walk-through (about 2 minutes)"
+# The console stream from devicectl drops after about a minute, so it is
+# only kept as a best-effort log; completion is detected by polling the
+# app's own results (journey.txt is written last).
+RUN_ID=$(date +%s)
 xcrun devicectl device process launch --console --terminate-existing \
-  --device "$DEVICE" "$BUNDLE" -- -qaJourney > qa-console.log 2>&1 &
+  --device "$DEVICE" "$BUNDLE" -- -qaJourney -qaRun "$RUN_ID" > qa-console.log 2>&1 &
 LAUNCH_PID=$!
-for _ in {1..120}; do
-  grep -qE 'QA: .*done' qa-console.log 2>/dev/null && break
-  if grep -qE 'ERROR:' qa-console.log 2>/dev/null; then cat qa-console.log; exit 1; fi
-  sleep 2
+rm -rf qa-out && mkdir -p qa-out
+for _ in {1..40}; do
+  sleep 6
+  xcrun devicectl device copy from --device "$DEVICE" --domain-type appDataContainer \
+    --domain-identifier "$BUNDLE" --source Documents/qa/journey.txt --destination qa-out/journey.txt \
+    >/dev/null 2>&1 && grep -q "run=$RUN_ID" qa-out/journey.txt && break
+  rm -f qa-out/journey.txt   # an older run's log; keep waiting
 done
 kill $LAUNCH_PID 2>/dev/null || true
+[[ -f qa-out/journey.txt ]] || { echo "The walk-through did not finish."; cat qa-console.log; exit 1; }
 
 echo "==> Copying results to qa-out/"
-rm -rf qa-out && mkdir -p qa-out
 xcrun devicectl device copy from --device "$DEVICE" --domain-type appDataContainer \
   --domain-identifier "$BUNDLE" --source Documents/qa --destination qa-out >/dev/null
 grep -E 'QA:|Digicam:' qa-console.log > qa-out/console.txt || true

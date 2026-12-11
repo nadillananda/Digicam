@@ -1,0 +1,103 @@
+{"bug_type":"233","timestamp":"2026-12-08 21:48:04.00 +0700","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"BF603A44-3DC7-41D1-9971-0EB7CAC80130"}
+<GEOLogMsgEvent: 0xd89181e00> {
+    "event_type" = "WIFI_CONNECTION_QUALITY_PROBE";
+    "log_msg_state" =     (
+                {
+            "device_identifier" =             {
+                "device_hw_identifier" = "iPhone11,8";
+                "device_os_version" = "18.7.12.22H390";
+                "is_internal_install" = 0;
+                "is_internal_tool" = 0;
+            };
+            "state_type" = "DEVICE_IDENTIFIER";
+        }
+    );
+    "wifi_connection_quality_probe_event" =     {
+        "wifi_connection_quality" =         {
+            apMode = INFRA;
+            associationLength = "TIME_BUCKET_GT_ONE_HOUR";
+            associationReason = AUTOMATIC;
+            authTraits =             (
+                WPA
+            );
+            band = 0;
+            bytesInTotal = 810000000;
+            bytesOutTotal = 120000000;
+            captiveDetermination = "NOT_CAPTIVE";
+            cca = 29;
+            channel = 9;
+            channelWidth = 20;
+            dataStalls = 0;
+            disassociationReason = "TRIGGER_DISC";
+            essMembers =             (
+                                {
+                    channel = 9;
+                    rssi = "-52";
+                    uniqueID = "80:f1:a8:c8:d:17";
+                }
+            );
+            failedConnections = 0;
+            faultyStay = 0;
+            hotspot20 = 0;
+            isEdgeBSS = 0;
+            isKnownGood = 0;
+            location =             {
+                latLng =                 {
+                    lat = 0;
+                    lng = 0;
+                };
+            };
+            lowLQMStay = 0;
+            nearbyBSS =             (
+                                {
+                    channel = 11;
+                    rssi = "-91";
+                    uniqueID = "d8:9a:d:5b:3c:8a";
+                },
+                                {
+                    channel = 1;
+                    rssi = "-85";
+                    uniqueID = "80:f1:a8:ca:3a:e7";
+                },
+                                {
+                    channel = 11;
+                    rssi = "-90";
+                    uniqueID = "4:67:61:8b:e:16";
+                },
+                                {
+                    channel = 5;
+                    rssi = "-77";
+                    uniqueID = "80:f1:a8:c7:fe:b7";
+                },
+                                {
+                    channel = 149;
+                    rssi = "-88";
+                    uniqueID = "80:f1:a8:c7:fe:b3";
+                }
+            );
+            networkOrigin = USER;
+            networkType = "PRIVATE_NETWORK_TYPE";
+            overAllStay = 0;
+            packetsIn = 8062288;
+            packetsOut = 5336587;
+            passpointInfo =             {
+                networkType = "UNKNOWN_NETWORK_TYPE";
+                venueGroup = "UNKNOWN_VENUE_GROUP";
+                venueName = "";
+                venueType = 0;
+            };
+            phyMode = 16;
+            responsivenessScore = 0;
+            roundTripTimeAvg = 0;
+            roundTripTimeMin = 0;
+            roundTripTimeVar = 0;
+            rssi = "-86";
+            snr = 11;
+            sslConnectionCount = 0;
+            sslErrorCount = 0;
+            successfulConnections = 0;
+            timeOfDay = 818422758;
+            uniqueID = "80:f1:a8:c8:d:17";
+        };
+    };
+}

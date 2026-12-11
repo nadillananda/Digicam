@@ -71,7 +71,7 @@ struct ContentView: View {
                 }
             }
             .animation(.snappy(duration: 0.2), value: camera.notice)
-            .onChange(of: isLandscape) { _, _ in syncInterfaceRotation() }
+            .onChange(of: isLandscape) { _, landscape in syncInterfaceRotation(expectLandscape: landscape) }
         }
         .statusBarHidden()
         // The volume buttons work as a shutter, like the system camera.
@@ -94,6 +94,12 @@ struct ContentView: View {
         .onChange(of: presented == nil) { _, cameraVisible in
             // The camera pauses while the editor or viewer covers it.
             if cameraVisible { camera.resume() } else { camera.suspend() }
+        }
+        // Keep the screen awake while the camera is live, like Blackmagic
+        // Camera: otherwise Auto-Lock ends a tripod shot or a long take
+        // after a minute without touches (seen on the iPhone).
+        .onChange(of: camera.isSessionRunning) { _, running in
+            UIApplication.shared.isIdleTimerDisabled = running
         }
         .onChange(of: camera.lastCapture) { _, _ in refreshDeviceStatus() }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
@@ -192,8 +198,22 @@ struct ContentView: View {
     }
 
     /// Preview/recording rotation follows the window's interface orientation.
-    private func syncInterfaceRotation() {
-        camera.setInterfaceRotation(Self.interfaceRotationAngle())
+    ///
+    /// When the layout changes size, iOS may not have updated the scene's
+    /// interface orientation yet; reading it right away gave the previous
+    /// orientation, leaving the preview one rotation behind (seen on the
+    /// iPhone). With `expectLandscape`, retry briefly until the scene agrees
+    /// with the layout.
+    private func syncInterfaceRotation(expectLandscape: Bool? = nil, attempt: Int = 0) {
+        let angle = Self.interfaceRotationAngle()
+        let sceneIsLandscape = angle == 0 || angle == 180
+        if let expected = expectLandscape, sceneIsLandscape != expected, attempt < 20 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                syncInterfaceRotation(expectLandscape: expected, attempt: attempt + 1)
+            }
+            return
+        }
+        camera.setInterfaceRotation(angle)
     }
 
     // MARK: Viewfinder
@@ -252,6 +272,12 @@ struct ContentView: View {
         ZStack {
             if gridOn { GridOverlay() }
             if levelOn { LevelOverlay(motion: motion) }
+            // Inside the picture, bottom left, opposite the date stamp.
+            if camera.histogramEnabled {
+                HistogramView(bins: camera.histogramBins)
+                    .padding(10)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+            }
             if let point = camera.focusPoint {
                 FocusReticle()
                     .position(x: point.x * rect.width, y: point.y * rect.height)
@@ -305,12 +331,6 @@ struct ContentView: View {
             ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
                 .padding(.top, 12)
                 .frame(maxWidth: .infinity, alignment: .top)
-            if camera.histogramEnabled {
-                HistogramView(bins: camera.histogramBins)
-                    .padding(14)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
-                    .allowsHitTesting(false)
-            }
             zoomReadout
                 .padding(.bottom, 14)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
@@ -338,18 +358,24 @@ struct ContentView: View {
         }
     }
 
+    /// Status on the left (wordmark or the recording timecode, flash,
+    /// timer), readouts on the right. Everything stays on one line; controls
+    /// that don't apply right now are hidden rather than squeezed.
     private var statusBar: some View {
         HStack(spacing: 12) {
-            Text("DIGICAM")
-                .font(Theme.label(12)).foregroundStyle(Theme.amber).kerning(2)
             if camera.isRecording {
-                HStack(spacing: 4) {
+                HStack(spacing: 5) {
                     Circle().fill(.red).frame(width: 8, height: 8)
                     Text(Format.timecode(camera.recordingSeconds))
                         .font(Theme.value(12)).foregroundStyle(.red)
                 }
+                .fixedSize()
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Recording, \(camera.recordingSeconds) seconds")
+            } else {
+                Text("DIGICAM")
+                    .font(Theme.label(12)).foregroundStyle(Theme.amber).kerning(2)
+                    .fixedSize()
             }
             if camera.isFlashAvailable {
                 statusButton(symbol: camera.flash == .off ? "bolt.slash" : "bolt.fill",
@@ -358,27 +384,34 @@ struct ContentView: View {
                              label: camera.isVideoMode ? "Torch" : "Flash",
                              value: camera.flash.rawValue) { camera.cycleFlash() }
             }
-            statusButton(symbol: "timer", badge: selfTimer > 0 ? "\(selfTimer)" : nil,
-                         active: selfTimer > 0, label: "Self-timer",
-                         value: selfTimer > 0 ? "\(selfTimer) seconds" : "Off") {
-                selfTimer = selfTimer == 0 ? 3 : (selfTimer == 3 ? 10 : 0)
+            if !camera.isRecording {
+                statusButton(symbol: "timer", badge: selfTimer > 0 ? "\(selfTimer)" : nil,
+                             active: selfTimer > 0, label: "Self-timer",
+                             value: selfTimer > 0 ? "\(selfTimer) seconds" : "Off") {
+                    selfTimer = selfTimer == 0 ? 3 : (selfTimer == 3 ? 10 : 0)
+                }
             }
-            Spacer()
-            Text(camera.isVideoMode ? videoFormatText : "4:3 • \(camera.photoMegapixels)MP")
-                .font(Theme.label(9)).foregroundStyle(Theme.textDim)
-            if freeGigabytes > 0 {
-                Text("\(freeGigabytes)GB")
-                    .font(Theme.label(9)).foregroundStyle(Theme.textDim)
+            Spacer(minLength: 4)
+            Group {
+                Text(camera.isVideoMode ? videoFormatText : "4:3 \(camera.photoMegapixels)MP")
+                if freeGigabytes > 0 { Text("\(freeGigabytes)GB") }
+                Text(batteryText)
             }
-            Text(batteryText)
-                .font(Theme.label(9)).foregroundStyle(Theme.textDim)
-            Button { camera.dateStampEnabled.toggle() } label: {
-                Text(String(LookEngine.dateStampString().prefix(3)))
-                    .font(Theme.label(10))
-                    .foregroundStyle(camera.dateStampEnabled ? Theme.amber : Theme.textDim)
+            .font(Theme.label(9)).foregroundStyle(Theme.textDim)
+            .lineLimit(1)
+            .fixedSize()
+            // Videos never carry a date stamp, so its toggle is photo-only.
+            if !camera.isVideoMode {
+                Button { camera.dateStampEnabled.toggle() } label: {
+                    Text(String(LookEngine.dateStampString().prefix(3)))
+                        .font(Theme.label(10))
+                        .foregroundStyle(camera.dateStampEnabled ? Theme.amber : Theme.textDim)
+                        .fixedSize()
+                        .frame(minWidth: 30, minHeight: 30)
+                }
+                .accessibilityLabel("Date stamp")
+                .accessibilityValue(camera.dateStampEnabled ? "On" : "Off")
             }
-            .accessibilityLabel("Date stamp")
-            .accessibilityValue(camera.dateStampEnabled ? "On" : "Off")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -405,7 +438,7 @@ struct ContentView: View {
     /// The real recorded size, from the frames themselves.
     private var videoFormatText: String {
         let lines = Int(min(camera.videoDimensions.width, camera.videoDimensions.height))
-        return lines > 0 ? "\(lines)P • \(camera.frameRate)FPS" : "\(camera.frameRate)FPS"
+        return lines > 0 ? "\(lines)P\(camera.frameRate)" : "\(camera.frameRate)FPS"
     }
 
     private var batteryText: String {
@@ -454,47 +487,49 @@ struct ContentView: View {
 
     // MARK: Landscape
 
+    /// The picture is fitted below the status bar, between two side bars
+    /// that hold the controls: tool rail and parameter column on the left
+    /// thumb, capture cluster on the right. Nothing covers the picture (the
+    /// date stamp and histogram stay visible) except a dial while it's open.
     private func landscapeLayout(size: CGSize) -> some View {
-        ZStack {
-            viewfinder(size: size, landscape: true)
-            VStack {
-                statusBar
-                Spacer()
-            }
-            HStack {
-                ToolRail(camera: camera, drawerOpen: $drawerOpen, gridOn: $gridOn, levelOn: $levelOn)
-                    .padding(.leading, 14)
-                Spacer()
-                VStack(spacing: 18) {
+        let side: CGFloat = 150
+        return VStack(spacing: 0) {
+            statusBar
+            HStack(spacing: 0) {
+                HStack(alignment: .top, spacing: 10) {
+                    ToolRail(camera: camera, drawerOpen: $drawerOpen, gridOn: $gridOn, levelOn: $levelOn)
+                    ScrollView(.vertical, showsIndicators: false) {
+                        ParameterStrip(camera: camera, active: $activeParameter, axis: .vertical)
+                    }
+                }
+                .padding(.leading, 10)
+                .padding(.top, 8)
+                .frame(width: side, alignment: .topLeading)
+
+                GeometryReader { geo in
+                    ZStack {
+                        viewfinder(size: geo.size, landscape: true)
+                        VStack {
+                            ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
+                                .padding(.top, 8)
+                            Spacer()
+                            zoomReadout
+                            if let parameter = activeParameter {
+                                ParameterDial(camera: camera, parameter: parameter)
+                                    .padding(.bottom, 8)
+                                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                            }
+                        }
+                    }
+                }
+
+                VStack(spacing: 16) {
                     flipButton
                     ShutterButton(camera: camera, isCounting: countdown != nil, action: shutterPressed)
                     editEntry
                     modeSwitch
                 }
-                .padding(.trailing, 20)
-            }
-            VStack {
-                ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
-                    .padding(.top, 52)
-                Spacer()
-                zoomReadout
-                HStack(alignment: .bottom) {
-                    if camera.histogramEnabled {
-                        HistogramView(bins: camera.histogramBins).allowsHitTesting(false)
-                    }
-                    Spacer()
-                    ParameterStrip(camera: camera, active: $activeParameter)
-                        .frame(maxWidth: size.width * 0.62)
-                    Spacer()
-                }
-                .padding(.horizontal, 14)
-                .padding(.bottom, 8)
-                if let parameter = activeParameter {
-                    ParameterDial(camera: camera, parameter: parameter)
-                        .frame(maxWidth: size.width * 0.6)
-                        .padding(.bottom, 8)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
+                .frame(width: side)
             }
         }
     }

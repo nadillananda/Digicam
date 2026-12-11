@@ -1,0 +1,568 @@
+{"duration_ms":"99692","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"271A91ED-DB4D-348F-9B0C-762F2FC3682E","is_first_party":0,"incident_id":"BE9C67E9-3D32-47F9-AAB1-9D290D68B700","timestamp":"2026-12-09 15:29:50.00 +0700","app_name":"photoanalysisd","name":"photoanalysisd"}
+Date/Time:        2026-12-09 15:28:06.852 +0700
+End time:         2026-12-09 15:29:46.544 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: BE9C67E9-3D32-47F9-AAB1-9D290D68B700
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          photoanalysisd
+Path:             /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd
+Resource Coalition: "com.apple.photoanalysisd"(590)
+On Behalf Of:     16 samples UNKNOWN [46356] (16 samples originated by UNKNOWN [46356])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              56904
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 100 seconds (90% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     100s
+Duration:         99.69s
+Duration Sampled: 96.18s (event starts 0.55s before samples, event ends 2.95s after samples)
+Steps:            24
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 5.50% (269 MB / 4895.27 MB)
+
+Time Since Boot:  1342676s
+Time Awake Since Boot: 648712s
+Time Since Wake:  403s
+
+Total CPU Time:   89.579s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 10, Combined -> 1
+Free disk space:  8058.86 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 71.33% (14265/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        en_US QWERTY;ml=1, id_ID QWERTY;ml=3
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  16  ??? (libswift_Concurrency.dylib + 414272) [0x18f394240]
+  16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+  16  ??? (PhotoAnalysis + 16968) [0x1d3637248]
+  16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+  16  ??? (PhotoAnalysis + 1265940) [0x1d3768114]
+  16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+  16  ??? (PhotoAnalysis + 528404) [0x1d36b4014]
+  16  ??? (PhotoAnalysis + 1853332) [0x1d37f7794]
+  16  ??? (PhotoAnalysis + 12884) [0x1d3636254]
+  16  ??? (PhotoAnalysis + 529020) [0x1d36b427c]
+  16  ??? (PhotoAnalysis + 2098408) [0x1d38334e8]
+  16  ??? (PhotosGraph + 5370004) [0x1d3190094]
+  16  ??? (PhotosGraph + 4264660) [0x1d30822d4]
+  16  ??? (PhotosGraph + 4743132) [0x1d30f6fdc]
+  16  ??? (libdispatch.dylib + 73000) [0x18b8d8d28]
+  16  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  16  ??? (PhotosGraph + 4743264) [0x1d30f7060]
+  16  ??? (PhotosGraph + 5370644) [0x1d3190314]
+  15  ??? (PhotosGraph + 5365828) [0x1d318f044]
+  15  ??? (PhotosGraph + 5364776) [0x1d318ec28]
+  15  ??? (PhotosGraph + 5847584) [0x1d3204a20]
+  6   ??? (PhotosGraph + 5844608) [0x1d3203e80]
+  6   ??? (PhotosGraph + 5716216) [0x1d31e48f8]
+  6   ??? (PhotosGraph + 5716120) [0x1d31e4898]
+  6   ??? (PhotosGraph + 5716000) [0x1d31e4820]
+  6   ??? (PhotosGraph + 5715312) [0x1d31e4570]
+  6   ??? (PhotosGraph + 5240896) [0x1d3170840]
+  3   ??? (PhotosGraph + 5987112) [0x1d3226b28]
+  3   ??? (PhotosGraph + 6441492) [0x1d3295a14]
+  3   ??? (KnowledgeGraphKit + 883972) [0x1d2b9bd04]
+  3   ??? (KnowledgeGraphKit + 817012) [0x1d2b8b774]
+  3   ??? (KnowledgeGraphKit + 1249160) [0x1d2bf4f88]
+  3   ??? (PhotosGraph + 6441692) [0x1d3295adc]
+  3   ??? (KnowledgeGraphKit + 1110200) [0x1d2bd30b8]
+  3   ??? (KnowledgeGraphKit + 796568) [0x1d2b86798]
+  3   ??? (KnowledgeGraphKit + 796240) [0x1d2b86650]
+  3   ??? (KnowledgeGraphKit + 811380) [0x1d2b8a174]
+  3   ??? (KnowledgeGraphKit + 1251764) [0x1d2bf59b4]
+  3   ??? (KnowledgeGraphKit + 872216) [0x1d2b98f18]
+  3   ??? (KnowledgeGraphKit + 872528) [0x1d2b99050]
+  3   ??? (KnowledgeGraphKit + 875000) [0x1d2b999f8]
+  3   ??? (KnowledgeGraphKit + 1077684) [0x1d2bcb1b4]
+  3   ??? (KnowledgeGraphKit + 1071396) [0x1d2bc9924]
+  3   ??? (KnowledgeGraphKit + 1069248) [0x1d2bc90c0]
+  3   ??? (KnowledgeGraphKit + 1071852) [0x1d2bc9aec]
+  2   ??? (KnowledgeGraphKit + 1074676) [0x1d2bca5f4]
+  2   ??? (KnowledgeGraphKit + 1182812) [0x1d2be4c5c]
+  2   ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+  2   ??? (libsqlite3.dylib + 216124) [0x1b285dc3c]
+  1   ??? (libsystem_malloc.dylib + 29976) [0x193fd8518]
+
+
+Powerstats for:   photoanalysisd [56904] [unique pid 156785]
+UUID:             271A91ED-DB4D-348F-9B0C-762F2FC3682E
+Path:             /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd
+Resource Coalition: 16 samples "com.apple.photoanalysisd"(590)
+On Behalf Of:     16 samples UNKNOWN [46356] (16 samples originated by UNKNOWN [46356])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        24.03 MB -> 24.36 MB (+336 KB) (max 56.95 MB )
+Pageins:          36 pages
+Start time:       2026-12-09 15:28:07.405 +0700
+End time:         2026-12-09 15:29:43.589 +0700
+Num samples:      16 (67%)
+Num threads:      1
+Primary state:    16 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    16 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 16 samples on AC
+  16  ??? (libswift_Concurrency.dylib + 414272) [0x18f394240]
+    16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+      16  ??? (PhotoAnalysis + 16968) [0x1d3637248]
+        16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+          16  ??? (PhotoAnalysis + 1265940) [0x1d3768114]
+            16  ??? (PhotoAnalysis + 17620) [0x1d36374d4]
+              16  ??? (PhotoAnalysis + 528404) [0x1d36b4014]
+                16  ??? (PhotoAnalysis + 1853332) [0x1d37f7794]
+                  16  ??? (PhotoAnalysis + 12884) [0x1d3636254]
+                    16  ??? (PhotoAnalysis + 529020) [0x1d36b427c]
+                      16  ??? (PhotoAnalysis + 2098408) [0x1d38334e8]
+                        16  ??? (PhotosGraph + 5370004) [0x1d3190094]
+                          16  ??? (PhotosGraph + 4264660) [0x1d30822d4]
+                            16  ??? (PhotosGraph + 4743132) [0x1d30f6fdc]
+                              16  ??? (libdispatch.dylib + 73000) [0x18b8d8d28]
+                                16  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                  16  ??? (PhotosGraph + 4743264) [0x1d30f7060]
+                                    16  ??? (PhotosGraph + 5370644) [0x1d3190314]
+                                      15  ??? (PhotosGraph + 5365828) [0x1d318f044]
+                                        15  ??? (PhotosGraph + 5364776) [0x1d318ec28]
+                                          15  ??? (PhotosGraph + 5847584) [0x1d3204a20]
+                                            6   ??? (PhotosGraph + 5844608) [0x1d3203e80]
+                                              6   ??? (PhotosGraph + 5716216) [0x1d31e48f8]
+                                                6   ??? (PhotosGraph + 5716120) [0x1d31e4898]
+                                                  6   ??? (PhotosGraph + 5716000) [0x1d31e4820]
+                                                    6   ??? (PhotosGraph + 5715312) [0x1d31e4570]
+                                                      6   ??? (PhotosGraph + 5240896) [0x1d3170840]
+                                                        3   ??? (PhotosGraph + 5987112) [0x1d3226b28]
+                                                          3   ??? (PhotosGraph + 6441492) [0x1d3295a14]
+                                                            3   ??? (KnowledgeGraphKit + 883972) [0x1d2b9bd04]
+                                                              3   ??? (KnowledgeGraphKit + 817012) [0x1d2b8b774]
+                                                                3   ??? (KnowledgeGraphKit + 1249160) [0x1d2bf4f88]
+                                                                  3   ??? (PhotosGraph + 6441692) [0x1d3295adc]
+                                                                    3   ??? (KnowledgeGraphKit + 1110200) [0x1d2bd30b8]
+                                                                      3   ??? (KnowledgeGraphKit + 796568) [0x1d2b86798]
+                                                                        3   ??? (KnowledgeGraphKit + 796240) [0x1d2b86650]
+                                                                          3   ??? (KnowledgeGraphKit + 811380) [0x1d2b8a174]
+                                                                            3   ??? (KnowledgeGraphKit + 1251764) [0x1d2bf59b4]
+                                                                              3   ??? (KnowledgeGraphKit + 872216) [0x1d2b98f18]
+                                                                                3   ??? (KnowledgeGraphKit + 872528) [0x1d2b99050]
+                                                                                  3   ??? (KnowledgeGraphKit + 875000) [0x1d2b999f8]
+                                                                                    3   ??? (KnowledgeGraphKit + 1077684) [0x1d2bcb1b4]
+                                                                                      3   ??? (KnowledgeGraphKit + 1071396) [0x1d2bc9924]
+                                                                                        3   ??? (KnowledgeGraphKit + 1069248) [0x1d2bc90c0]
+                                                                                          3   ??? (KnowledgeGraphKit + 1071852) [0x1d2bc9aec]
+                                                                                            2   ??? (KnowledgeGraphKit + 1074676) [0x1d2bca5f4]
+                                                                                              2   ??? (KnowledgeGraphKit + 1182812) [0x1d2be4c5c]
+                                                                                                2   ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+                                                                                                  2   ??? (libsqlite3.dylib + 216124) [0x1b285dc3c]
+                                                                                                    1   ??? (libsqlite3.dylib + 674492) [0x1b28cdabc]
+                                                                                                      1   ??? (libsystem_malloc.dylib + 20204) [0x193fd5eec]
+                                                                                                        1   ??? (libsystem_kernel.dylib + 24204) [0x1d524ae8c]
+                                                                                                          1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                                                                    1   ??? (libsystem_malloc.dylib + 29976) [0x193fd8518]
+                                                                                                      1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                                                            1   ??? (KnowledgeGraphKit + 1074960) [0x1d2bca710]
+                                                                                              1   ??? (KnowledgeGraphKit + 1072220) [0x1d2bc9c5c]
+                                                                                                1   ??? (KnowledgeGraphKit + 875108) [0x1d2b99a64]
+                                                                                                  1   ??? (KnowledgeGraphKit + 1458548) [0x1d2c28174]
+                                                                                                    1   ??? (KnowledgeGraphKit + 826608) [0x1d2b8dcf0]
+                                                                                                      1   ??? (KnowledgeGraphKit + 1404112) [0x1d2c1acd0]
+                                                                                                        1   ??? (Foundation + 423820) [0x18260378c]
+                                                                                                          1   ??? (CoreFoundation + 170700) [0x18394aacc]
+                                                                                                            1   ??? (CoreFoundation + 41916) [0x18392b3bc]
+                                                                                                              1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                        3   ??? (PhotosGraph + 5239672) [0x1d3170378]
+                                                          3   ??? (PhotosGraph + 5240364) [0x1d317062c]
+                                                            3   ??? (PhotosGraph + 5670148) [0x1d31d9504]
+                                                              3   ??? (PhotosGraph + 6442748) [0x1d3295efc]
+                                                                3   ??? (KnowledgeGraphKit + 883972) [0x1d2b9bd04]
+                                                                  3   ??? (KnowledgeGraphKit + 817012) [0x1d2b8b774]
+                                                                    3   ??? (KnowledgeGraphKit + 1249160) [0x1d2bf4f88]
+                                                                      3   ??? (PhotosGraph + 6442924) [0x1d3295fac]
+                                                                        3   ??? (KnowledgeGraphKit + 1110820) [0x1d2bd3324]
+                                                                          3   ??? (KnowledgeGraphKit + 795300) [0x1d2b862a4]
+                                                                            3   ??? (KnowledgeGraphKit + 795500) [0x1d2b8636c]
+                                                                              3   ??? (KnowledgeGraphKit + 883972) [0x1d2b9bd04]
+                                                                                3   ??? (KnowledgeGraphKit + 817012) [0x1d2b8b774]
+                                                                                  3   ??? (KnowledgeGraphKit + 1249052) [0x1d2bf4f1c]
+                                                                                    3   ??? (KnowledgeGraphKit + 874736) [0x1d2b998f0]
+                                                                                      3   ??? (KnowledgeGraphKit + 875000) [0x1d2b999f8]
+                                                                                        3   ??? (KnowledgeGraphKit + 1077684) [0x1d2bcb1b4]
+                                                                                          3   ??? (KnowledgeGraphKit + 1071396) [0x1d2bc9924]
+                                                                                            3   ??? (KnowledgeGraphKit + 1069248) [0x1d2bc90c0]
+                                                                                              2   ??? (KnowledgeGraphKit + 1071852) [0x1d2bc9aec]
+                                                                                                2   ??? (KnowledgeGraphKit + 1074960) [0x1d2bca710]
+                                                                                                  2   ??? (KnowledgeGraphKit + 1072220) [0x1d2bc9c5c]
+                                                                                                    2   ??? (KnowledgeGraphKit + 875108) [0x1d2b99a64]
+                                                                                                      2   ??? (KnowledgeGraphKit + 1458656) [0x1d2c281e0]
+                                                                                                        2   ??? (PhotosGraph + 4501632) [0x1d30bc080]
+                                                                                                          1   ??? (PhotosGraph + 4502016) [0x1d30bc200]
+                                                                                                            1   ??? (PhotosGraph + 4502312) [0x1d30bc328]
+                                                                                                              1   ??? [0x1861782f0]
+                                                                                                                1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                                                                          1   ??? (PhotosGraph + 4501952) [0x1d30bc1c0]
+                                                                                                            1   ??? (libobjc.A.dylib + 7236) [0x180ea5c44]
+                                                                                                              1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                                                              1   ??? (libobjc.A.dylib + 7352) [0x180ea5cb8]
+                                                                                                1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                            6   ??? (PhotosGraph + 5835164) [0x1d320199c]
+                                              4   ??? (PhotosGraph + 5404508) [0x1d319875c]
+                                                3   ??? (PhotosGraph + 5081600) [0x1d3149a00]
+                                                  2   ??? (PhotosIntelligence + 5124756) [0x25986f294]
+                                                    2   ??? (PhotosIntelligence + 5122296) [0x25986e8f8]
+                                                      2   ??? (Photos + 1409904) [0x19d3a9370]
+                                                        2   ??? (Photos + 1408684) [0x19d3a8eac]
+                                                          2   ??? (PhotoLibraryServices + 4134524) [0x19d9d567c]
+                                                            2   ??? (PhotoLibraryServices + 19776) [0x19d5e8d40]
+                                                              2   ??? (PhotoLibraryServices + 32996) [0x19d5ec0e4]
+                                                                2   ??? (PhotoLibraryServices + 34116) [0x19d5ec544]
+                                                                  2   ??? (CoreData + 230072) [0x18bb422b8]
+                                                                    2   ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                      2   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                        2   ??? (CoreData + 18904) [0x18bb0e9d8]
+                                                                          2   ??? (PhotoLibraryServices + 19644) [0x19d5e8cbc]
+                                                                            2   ??? (PhotoLibraryServices + 21252) [0x19d5e9304]
+                                                                              2   ??? (PhotoLibraryServices + 21960) [0x19d5e95c8]
+                                                                                1   ??? (PhotoLibraryServices + 4136600) [0x19d9d5e98]
+                                                                                  1   ??? (Photos + 1409080) [0x19d3a9038]
+                                                                                    1   ??? (CoreFoundation + 122376) [0x18393ee08]
+                                                                                      1   ??? (CoreFoundation + 121896) [0x18393ec28]
+                                                                                        1   ??? (libobjc.A.dylib + 32736) [0x180eabfe0]
+                                                                                          1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                                                1   ??? (PhotoLibraryServices + 4136088) [0x19d9d5c98]
+                                                                                  1   ??? (PhotoLibraryServices + 34288) [0x19d5ec5f0]
+                                                                                    1   ??? (PhotoLibraryServices + 34980) [0x19d5ec8a4]
+                                                                                      1   ??? (CoreData + 20476) [0x18bb0effc]
+                                                                                        1   ??? (CoreData + 27636) [0x18bb10bf4]
+                                                                                          1   ??? (CoreData + 33860) [0x18bb12444]
+                                                                                            1   ??? (CoreData + 1804652) [0x18bcc296c]
+                                                                                              1   ??? (CoreData + 40936) [0x18bb13fe8]
+                                                                                                1   ??? (CoreData + 62180) [0x18bb192e4]
+                                                                                                  1   ??? (CoreData + 62972) [0x18bb195fc]
+                                                                                                    1   ??? (CoreData + 51100) [0x18bb1679c]
+                                                                                                      1   ??? (CoreData + 50424) [0x18bb164f8]
+                                                                                                        1   ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                                                          1   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                                            1   ??? (CoreData + 50704) [0x18bb16610]
+                                                                                                              1   ??? (CoreData + 49060) [0x18bb15fa4]
+                                                                                                                1   ??? (CoreData + 51464) [0x18bb16908]
+                                                                                                                  1   ??? (CoreData + 64532) [0x18bb19c14]
+                                                                                                                    1   ??? (CoreData + 225580) [0x18bb4112c]
+                                                                                                                      1   ??? (CoreData + 179420) [0x18bb35cdc]
+                                                                                                                        1   ??? (CoreData + 721616) [0x18bbba2d0]
+                                                                                                                          1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                  1   ??? (PhotosIntelligence + 5124592) [0x25986f1f0]
+                                                    1   ??? (CoreFoundation + 467764) [0x183993334]
+                                                      1   ??? (CoreFoundation + 236496) [0x18395abd0]
+                                                        1   ??? (Photos + 44108) [0x19d25bc4c]
+                                                          1   ??? (Photos + 12964) [0x19d2542a4]
+                                                            1   ??? (Photos + 13472) [0x19d2544a0]
+                                                              1   ??? (PhotoLibraryServicesCore + 46492) [0x19df3b59c]
+                                                                1   ??? (PhotoLibraryServicesCore + 46580) [0x19df3b5f4]
+                                                                  1   ??? (PhotoLibraryServicesCore + 46720) [0x19df3b680]
+                                                                    1   ??? (Photos + 49968) [0x19d25d330]
+                                                                      1   ??? (Photos + 50456) [0x19d25d518]
+                                                                        1   ??? (Photos + 50888) [0x19d25d6c8]
+                                                                          1   ??? (Photos + 57208) [0x19d25ef78]
+                                                                            1   ??? (Photos + 56492) [0x19d25ecac]
+                                                                              1   ??? (PhotoLibraryServices + 33656) [0x19d5ec378]
+                                                                                1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                                1   ??? (PhotosGraph + 5081672) [0x1d3149a48]
+                                                  1   ??? (PhotosGraph + 5081088) [0x1d3149800]
+                                                    1   ??? (PhotosIntelligence + 5112716) [0x25986c38c]
+                                                      1   ??? (PhotosIntelligence + 5221068) [0x259886acc]
+                                                        1   ??? (Photos + 370932) [0x19d2ab8f4]
+                                                          1   ??? (Photos + 368428) [0x19d2aaf2c]
+                                                            1   ??? (Photos + 367316) [0x19d2aaad4]
+                                                              1   ??? (Photos + 369924) [0x19d2ab504]
+                                                                1   ??? (CoreFoundation + 575764) [0x1839ad914]
+                                                                  1   ??? (CoreFoundation + 200116) [0x183951db4]
+                                                                    1   ??? (CoreFoundation + 179184) [0x18394cbf0]
+                                                                      1   ??? (CoreFoundation + 130288) [0x183940cf0]
+                                                                        1   ??? (CoreFoundation + 76564) [0x183933b14]
+                                                                          1   ??? (libsystem_platform.dylib + 12248) [0x20e92efd8]
+                                                                            1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                              1   ??? (PhotosGraph + 5404456) [0x1d3198728]
+                                                1   ??? (Photos + 1501468) [0x19d3bf91c]
+                                                  1   ??? (Photos + 130876) [0x19d270f3c]
+                                                    1   ??? (Photos + 131268) [0x19d2710c4]
+                                                      1   ??? (Photos + 2069496) [0x19d44a3f8]
+                                                        1   ??? (Photos + 131580) [0x19d2711fc]
+                                                          1   ??? (Photos + 131692) [0x19d27126c]
+                                                            1   ??? (Photos + 12280) [0x19d253ff8]
+                                                              1   ??? (Photos + 13880) [0x19d254638]
+                                                                1   ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                  1   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                    1   ??? (Photos + 27308) [0x19d257aac]
+                                                                      1   ??? (Photos + 16112) [0x19d254ef0]
+                                                                        1   ??? (PhotoLibraryServices + 33656) [0x19d5ec378]
+                                                                          1   ??? (PhotoLibraryServices + 33828) [0x19d5ec424]
+                                                                            1   ??? (CoreData + 18588) [0x18bb0e89c]
+                                                                              1   ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                                1   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                                  1   ??? (CoreData + 18904) [0x18bb0e9d8]
+                                                                                    1   ??? (PhotoLibraryServices + 26948) [0x19d5ea944]
+                                                                                      1   ??? (Photos + 152576) [0x19d276400]
+                                                                                        1   ??? (PhotoLibraryServices + 34288) [0x19d5ec5f0]
+                                                                                          1   ??? (PhotoLibraryServices + 34980) [0x19d5ec8a4]
+                                                                                            1   ??? (CoreData + 20476) [0x18bb0effc]
+                                                                                              1   ??? (CoreData + 27636) [0x18bb10bf4]
+                                                                                                1   ??? (CoreData + 33860) [0x18bb12444]
+                                                                                                  1   ??? (CoreData + 1804652) [0x18bcc296c]
+                                                                                                    1   ??? (CoreData + 44112) [0x18bb14c50]
+                                                                                                      1   ??? (CoreData + 1086520) [0x18bc13438]
+                                                                                                        1   ??? (CoreData + 227812) [0x18bb419e4]
+                                                                                                          1   ??? (CoreFoundation + 94120) [0x183937fa8]
+                                                                                                            1   ??? (libsystem_malloc.dylib + 3760) [0x193fd1eb0]
+                                                                                                              1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                              1   ??? (PhotosGraph + 3635900) [0x1d2fe8abc]
+                                                1   ??? (PhotosGraph + 5082076) [0x1d3149bdc]
+                                                  1   ??? (PhotosGraph + 5081600) [0x1d3149a00]
+                                                    1   ??? (PhotosIntelligence + 5124756) [0x25986f294]
+                                                      1   ??? (PhotosIntelligence + 5121904) [0x25986e770]
+                                                        1   ??? (Photos + 1922048) [0x19d426400]
+                                                          1   ??? (PhotoLibraryServices + 2728872) [0x19d87e3a8]
+                                                            1   ??? (PhotoLibraryServices + 19776) [0x19d5e8d40]
+                                                              1   ??? (PhotoLibraryServices + 32996) [0x19d5ec0e4]
+                                                                1   ??? (PhotoLibraryServices + 34116) [0x19d5ec544]
+                                                                  1   ??? (CoreData + 230072) [0x18bb422b8]
+                                                                    1   ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                                                      1   ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                                                        1   ??? (CoreData + 18904) [0x18bb0e9d8]
+                                                                          1   ??? (PhotoLibraryServices + 19644) [0x19d5e8cbc]
+                                                                            1   ??? (PhotoLibraryServices + 21252) [0x19d5e9304]
+                                                                              1   ??? (PhotoLibraryServices + 21960) [0x19d5e95c8]
+                                                                                1   ??? (PhotoLibraryServices + 2729584) [0x19d87e670]
+                                                                                  1   ??? (Photos + 1922492) [0x19d4265bc]
+                                                                                    1   ??? (CoreFoundation + 122384) [0x18393ee10]
+                                                                                      1   ??? (CoreFoundation + 61416) [0x18392ffe8]
+                                                                                        1   ??? (libobjc.A.dylib + 43924) [0x180eaeb94]
+                                                                                          1   ??? (libobjc.A.dylib + 44296) [0x180eaed08]
+                                                                                            1   ??? (CoreFoundation + 37808) [0x18392a3b0]
+                                                                                              1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                            1   ??? (PhotosGraph + 5841324) [0x1d32031ac]
+                                              1   ??? (PhotosGraph + 5387504) [0x1d31944f0]
+                                                1   ??? (PhotosGraph + 5386472) [0x1d31940e8]
+                                                  1   ??? (PhotosGraph + 5386128) [0x1d3193f90]
+                                                    1   ??? (PhotosGraph + 5385972) [0x1d3193ef4]
+                                                      1   ??? (PhotosGraph + 5385292) [0x1d3193c4c]
+                                                        1   ??? (PhotosGraph + 6586368) [0x1d32b9000]
+                                                          1   ??? (PhotosGraph + 6573088) [0x1d32b5c20]
+                                                            1   ??? (PhotosGraph + 5145248) [0x1d31592a0]
+                                                              1   ??? (PhotosGraph + 5143300) [0x1d3158b04]
+                                                                1   ??? (PhotosGraph + 5323236) [0x1d31849e4]
+                                                                  1   ??? (PhotosGraph + 5322636) [0x1d318478c]
+                                                                    1   ??? (KnowledgeGraphKit + 819200) [0x1d2b8c000]
+                                                                      1   ??? (KnowledgeGraphKit + 1244508) [0x1d2bf3d5c]
+                                                                        1   ??? (KnowledgeGraphKit + 1249052) [0x1d2bf4f1c]
+                                                                          1   ??? (KnowledgeGraphKit + 874736) [0x1d2b998f0]
+                                                                            1   ??? (KnowledgeGraphKit + 875000) [0x1d2b999f8]
+                                                                              1   ??? (KnowledgeGraphKit + 1077684) [0x1d2bcb1b4]
+                                                                                1   ??? (KnowledgeGraphKit + 1071396) [0x1d2bc9924]
+                                                                                  1   ??? (KnowledgeGraphKit + 1069304) [0x1d2bc90f8]
+                                                                                    1   ??? (KnowledgeGraphKit + 1069772) [0x1d2bc92cc]
+                                                                                      1   ??? (CoreFoundation + 36436) [0x183929e54]
+                                                                                        1   ??? (CoreFoundation + 15612) [0x183924cfc]
+                                                                                          1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                            1   ??? (PhotosGraph + 5838496) [0x1d32026a0]
+                                              1   ??? (PhotosGraph + 5828876) [0x1d320010c]
+                                                1   ??? (PhotosGraph + 5465136) [0x1d31a7430]
+                                                  1   ??? (PhotosGraph + 4256588) [0x1d308034c]
+                                                    1   ??? (PhotosGraph + 3352036) [0x1d2fa35e4]
+                                                      1   ??? (PhotosGraph + 3350032) [0x1d2fa2e10]
+                                                        1   ??? (MediaMiningKit + 181104) [0x1d35bb370]
+                                                          1   ??? (CoreFoundation + 122376) [0x18393ee08]
+                                                            1   ??? (CoreFoundation + 121896) [0x18393ec28]
+                                                              1   ??? (MediaMiningKit + 181488) [0x1d35bb4f0]
+                                                                1   ??? (PhotoLibraryServices + 3170408) [0x19d8ea068]
+                                                                  1   ??? (PhotoLibraryServices + 6927180) [0x19dc7f34c]
+                                                                    1   ??? (MediaMiningKit + 182776) [0x1d35bb9f8]
+                                                                      1   ??? (MediaMiningKit + 183044) [0x1d35bbb04]
+                                                                        1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                            1   ??? (PhotosGraph + 5836844) [0x1d320202c]
+                                              1   ??? (PhotosGraph + 5830956) [0x1d320092c]
+                                                1   ??? (PhotosGraph + 3661960) [0x1d2fef088]
+                                                  1   ??? (PhotosGraph + 5318824) [0x1d31838a8]
+                                                    1   ??? (PhotosGraph + 5317148) [0x1d318321c]
+                                                      1   ??? (PhotosGraph + 5313476) [0x1d31823c4]
+                                                        1   ??? (MediaMiningKit + 181104) [0x1d35bb370]
+                                                          1   ??? (CoreFoundation + 122376) [0x18393ee08]
+                                                            1   ??? (CoreFoundation + 121896) [0x18393ec28]
+                                                              1   ??? (MediaMiningKit + 181488) [0x1d35bb4f0]
+                                                                1   ??? (PhotoLibraryServices + 3170408) [0x19d8ea068]
+                                                                  1   ??? (PhotoLibraryServices + 6927180) [0x19dc7f34c]
+                                                                    1   ??? (MediaMiningKit + 182716) [0x1d35bb9bc]
+                                                                      1   ??? (PhotosIntelligence + 5115084) [0x25986cccc]
+                                                                        1   ??? (Foundation + 732640) [0x18264ede0]
+                                                                          1   ??? (Foundation + 403368) [0x1825fe7a8]
+                                                                            1   ??? (Foundation + 402384) [0x1825fe3d0]
+                                                                              1   ??? (Foundation + 402520) [0x1825fe458]
+                                                                                1   ??? (Foundation + 190124) [0x1825ca6ac]
+                                                                                  1   ??? (Foundation + 177912) [0x1825c76f8]
+                                                                                    1   ??? (Foundation + 118708) [0x1825b8fb4]
+                                                                                      1   ??? (Foundation + 188288) [0x1825c9f80]
+                                                                                        1   ??? (Vision + 2425552) [0x1a5e892d0]
+                                                                                          1   ??? (Vision + 2808924) [0x1a5ee6c5c]
+                                                                                            1   ??? (Vision + 2807872) [0x1a5ee6840]
+                                                                                              1   ??? (Foundation + 190124) [0x1825ca6ac]
+                                                                                                1   ??? (Foundation + 177912) [0x1825c76f8]
+                                                                                                  1   ??? (Foundation + 118708) [0x1825b8fb4]
+                                                                                                    1   ??? (Foundation + 185864) [0x1825c9608]
+                                                                                                      1   ??? (CoreFoundation + 417272) [0x183986df8]
+                                                                                                        1   ??? (CoreFoundation + 211340) [0x18395498c]
+                                                                                                          1   ??? (CoreFoundation + 157036) [0x18394756c]
+                                                                                                            1   ??? (CoreFoundation + 90164) [0x183937034]
+                                                                                                              1   ??? (CoreFoundation + 85048) [0x183935c38]
+                                                                                                                1   ??? (CoreFoundation + 103540) [0x18393a474]
+                                                                                                                  1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+                                      1   ??? (PhotosGraph + 5366092) [0x1d318f14c]
+                                        1   ??? (libobjc.A.dylib + 43924) [0x180eaeb94]
+                                          1   ??? (libobjc.A.dylib + 44296) [0x180eaed08]
+                                            1   ??? (libobjc.A.dylib + 33528) [0x180eac2f8]
+                                              1   <on behalf of UNKNOWN [46356] (originated by UNKNOWN [46356])>
+
+  Binary Images:
+           0x10083c000 -        0x10084bfff  photoanalysisd             <271A91ED-DB4D-348F-9B0C-762F2FC3682E>  /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Support/photoanalysisd
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib            <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x18259c000 -        0x1832100df  Foundation                 <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation             <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib          <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18bb0a000 -        0x18bf0297f  CoreData                   <27604DD2-5D7F-364B-9601-28D050FFB5A9>  /System/Library/Frameworks/CoreData.framework/CoreData
+           0x18f32f000 -        0x18f3aefff  libswift_Concurrency.dylib <742D0AE1-B26B-3C09-BB99-E1FBE8773821>  /usr/lib/swift/libswift_Concurrency.dylib
+           0x193fd1000 -        0x194010fef  libsystem_malloc.dylib     <03728D52-E548-3141-86D6-8244DC64DA61>  /usr/lib/system/libsystem_malloc.dylib
+           0x19d251000 -        0x19d5e3c1f  Photos                     <2DD1196A-5131-3B34-9D4C-939D662E9279>  /System/Library/Frameworks/Photos.framework/Photos
+           0x19d5e4000 -        0x19df2fc3f  PhotoLibraryServices       <3DE442D5-CB06-3978-83AD-278FA3F8C127>  /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/PhotoLibraryServices
+           0x19df30000 -        0x19e05193f  PhotoLibraryServicesCore   <62BF0F94-B6F2-3611-B44F-E9334D39320E>  /System/Library/PrivateFrameworks/PhotoLibraryServicesCore.framework/PhotoLibraryServicesCore
+           0x1a5c39000 -        0x1a61ac7df  Vision                     <1F63FD43-E857-3CB6-9099-2DA396BC2202>  /System/Library/Frameworks/Vision.framework/Vision
+           0x1b2829000 -        0x1b29a9683  libsqlite3.dylib           <662E6C63-0D76-377F-B339-B04AA884117C>  /usr/lib/libsqlite3.dylib
+           0x1d2ac4000 -        0x1d2c702bf  KnowledgeGraphKit          <5104BF11-5A43-3AF5-A36C-4E92AA8A110D>  /System/Library/PrivateFrameworks/KnowledgeGraphKit.framework/KnowledgeGraphKit
+           0x1d2c71000 -        0x1d34d927f  PhotosGraph                <CE105345-3600-3B12-9D22-4ECABE261CEC>  /System/Library/PrivateFrameworks/PhotosGraph.framework/PhotosGraph
+           0x1d358f000 -        0x1d36320bf  MediaMiningKit             <261C320D-F16E-36A1-A41A-E73D185E2957>  /System/Library/PrivateFrameworks/MediaMiningKit.framework/MediaMiningKit
+           0x1d3633000 -        0x1d38e9a3f  PhotoAnalysis              <5EF228DD-DC6E-3220-95C7-0AF4173553C8>  /System/Library/PrivateFrameworks/PhotoAnalysis.framework/PhotoAnalysis
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib     <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib   <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x25938c000 -        0x25999401f  PhotosIntelligence         <628C4AD4-50E8-38DB-BD27-BBDC20B743D1>  /System/Library/PrivateFrameworks/PhotosIntelligence.framework/PhotosIntelligence
+
+
+Powerstats for:   cloudd
+UUID:             8E90A9C8-AE30-3187-B486-92F9E966C02D
+Path:             /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+Resource Coalition: 2 samples "com.apple.cloudd"(281)
+On Behalf Of:     2 samples UNKNOWN [57120] (2 samples originated by UNKNOWN [57111])
+Architecture:     arm64e
+Start time:       2026-12-09 15:28:07.942 +0700
+End time:         2026-12-09 15:28:17.808 +0700
+Num samples:      2 (8%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    2 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+  2  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    2  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      2  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        2  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          2  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            1  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                1  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  1  ??? (CloudKitDaemon + 123840) [0x1c63273c0]
+                    1  ??? (CloudKitDaemon + 145872) [0x1c632c9d0]
+                      1  ??? (CloudKitDaemon + 2077484) [0x1c650432c]
+                        1  ??? (CloudKitDaemon + 2857324) [0x1c65c296c]
+                          1  ??? (CloudKitDaemon + 3424608) [0x1c664d160]
+                            1  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                              1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                1  ??? (CloudKitDaemon + 3424960) [0x1c664d2c0]
+                                  1  ??? (CloudKit + 143124) [0x18bf25f14]
+                                    1  ??? (CloudKit + 143696) [0x18bf26150]
+                                      1  ??? (CloudKit + 144468) [0x18bf26454]
+                                        1  ??? (CloudKit + 143944) [0x18bf26248]
+                                          1  ??? (CloudKit + 145684) [0x18bf26914]
+                                            1  ??? (libsqlite3.dylib + 31124) [0x1b2830994]
+                                              1  ??? (libsqlite3.dylib + 176788) [0x1b2854294]
+                                                1  ??? (libsqlite3.dylib + 221356) [0x1b285f0ac]
+                                                  1  ??? (libsqlite3.dylib + 86096) [0x1b283e050]
+                                                    1  ??? (libsqlite3.dylib + 250628) [0x1b2866304]
+                                                      1  <on behalf of UNKNOWN [57120] (originated by UNKNOWN [57111])>
+            1  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+                1  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+                  1  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+                    1  ??? (libdispatch.dylib + 41884) [0x18b8d139c]
+                      1  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                        1  ??? (libdispatch.dylib + 70328) [0x18b8d82b8]
+                          1  ??? (CloudKitDaemon + 2635744) [0x1c658c7e0]
+                            1  ??? (CloudKitDaemon + 2651844) [0x1c65906c4]
+                              1  ??? (CloudKitDaemon + 669516) [0x1c63ac74c]
+                                1  ??? (CoreFoundation + 194256) [0x1839506d0]
+                                  1  ??? (CoreFoundation + 193588) [0x183950434]
+                                    1  ??? (CloudKitDaemon + 82980) [0x1c631d424]
+                                      1  ??? (Foundation + 91220) [0x1825b2454]
+                                        1  ??? (libobjc.A.dylib + 42372) [0x180eae584]
+                                          1  ??? (libsystem_platform.dylib + 4492) [0x20e92d18c]
+                                            1  <on behalf of UNKNOWN [57120] (originated by UNKNOWN [57111])>
+
+  Binary Images:
+           0x100edc000 -                ???  cloudd                   <8E90A9C8-AE30-3187-B486-92F9E966C02D>  /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib          <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x18259c000 -        0x1832100df  Foundation               <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation           <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib        <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18bf03000 -        0x18c28fb3f  CloudKit                 <FF46FC92-2A29-38C4-A1FB-5A89E006108E>  /System/Library/Frameworks/CloudKit.framework/CloudKit
+           0x1b2829000 -        0x1b29a9683  libsqlite3.dylib         <662E6C63-0D76-377F-B339-B04AA884117C>  /usr/lib/libsqlite3.dylib
+           0x1c6309000 -        0x1c6790ddf  CloudKitDaemon           <1B5E1F0D-F39F-340A-A3A6-6BDE13810671>  /System/Library/PrivateFrameworks/CloudKitDaemon.framework/CloudKitDaemon
+           0x20e92c000 -        0x20e9338cf  libsystem_platform.dylib <6079E486-F642-3100-AE63-B58DF5F5C343>  /usr/lib/system/libsystem_platform.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib  <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   kernel_task
+UUID:             CE9A111E-EB70-35E0-9263-12D622143384
+Version:          Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020
+Resource Coalition: 2 samples 1
+Architecture:     arm64
+Start time:       2026-12-09 15:28:19.960 +0700
+End time:         2026-12-09 15:28:48.991 +0700
+Num samples:      2 (8%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    2 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+ *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7277680) [0xfffffff0084f8c70]
+   *2  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7275200) [0xfffffff0084f82c0]
+     *1  ??? (IOSlaveProcessor + 4484) [0xfffffff009b8c2c4]
+       *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7294472) [0xfffffff0084fce08]
+         *1  ??? (AppleSPU + 138320) [0xfffffff009327d50]
+           *1  ??? (AppleSPU + 147200) [0xfffffff00932a000]
+             *1  ??? (AppleSPU + 6048) [0xfffffff0093078a0]
+               *1  ??? (AppleSPU + 152104) [0xfffffff00932b328]
+                 *1  ??? (AppleSPU + 147824) [0xfffffff00932a270]
+                   *1  ??? (AppleSPU + 286452) [0xfffffff00934bff4]
+                     *1  ??? (IOHIDFamily + 86592) [0xfffffff0099e5830]
+                       *1  ??? (AppleSPU + 99392) [0xfffffff00931e540]
+                         *1  ??? (AppleSPU + 255788) [0xfffffff00934482c]
+                           *1  ??? (IOHIDFamily + 206944) [0xfffffff009a02e50]
+                             *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 6434684) [0xfffffff00842af7c]
+     *1  ??? (<CE9A111E-EB70-35E0-9263-12D622143384> + 7289868) [0xfffffff0084fbc0c]
+       *1  ??? (IONVMeFamily + 178268) [0xfffffff009aa199c]
+         *1  ??? (IONVMeFamily + 188176) [0xfffffff009aa4050]
+
+  Binary Images:
+   *0xfffffff007e08000 - 0xfffffff0085f3fff  ??? (24.6.0)                          <CE9A111E-EB70-35E0-9263-12D622143384>__TEXT_EXEC
+   *0xfffffff009306100 - 0xfffffff00934f27b  com.apple.driver.AppleSPU (1)         <406CABA3-A030-3CCF-BB65-B051F09D6C7F>__TEXT_EXEC  /System/Library/Extensions/AppleSPU.kext/AppleSPU
+   *0xfffffff0099d05f0 - 0xfffffff009a34ab3  com.apple.iokit.IOHIDFamily (2.0.0)   <F199B089-639A-33E0-9E19-6FE36603162F>__TEXT_EXEC  /System/Library/Extensions/IOHIDFamily.kext/IOHIDFamily
+   *0xfffffff009a76140 - 0xfffffff009ad69cb  com.apple.iokit.IONVMeFamily (2.1.0)  <D5676285-7F93-331C-85BA-6F39760BEB20>__TEXT_EXEC  /System/Library/Extensions/IONVMeFamily.kext/IONVMeFamily
+   *0xfffffff009b8b140 - 0xfffffff009b8cad3  com.apple.driver.IOSlaveProcessor (1) <543B36CD-B0AD-3851-BC44-A7599B1B1E07>__TEXT_EXEC  /System/Library/Extensions/IOSlaveProcessor.kext/IOSlaveProcessor

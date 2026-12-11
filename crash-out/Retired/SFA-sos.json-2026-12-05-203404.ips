@@ -1,0 +1,2 @@
+{"bug_type":"226","timestamp":"2026-12-05 20:34:04.00 +0700","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"6435819A-BE23-41D4-8308-FEF0BCFFE5D7"}
+{"postTime":1796477643494,"events":[{"build":"22H390","success_count":0,"product":"iPhone OS","eventLinkID":"82CB2EC7-2CBF-4D64-8607-4B1C74142EFB","eventType":"sosHealthSummary","soft_failure_count":0,"topic":"xp_sear_keysync","modelid":"iPhone11,8","hard_failure_count":0}]}

@@ -241,10 +241,14 @@ final class EditSession: ObservableObject {
         exportProgress = isVideo ? 0 : nil
         removeSharedFile()
         let recipe = recipe(), engine = engine, context = context
+        // A locked screen would send the app to the background and stop the
+        // export partway; keep it awake until the export ends.
+        UIApplication.shared.isIdleTimerDisabled = true
         exportTask = Task {
             defer {
                 isExporting = false
                 exportProgress = nil
+                UIApplication.shared.isIdleTimerDisabled = false
             }
             guard await PhotoSaver.requestAccess() else {
                 post(.photosDenied)

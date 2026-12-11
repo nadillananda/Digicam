@@ -1,0 +1,2 @@
+{"bug_type":"226","timestamp":"2026-12-05 20:34:02.00 +0700","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"6DAFAD3A-17B2-42E5-83E9-55C9465BE394"}
+{"postTime":1796477642002,"events":[{"build":"22H390","success_count":0,"product":"iPhone OS","uptime":27188552269824,"eventType":"networkingHealthSummary","soft_failure_count":0,"clientId":0,"topic":"xp_swe_network_perf","eventLinkID":"F6AAEE19-D6ED-408B-94A7-65B343050BE5","modelid":"iPhone11,8","hard_failure_count":0}]}

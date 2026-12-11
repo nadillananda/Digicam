@@ -1,0 +1,306 @@
+{"duration_ms":"124485","share_with_app_devs":1,"roots_installed":0,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","slice_uuid":"605C9018-5679-30B1-8533-E41DD9D4297B","is_first_party":0,"incident_id":"A1470BAA-8595-48C7-A77F-EEE21B92826F","timestamp":"2026-12-05 20:26:30.00 +0700","app_name":"ospredictiond","name":"ospredictiond"}
+Date/Time:        2026-12-05 20:24:19.193 +0700
+End time:         2026-12-05 20:26:23.678 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: A1470BAA-8595-48C7-A77F-EEE21B92826F
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          ospredictiond
+Path:             /usr/libexec/ospredictiond
+Resource Coalition: "com.apple.ospredictiond"(782)
+On Behalf Of:     11 samples UNKNOWN [33] (11 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              15451
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 124 seconds (72% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     124s
+Duration:         124.49s
+Duration Sampled: 123.07s (event starts 0.77s before samples, event ends 0.64s after samples)
+Steps:            41
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.09% (346.88 MB / 4895.27 MB)
+
+Time Since Boot:  1014853s
+Time Awake Since Boot: 494453s
+Time Since Wake:  6s
+
+Total CPU Time:   127.379s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 0, Combined -> 3
+Free disk space:  8906.47 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 67.53% (13505/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        en_US QWERTY;ml=1, id_ID QWERTY;ml=3
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  11  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  11  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+  11  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+  11  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+  11  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+  11  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+  11  ??? (libdispatch.dylib + 128404) [0x18b8e6594]
+  11  ??? (libdispatch.dylib + 112052) [0x18b8e25b4]
+  11  ??? (libxpc.dylib + 74320) [0x20ea34250]
+  11  ??? (libxpc.dylib + 129884) [0x20ea41b5c]
+  11  ??? (libxpc.dylib + 219396) [0x20ea57904]
+  11  ??? (libxpc.dylib + 219740) [0x20ea57a5c]
+  11  ??? (libxpc.dylib + 218316) [0x20ea574cc]
+  11  ??? (ospredictiond + 15628) [0x104e63d0c]
+  11  ??? (ospredictiond + 13996) [0x104e636ac]
+  11  ??? (ospredictiond + 82120) [0x104e740c8]
+  11  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+  11  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  7   ??? (ospredictiond + 83280) [0x104e74550]
+  7   ??? (ospredictiond + 33044) [0x104e68114]
+  6   ??? (ospredictiond + 33856) [0x104e68440]
+  6   ??? (ospredictiond + 35928) [0x104e68c58]
+  4   ??? (ospredictiond + 36240) [0x104e68d90]
+  4   ??? (Foundation + 172576) [0x1825c6220]
+  4   ??? (Foundation + 172160) [0x1825c6080]
+  4   ??? (Foundation + 171772) [0x1825c5efc]
+  3   ??? (ospredictiond + 150992) [0x104e84dd0]
+  3   ??? (ospredictiond + 147856) [0x104e84190]
+  3   ??? (ospredictiond + 165280) [0x104e885a0]
+  2   ??? (Foundation + 83724) [0x1825b070c]
+  2   ??? (Foundation + 84016) [0x1825b0830]
+  2   ??? (Foundation + 66116) [0x1825ac244]
+  2   ??? (Foundation + 65940) [0x1825ac194]
+  1   ??? (Foundation + 68596) [0x1825acbf4]
+  1   ??? (Foundation + 70100) [0x1825ad1d4]
+
+
+Powerstats for:   ospredictiond [15451] [unique pid 115335]
+UUID:             605C9018-5679-30B1-8533-E41DD9D4297B
+Path:             /usr/libexec/ospredictiond
+Resource Coalition: 11 samples "com.apple.ospredictiond"(782)
+On Behalf Of:     11 samples UNKNOWN [33] (11 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        4416 KB
+Pageins:          145 pages
+Start time:       2026-12-05 20:24:31.995 +0700
+End time:         2026-12-05 20:26:23.038 +0700
+Num samples:      11 (27%)
+Num threads:      1
+Primary state:    11 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    11 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 11 samples on AC
+  11  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    11  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      11  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        11  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          11  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            11  ??? (libdispatch.dylib + 41272) [0x18b8d1138]
+              11  ??? (libdispatch.dylib + 128404) [0x18b8e6594]
+                11  ??? (libdispatch.dylib + 112052) [0x18b8e25b4]
+                  11  ??? (libxpc.dylib + 74320) [0x20ea34250]
+                    11  ??? (libxpc.dylib + 129884) [0x20ea41b5c]
+                      11  ??? (libxpc.dylib + 219396) [0x20ea57904]
+                        11  ??? (libxpc.dylib + 219740) [0x20ea57a5c]
+                          11  ??? (libxpc.dylib + 218316) [0x20ea574cc]
+                            11  ??? (ospredictiond + 15628) [0x104e63d0c]
+                              11  ??? (ospredictiond + 13996) [0x104e636ac]
+                                11  ??? (ospredictiond + 82120) [0x104e740c8]
+                                  11  ??? (libdispatch.dylib + 71464) [0x18b8d8728]
+                                    11  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                                      7   ??? (ospredictiond + 83280) [0x104e74550]
+                                        7   ??? (ospredictiond + 33044) [0x104e68114]
+                                          6   ??? (ospredictiond + 33856) [0x104e68440]
+                                            6   ??? (ospredictiond + 35928) [0x104e68c58]
+                                              4   ??? (ospredictiond + 36240) [0x104e68d90]
+                                                4   ??? (Foundation + 172576) [0x1825c6220]
+                                                  4   ??? (Foundation + 172160) [0x1825c6080]
+                                                    4   ??? (Foundation + 171772) [0x1825c5efc]
+                                                      3   ??? (ospredictiond + 150992) [0x104e84dd0]
+                                                        3   ??? (ospredictiond + 147856) [0x104e84190]
+                                                          3   ??? (ospredictiond + 165280) [0x104e885a0]
+                                                            2   ??? (Foundation + 83724) [0x1825b070c]
+                                                              2   ??? (Foundation + 84016) [0x1825b0830]
+                                                                2   ??? (Foundation + 66116) [0x1825ac244]
+                                                                  2   ??? (Foundation + 65940) [0x1825ac194]
+                                                                    1   ??? (Foundation + 68596) [0x1825acbf4]
+                                                                      1   ??? (Foundation + 70100) [0x1825ad1d4]
+                                                                        1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                                    1   ??? (Foundation + 66340) [0x1825ac324]
+                                                                      1   ??? (Foundation + 4137544) [0x18298e248]
+                                                                        1   ??? (libicucore.A.dylib + 982384) [0x18d8a9d70]
+                                                                          1   ??? (libicucore.A.dylib + 982540) [0x18d8a9e0c]
+                                                                            1   ??? (libicucore.A.dylib + 984380) [0x18d8aa53c]
+                                                                              1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                            1   ??? (Foundation + 83752) [0x1825b0728]
+                                                              1   ??? (Foundation + 26268) [0x1825a269c]
+                                                                1   ??? (CoreFoundation + 65688) [0x183931098]
+                                                                  1   ??? (libsystem_malloc.dylib + 72204) [0x193fe2a0c]
+                                                                    1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                      1   ??? (ospredictiond + 150928) [0x104e84d90]
+                                                        1   ??? (ospredictiond + 165280) [0x104e885a0]
+                                                          1   ??? (Foundation + 83724) [0x1825b070c]
+                                                            1   ??? (Foundation + 84016) [0x1825b0830]
+                                                              1   ??? (Foundation + 66116) [0x1825ac244]
+                                                                1   ??? (Foundation + 65940) [0x1825ac194]
+                                                                  1   ??? (Foundation + 66340) [0x1825ac324]
+                                                                    1   ??? (Foundation + 4137544) [0x18298e248]
+                                                                      1   ??? (libicucore.A.dylib + 982384) [0x18d8a9d70]
+                                                                        1   ??? (libicucore.A.dylib + 982540) [0x18d8a9e0c]
+                                                                          1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                              2   ??? (ospredictiond + 36312) [0x104e68dd8]
+                                                2   ??? (ospredictiond + 168584) [0x104e89288]
+                                                  2   ??? (Foundation + 83724) [0x1825b070c]
+                                                    2   ??? (Foundation + 84016) [0x1825b0830]
+                                                      1   ??? (Foundation + 66116) [0x1825ac244]
+                                                        1   ??? (Foundation + 65940) [0x1825ac194]
+                                                          1   ??? (Foundation + 69680) [0x1825ad030]
+                                                            1   ??? (Foundation + 65080) [0x1825abe38]
+                                                              1   ??? (Foundation + 70120) [0x1825ad1e8]
+                                                                1   ??? (libswiftCore.dylib + 4169340) [0x1823cee7c]
+                                                                  1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                      1   ??? (Foundation + 65976) [0x1825ac1b8]
+                                                        1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                          1   ??? (ospredictiond + 33824) [0x104e68420]
+                                            1   ??? (ospredictiond + 193980) [0x104e8f5bc]
+                                              1   ??? (Foundation + 172576) [0x1825c6220]
+                                                1   ??? (Foundation + 172160) [0x1825c6080]
+                                                  1   ??? (Foundation + 363524) [0x1825f4c04]
+                                                    1   ??? (Foundation + 358076) [0x1825f36bc]
+                                                      1   ??? (Foundation + 358996) [0x1825f3a54]
+                                                        1   ??? (Foundation + 363052) [0x1825f4a2c]
+                                                          1   ??? (Foundation + 328268) [0x1825ec24c]
+                                                            1   ??? (CoreFoundation + 464772) [0x183992784]
+                                                              1   ??? (libsystem_c.dylib + 40908) [0x18b916fcc]
+                                                                1   ??? (CoreFoundation + 464908) [0x18399280c]
+                                                                  1   ??? (CoreFoundation + 228988) [0x183958e7c]
+                                                                    1   ??? (CoreFoundation + 42116) [0x18392b484]
+                                                                      1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                      4   ??? (ospredictiond + 82452) [0x104e74214]
+                                        4   ??? (ospredictiond + 33044) [0x104e68114]
+                                          3   ??? (ospredictiond + 33856) [0x104e68440]
+                                            3   ??? (ospredictiond + 35928) [0x104e68c58]
+                                              2   ??? (ospredictiond + 36240) [0x104e68d90]
+                                                2   ??? (Foundation + 172576) [0x1825c6220]
+                                                  2   ??? (Foundation + 172160) [0x1825c6080]
+                                                    2   ??? (Foundation + 171772) [0x1825c5efc]
+                                                      2   ??? (ospredictiond + 150992) [0x104e84dd0]
+                                                        2   ??? (ospredictiond + 147856) [0x104e84190]
+                                                          2   ??? (ospredictiond + 165280) [0x104e885a0]
+                                                            1   ??? (Foundation + 83752) [0x1825b0728]
+                                                              1   ??? (Foundation + 26280) [0x1825a26a8]
+                                                                1   ??? (CoreFoundation + 40200) [0x18392ad08]
+                                                                  1   ??? (CoreFoundation + 40108) [0x18392acac]
+                                                                    1   ??? (CoreFoundation + 15288) [0x183924bb8]
+                                                                      1   ??? (CoreFoundation + 100776) [0x1839399a8]
+                                                                        1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                                            1   ??? (Foundation + 83724) [0x1825b070c]
+                                                              1   ??? (Foundation + 83864) [0x1825b0798]
+                                                                1   ??? (Foundation + 27636) [0x1825a2bf4]
+                                                                  1   ??? (Foundation + 27336) [0x1825a2ac8]
+                                                                    1   ??? (Foundation + 28064) [0x1825a2da0]
+                                                                      1   ??? (libswiftCore.dylib + 1588988) [0x182158efc]
+                                                                        1   ??? (libswiftCore.dylib + 3758780) [0x18236aabc]
+                                                                          1   ??? (libswiftCore.dylib + 3777388) [0x18236f36c]
+                                                                            1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                              1   ??? (ospredictiond + 36312) [0x104e68dd8]
+                                                1   ??? (ospredictiond + 168604) [0x104e8929c]
+                                                  1   ??? (Foundation + 599188) [0x18262e494]
+                                                    1   ??? (libswiftCore.dylib + 4169300) [0x1823cee54]
+                                                      1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                                          1   ??? (ospredictiond + 33824) [0x104e68420]
+                                            1   ??? (ospredictiond + 193980) [0x104e8f5bc]
+                                              1   ??? (Foundation + 172576) [0x1825c6220]
+                                                1   ??? (Foundation + 172160) [0x1825c6080]
+                                                  1   ??? (Foundation + 363524) [0x1825f4c04]
+                                                    1   ??? (Foundation + 358076) [0x1825f36bc]
+                                                      1   ??? (Foundation + 358996) [0x1825f3a54]
+                                                        1   ??? (Foundation + 362844) [0x1825f495c]
+                                                          1   ??? (Foundation + 125656) [0x1825baad8]
+                                                            1   ??? (Foundation + 73476) [0x1825adf04]
+                                                              1   ??? (CoreFoundation + 44440) [0x18392bd98]
+                                                                1   ??? (CoreFoundation + 42116) [0x18392b484]
+                                                                  1   <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+
+  Binary Images:
+           0x104e60000 -                ???  ospredictiond           <605C9018-5679-30B1-8533-E41DD9D4297B>  /usr/libexec/ospredictiond
+           0x181fd5000 -        0x18253e35f  libswiftCore.dylib      <A35E0675-48C6-3ACF-B42A-4CD8431BD7F7>  /usr/lib/swift/libswiftCore.dylib
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation          <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x18b90d000 -        0x18b98c7cb  libsystem_c.dylib       <902F559D-CE00-33C0-8DE1-86E302A2CBEE>  /usr/lib/system/libsystem_c.dylib
+           0x18d7ba000 -        0x18da7fe03  libicucore.A.dylib      <756B7A03-D2F3-3EEA-8B0B-04D17011057C>  /usr/lib/libicucore.A.dylib
+           0x193fd1000 -        0x194010fef  libsystem_malloc.dylib  <03728D52-E548-3141-86D6-8244DC64DA61>  /usr/lib/system/libsystem_malloc.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib
+           0x20ea22000 -        0x20ea69eff  libxpc.dylib            <D8F305D0-530F-3C72-B7DE-F89EF48C567C>  /usr/lib/system/libxpc.dylib
+
+
+Powerstats for:   routined
+UUID:             BF6D08C2-9A3A-3F52-9E7C-6A7412F3A219
+Path:             /usr/libexec/routined
+Resource Coalition: 5 samples "com.apple.routined"(17)
+On Behalf Of:     5 samples UNKNOWN [33] (5 samples originated by UNKNOWN [33])
+Architecture:     arm64e
+Start time:       2026-12-05 20:24:23.630 +0700
+End time:         2026-12-05 20:25:14.883 +0700
+Num samples:      5 (12%)
+Primary state:    5 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    5 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 5 samples on AC
+  5  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    5  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      5  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        5  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          5  ??? (libdispatch.dylib + 44512) [0x18b8d1de0]
+            3  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              3  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                3  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  2  ??? (libcoreroutine.dylib + 144016) [0x1db3a1290]
+                    1  ??? (libcoreroutine.dylib + 148608) [0x1db3a2480]
+                      1  ??? (libcoreroutine.dylib + 149496) [0x1db3a27f8]
+                        1  ??? (libdispatch.dylib + 15808) [0x18b8cadc0]
+                          1  ??? (libsystem_kernel.dylib + 3132) [0x1d5245c3c]
+                            1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                    1  ??? (libobjc.A.dylib + 7208) [0x180ea5c28]
+                      1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+                  1  ??? (libcoreroutine.dylib + 1308308) [0x1db4bd694]
+                    1  ??? (libcoreroutine.dylib + 1304816) [0x1db4bc8f0]
+                      1  ??? (libcoreroutine.dylib + 1305668) [0x1db4bcc44]
+                        1  ??? (libcoreroutine.dylib + 1376156) [0x1db4cdf9c]
+                          1  ??? (libcoreroutine.dylib + 1285568) [0x1db4b7dc0]
+                            1  ??? (libcoreroutine.dylib + 1241748) [0x1db4ad294]
+                              1  ??? (libcoreroutine.dylib + 1231400) [0x1db4aaa28]
+                                1  ??? (Foundation + 127440) [0x1825bb1d0]
+                                  1  ??? (libobjc.A.dylib + 58108) [0x180eb22fc]
+                                    1  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+            2  ??? (libdispatch.dylib + 41600) [0x18b8d1280]
+              2  ??? (libdispatch.dylib + 22764) [0x18b8cc8ec]
+                2  ??? (libdispatch.dylib + 22344) [0x18b8cc748]
+                  2  ??? (libsystem_kernel.dylib + 23320) [0x1d524ab18]
+                    2  <on behalf of UNKNOWN [33] (originated by UNKNOWN [33])>
+
+  Binary Images:
+           0x102768000 -                ???  routined                <BF6D08C2-9A3A-3F52-9E7C-6A7412F3A219>  /usr/libexec/routined
+           0x180ea4000 -        0x180ef5bb3  libobjc.A.dylib         <A79BB6C8-1243-3B49-9DB1-500C3DA8E2A0>  /usr/lib/libobjc.A.dylib
+           0x18259c000 -        0x1832100df  Foundation              <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib       <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib  <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x1db37e000 -        0x1dba154ff  libcoreroutine.dylib    <1DAA15D4-7644-381A-B790-CEC1A6C241F2>  /usr/lib/libcoreroutine.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib

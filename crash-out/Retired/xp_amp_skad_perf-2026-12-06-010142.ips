@@ -1,0 +1,2 @@
+{"bug_type":"237","timestamp":"2026-12-06 01:01:42.00 +0700","os_version":"iPhone OS 18.7.12 (22H390)","roots_installed":0,"incident_id":"C3064875-B307-4816-A512-2DE5C3E67570"}
+{"advertisementStoryId":"8849F44A-47FF-46B8-A53A-4E06C32DB366","eventType":"request","resultType":"tokenReceived","anonymous":true,"clientEventId":"4139E7D8-DDE4-4ECF-8AB1-A54A420DDC79","os":"iOS","topic":"xp_amp_skad_perf","eventTime":1796443200000,"destination":"commerce","responseCode":200,"hardwareFamily":"iPhone","api":"SKAdNetwork","osBuildNumber":"22H390"}

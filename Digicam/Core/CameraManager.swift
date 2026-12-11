@@ -166,6 +166,8 @@ final class CameraManager: NSObject, ObservableObject {
     private let audioOutput = AVCaptureAudioDataOutput()
     private var audioInput: AVCaptureDeviceInput?    // sessionQueue only
     private let audioQueue = DispatchQueue(label: "digicam.audio")
+    /// Full-resolution photo renders: never on the main thread.
+    private let processingQueue = DispatchQueue(label: "digicam.photo-processing", qos: .userInitiated)
     private var kvoObservations: [NSKeyValueObservation] = []
     private let captureEngine = LookEngine()
     private let captureContext = CIContext(options: [.cacheIntermediates: false])
@@ -185,6 +187,7 @@ final class CameraManager: NSObject, ObservableObject {
     private let renderContext = CIContext(options: [.cacheIntermediates: false]) // videoQueue only
     private var renderPool: CVPixelBufferPool?       // videoQueue only
     private var renderPoolSize = CGSize.zero         // videoQueue only
+    private var pendingFrame: PendingFrame?          // videoQueue only: rendering on the GPU
 
     /// Latest filtered preview frame, consumed by the Metal viewfinder.
     let previewFrame = FrameBox()
@@ -196,6 +199,8 @@ final class CameraManager: NSObject, ObservableObject {
     private var diagWindowStart = CFAbsoluteTimeGetCurrent() // videoQueue only
     private var diagFrames = 0                                // videoQueue only
     private var diagRenderTotal = 0.0                         // videoQueue only
+    private var diagKernelTotal = 0.0                         // videoQueue only: GPU time
+    private var diagPasses = 0                                // videoQueue only
     private var diagShutterPressed: CFAbsoluteTime = 0        // main only
     private var diagLastCaptureMs = 0                         // main only
     #endif
@@ -922,27 +927,74 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         }
         let (look, intensity) = previewFrame.lookState
         #if DEBUG
-        let renderStart = CFAbsoluteTimeGetCurrent()
+        let setupStart = CFAbsoluteTimeGetCurrent()
         #endif
         // A new grain position every frame, so grain moves like film.
         let grainOffset = CGPoint(x: CGFloat.random(in: 0..<512), y: CGFloat.random(in: 0..<512))
         let recipe = previewFrame.engine.apply(look.scaled(by: intensity), to: image,
                                                grainOffset: grainOffset)
-        guard let rendered = render(recipe) else { return }
+        // Pipelined: start this frame on the GPU, then finish and hand out
+        // the previous one, which the GPU worked on while this frame's render
+        // was being prepared. Each frame then costs only its GPU time instead
+        // of setup plus GPU (measured on an A12: 1080p video went from about
+        // 33 ms to the 23-27 ms of GPU work). Costs one frame of latency.
+        guard let started = startRender(recipe) else { return }
+        #if DEBUG
+        let setupSeconds = CFAbsoluteTimeGetCurrent() - setupStart
+        #endif
+        let previous = pendingFrame
+        pendingFrame = PendingFrame(task: started.task, buffer: started.buffer,
+                                    time: CMSampleBufferGetPresentationTimeStamp(sampleBuffer),
+                                    signal: image)
+        if let previous {
+            #if DEBUG
+            deliver(previous, setupSeconds: setupSeconds)
+            #else
+            deliver(previous)
+            #endif
+        }
+    }
+
+    /// A frame whose look render was started on the GPU but not yet waited on.
+    struct PendingFrame {
+        let task: CIRenderTask
+        let buffer: CVPixelBuffer
+        let time: CMTime
+        let signal: CIImage   // the camera image before the look, for the exposure tools
+    }
+
+    /// videoQueue only. Waits for a frame's render, then feeds the recorder,
+    /// the viewfinder, the exposure tools and the histogram.
+    #if DEBUG
+    private func deliver(_ frame: PendingFrame, setupSeconds: Double) {
+        let waitStart = CFAbsoluteTimeGetCurrent()
+        guard let info = try? frame.task.waitUntilCompleted() else { return }
+        diagKernelTotal += info.kernelExecutionTime
+        diagPasses = info.passCount
+        let blocked = setupSeconds + (CFAbsoluteTimeGetCurrent() - waitStart)
+        deliverRendered(frame)
+        recordDiagnostics(renderSeconds: blocked, size: CGSize(width: CVPixelBufferGetWidth(frame.buffer),
+                                                               height: CVPixelBufferGetHeight(frame.buffer)))
+    }
+    #else
+    private func deliver(_ frame: PendingFrame) {
+        guard (try? frame.task.waitUntilCompleted()) != nil else { return }
+        deliverRendered(frame)
+    }
+    #endif
+
+    private func deliverRendered(_ frame: PendingFrame) {
+        let rendered = frame.buffer
+        let image = frame.signal
         let filtered = CIImage(cvPixelBuffer: rendered)
         previewFrame.storeClean(filtered)
-        #if DEBUG
-        recordDiagnostics(renderSeconds: CFAbsoluteTimeGetCurrent() - renderStart,
-                          size: filtered.extent.size)
-        #endif
 
         // Recorder gets the clean look — monitoring overlays are preview-only.
         if recorderArmed {
             if recorder == nil {
                 recorder = try? VideoRecorder(videoSize: filtered.extent.size)
             }
-            let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
-            recorder?.appendVideo(rendered, at: time)
+            recorder?.appendVideo(rendered, at: frame.time)
             // Timecode from the recorded frames, not a separate clock.
             if frameCounter % 10 == 0, let seconds = recorder.map({ Int($0.duration) }) {
                 onMain { if self.isRecording { self.recordingSeconds = seconds } }
@@ -986,9 +1038,10 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         guard now - diagWindowStart >= 1 else { return }
         let fps = Double(diagFrames) / (now - diagWindowStart)
         let renderMs = diagRenderTotal / Double(diagFrames) * 1000
-        diagWindowStart = now; diagFrames = 0; diagRenderTotal = 0
-        let summary = String(format: "fps=%.1f renderMs=%.1f frame=%dx%d",
-                             fps, renderMs, Int(size.width), Int(size.height))
+        let gpuMs = diagKernelTotal / Double(diagFrames) * 1000
+        diagWindowStart = now; diagFrames = 0; diagRenderTotal = 0; diagKernelTotal = 0
+        let summary = String(format: "fps=%.1f renderMs=%.1f gpuMs=%.1f passes=%d frame=%dx%d",
+                             fps, renderMs, gpuMs, diagPasses, Int(size.width), Int(size.height))
         onMain {
             self.diagnostics = summary + " captureMs=\(self.diagLastCaptureMs)"
                 + " thermal=\(ProcessInfo.processInfo.thermalState.rawValue)"
@@ -996,8 +1049,9 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
     }
     #endif
 
-    /// videoQueue only. Renders a recipe into a pooled BGRA/sRGB buffer.
-    private func render(_ image: CIImage) -> CVPixelBuffer? {
+    /// videoQueue only. Starts rendering a recipe into a pooled BGRA/sRGB
+    /// buffer on the GPU and returns without waiting for it.
+    private func startRender(_ image: CIImage) -> (task: CIRenderTask, buffer: CVPixelBuffer)? {
         let width = Int(image.extent.width.rounded())
         let height = Int(image.extent.height.rounded())
         guard width > 0, height > 0 else { return nil }
@@ -1025,18 +1079,31 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
         guard let buffer else { return nil }
         let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
-        renderContext.render(image, to: buffer, bounds: image.extent, colorSpace: srgb)
+        let destination = CIRenderDestination(pixelBuffer: buffer)
+        destination.colorSpace = srgb
         CVBufferSetAttachment(buffer, kCVImageBufferCGColorSpaceKey, srgb, .shouldPropagate)
-        return buffer
+        guard let task = try? renderContext.startTask(toRender: image, from: image.extent,
+                                                      to: destination, at: .zero) else { return nil }
+        return (task, buffer)
     }
 }
 
 // MARK: - Photo capture → full-res render → Photos
 
 extension CameraManager: AVCapturePhotoCaptureDelegate {
+    /// AVFoundation can deliver this on the main thread (seen in a crash
+    /// report from the iPhone), so the full-resolution render, about a second
+    /// on an A12, moves to its own queue instead of freezing the screen.
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto,
                      error: Error?) {
+        processingQueue.async { [weak self] in
+            self?.process(photo, error: error)
+        }
+    }
+
+    /// processingQueue only.
+    private func process(_ photo: AVCapturePhoto, error: Error?) {
         let request = pendingCaptures.remove(photo.resolvedSettings.uniqueID)
             ?? CaptureRequest(look: Look.all[0], dateStamp: nil, position: .back)
 

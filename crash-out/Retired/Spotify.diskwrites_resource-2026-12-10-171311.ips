@@ -1,0 +1,112 @@
+{"roots_installed":0,"app_name":"Spotify","timestamp":"2026-12-10 17:13:11.00 +0700","app_version":"9.2.6","slice_uuid":"E6A02AC3-6848-3798-9354-259CB0F381E9","adam_id":"324684580","build_version":"920602785","bundleID":"com.spotify.client","duration_ms":"20017485","is_first_party":0,"share_with_app_devs":1,"bug_type":"145","os_version":"iPhone OS 18.7.12 (22H390)","distributor_id":"com.apple.AppStore","name":"Spotify","incident_id":"1CB04C28-6FC2-4D40-8591-5FC1FF31B638"}
+Date/Time:        2026-12-10 11:39:08.982 +0700
+End time:         2026-12-10 17:12:46.467 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 1CB04C28-6FC2-4D40-8591-5FC1FF31B638
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          Spotify
+Path:             /private/var/containers/Bundle/Application/FD128752-287E-451A-9F45-AD8D945378B6/Spotify.app/Spotify
+Identifier:       com.spotify.client
+Version:          9.2.6 (920602785)
+Adam ID:          324684580
+Is First Party:   No
+Beta Identifier:  4380819E-AB91-4C2E-86C0-23EF315D567B
+Resource Coalition: "com.spotify.client"(12142)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              69035
+
+Event:            disk writes
+Action taken:     none
+Writes:           1073.75 MB of file backed memory dirtied over 20017 seconds (53.64 KB per second average), exceeding limit of 12.43 KB per second over 86400 seconds
+Writes limit:     1073.74 MB
+Limit duration:   86400s
+Writes caused:    1073.75 MB
+Writes duration:  20017s
+Duration:         20017.48s
+Duration Sampled: 4.79s (event starts 20012.30s before samples, event ends 0.39s after samples)
+Steps:            10 (10.49 MB/step)
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 4.23% (206.88 MB / 4895.27 MB)
+
+Time Since Boot:  1435348s
+Time Awake Since Boot: 697252s
+Time Since Wake:  185s
+
+Total CPU Time:   1.654s
+Advisory levels:  Battery -> 2, User -> 3, ThermalPressure -> 0, Combined -> 2
+Free disk space:  8116.76 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 63.05% (12609/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        en_US QWERTY;ml=1, id_ID QWERTY;ml=3
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  10  ??? (libsystem_pthread.dylib + 2744) [0x20e9d7ab8]
+  10  ??? (libsystem_pthread.dylib + 13124) [0x20e9da344]
+  10  ??? (Spotify + 44903132) [0x1050d2adc]
+  10  ??? (Spotify + 137112580) [0x10a8c2c04]
+  9   ??? (Spotify + 55432496) [0x105add530]
+  9   ??? (Spotify + 91017524) [0x107ccd134]
+  9   ??? (Spotify + 67751552) [0x10669ce80]
+  9   ??? (Spotify + 149181140) [0x10b4452d4]
+  9   ??? (libsystem_kernel.dylib + 20680) [0x1d524a0c8]
+
+
+Powerstats for:   Spotify [69035] [unique pid 168914]
+UUID:             E6A02AC3-6848-3798-9354-259CB0F381E9
+Path:             /private/var/containers/Bundle/Application/FD128752-287E-451A-9F45-AD8D945378B6/Spotify.app/Spotify
+Identifier:       com.spotify.client
+Version:          9.2.6 (920602785)
+Adam ID:          324684580
+Is First Party:   No
+Beta Identifier:  4380819E-AB91-4C2E-86C0-23EF315D567B
+Resource Coalition: 10 samples "com.spotify.client"(12142)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        66.12 MB -> 111.36 MB (+45.23 MB)
+Pageins:          5804 pages
+Start time:       2026-12-10 17:12:41.280 +0700
+End time:         2026-12-10 17:12:46.074 +0700
+Num samples:      10 (100%)
+Num threads:      1
+Primary state:    10 samples Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 10 samples Active
+Power Source:     10 samples on Battery, 0 samples on AC
+  10  ??? (libsystem_pthread.dylib + 2744) [0x20e9d7ab8]
+    10  ??? (libsystem_pthread.dylib + 13124) [0x20e9da344]
+      10  ??? (Spotify + 44903132) [0x1050d2adc]
+        10  ??? (Spotify + 137112580) [0x10a8c2c04]
+          9   ??? (Spotify + 55432496) [0x105add530]
+            9   ??? (Spotify + 91017524) [0x107ccd134]
+              9   ??? (Spotify + 67751552) [0x10669ce80]
+                9   ??? (Spotify + 149181140) [0x10b4452d4]
+                  9   ??? (libsystem_kernel.dylib + 20680) [0x1d524a0c8]
+          1   ??? (Spotify + 55432528) [0x105add550]
+            1   ??? (Spotify + 12663828) [0x103213c14]
+              1   ??? (Spotify + 85140064) [0x107732260]
+                1   ??? (Spotify + 137691272) [0x10a950088]
+                  1   ??? (Spotify + 120462172) [0x1098e1b5c]
+                    1   ??? (Spotify + 7705212) [0x102d5927c]
+                      1   ??? (Spotify + 149181140) [0x10b4452d4]
+                        1   ??? (libsystem_kernel.dylib + 20680) [0x1d524a0c8]
+
+  Binary Images:
+           0x102600000 -                ???  com.spotify.client 9.2.6 (920602785) <E6A02AC3-6848-3798-9354-259CB0F381E9>  /private/var/containers/Bundle/Application/FD128752-287E-451A-9F45-AD8D945378B6/Spotify.app/Spotify
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib               <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib              <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib

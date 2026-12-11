@@ -27,6 +27,9 @@ final class QAAutopilot {
     }
 
     func run() async {
+        let args = ProcessInfo.processInfo.arguments
+        let runID = args.firstIndex(of: "-qaRun").flatMap { args.indices.contains($0 + 1) ? args[$0 + 1] : nil } ?? "manual"
+        log("run=\(runID)")
         log("start: camera=\(AVCaptureDevice.authorizationStatus(for: .video).rawValue) "
             + "mic=\(AVCaptureDevice.authorizationStatus(for: .audio).rawValue) "
             + "photosAdd=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue) "
@@ -51,11 +54,14 @@ final class QAAutopilot {
         snapshot("03-chr64-all-monitors")
         camera.monitor = MonitorState()
 
-        // Dial start values versus what the chip shows (finding M1).
-        log(String(format: "dials: chip ISO=%.0f dial ISO=%.0f | chip shutter=1/%.0f dial shutter=1/%.0f | WB dial=%.0fK | focus dial=%.2f",
+        // Dials must open on the live values (finding M1): prepare each as
+        // the dial does when it opens, then compare with the chips.
+        for parameter in [Parameter.iso, .shutter, .wb, .focus] { camera.prepareManualControl(parameter) }
+        log(String(format: "dials: live ISO=%.0f dial ISO=%.0f | live shutter=1/%.0f dial shutter=1/%.0f | live WB=%.0fK dial WB=%.0fK | live focus=%.2f dial focus=%.2f",
                    camera.currentISO, camera.iso,
                    1 / max(camera.currentShutterSeconds, 0.0001), 1 / camera.shutterSeconds,
-                   camera.wbTemperature, camera.lensPosition))
+                   camera.currentWBTemperature, camera.wbTemperature,
+                   camera.currentLensPosition, camera.lensPosition))
 
         // Photo capture.
         camera.look = Look.all.first { $0.id == "ccd03" }!
@@ -81,6 +87,14 @@ final class QAAutopilot {
         camera.setVideoMode(true)
         await pause(2)
         snapshot("05-video-idle")
+        // Video renders every look at full 1080p: measure each one's cost.
+        for look in Look.all {
+            camera.look = look
+            await pause(2.2)
+            log("video look \(look.name): \(camera.diagnostics)")
+        }
+        camera.look = Look.all.first { $0.id == "ccd03" }!
+        await pause(1)
         camera.startRecording()
         await pause(5)
         snapshot("06-recording")
@@ -103,8 +117,12 @@ final class QAAutopilot {
             }
             await pause(4)
             snapshot("08-landscape")
+            let dims = camera.videoDimensions
+            log("landscape: frames \(Int(dims.width))x\(Int(dims.height)) (should be wider than tall)")
             scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) { _ in }
             await pause(3)
+            let back = camera.videoDimensions
+            log("portrait again: frames \(Int(back.width))x\(Int(back.height)) (should be taller than wide)")
         }
 
         snapshot("09-end")

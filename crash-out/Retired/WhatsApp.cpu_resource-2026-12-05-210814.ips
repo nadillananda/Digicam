@@ -1,0 +1,179 @@
+{"roots_installed":0,"app_name":"WhatsApp","timestamp":"2026-12-05 21:08:14.00 +0700","app_version":"26.46.74","slice_uuid":"4C4C44CB-5555-3144-A13B-F100746A328C","adam_id":"310633997","build_version":"1123376913","bundleID":"net.whatsapp.WhatsApp","duration_ms":"124214","is_first_party":0,"share_with_app_devs":1,"bug_type":"202","os_version":"iPhone OS 18.7.12 (22H390)","distributor_id":"com.apple.AppStore","name":"WhatsApp","incident_id":"3BDAB744-72C5-4C5B-957D-ED7CBA9F6D75"}
+Date/Time:        2026-12-05 21:05:58.378 +0700
+End time:         2026-12-05 21:08:02.592 +0700
+OS Version:       iPhone OS 18.7.12 (Build 22H390)
+Architecture:     arm64e
+Report Version:   60
+Incident Identifier: 3BDAB744-72C5-4C5B-957D-ED7CBA9F6D75
+Share With Devs:  Yes
+
+Data Source:      Microstackshots
+Shared Cache:     B5AED713-B352-3A80-8E77-E4F8A7C8E953 slid base address 0x180d9c000, slide 0xd9c000
+
+Command:          WhatsApp
+Path:             /private/var/containers/Bundle/Application/27BFCF40-D4DF-475F-9968-2AA960F999D4/WhatsApp.app/WhatsApp
+Identifier:       net.whatsapp.WhatsApp
+Version:          26.46.74 (1123376913)
+Adam ID:          310633997
+Is First Party:   No
+Beta Identifier:  5B412726-8D96-48D4-9986-C18CDF48009D
+Resource Coalition: "net.whatsapp.WhatsApp"(3978)
+On Behalf Of:     11 samples UNKNOWN [82] (11 samples originated by UNKNOWN [82])
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              9482
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 124 seconds (72% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     124s
+Duration:         124.21s
+Duration Sampled: 113.44s (event starts 8.72s before samples, event ends 2.06s after samples)
+Steps:            12
+
+Hardware model:   iPhone11,8
+Active cpus:      6
+Memory size:      2.77 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 5.27% (257.91 MB / 4895.27 MB)
+
+Time Since Boot:  1017360s
+Time Awake Since Boot: 496813s
+Time Since Wake:  29s
+
+Total CPU Time:   85.419s
+Advisory levels:  Battery -> 3, User -> 3, ThermalPressure -> 10, Combined -> 1
+Free disk space:  9172.67 MB/119.15 GB, low space threshold 150 MB
+Vnodes Available: 70.45% (14091/20000, 10000 allocated, 10000 soft limit)
+Models:           none
+
+Preferred User Language: en-ID, id-ID
+Country Code:     ID
+Keyboards:        en_US QWERTY;ml=1, id_ID QWERTY;ml=3
+OS Cryptex File Extents: 102707
+
+Heaviest stack for the target process:
+  12  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+  12  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+  12  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+  12  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+  12  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+  12  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+  12  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+  12  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+  11  ??? (WhatsApp + 7892916) [0x1035bafb4]
+  11  ??? (WhatsApp + 7892972) [0x1035bafec]
+  11  ??? (WhatsApp + 22793052) [0x1043f0b5c]
+  11  ??? (WhatsApp + 7893272) [0x1035bb118]
+  11  ??? (WhatsApp + 22793212) [0x1043f0bfc]
+  11  ??? (WhatsApp + 7894832) [0x1035bb730]
+  11  ??? (WhatsApp + 70124776) [0x1071144e8]
+  11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+  11  ??? (WhatsApp + 50555424) [0x105e6aa20]
+  11  ??? (WhatsApp + 70124776) [0x1071144e8]
+  11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+  11  ??? (WhatsApp + 50555424) [0x105e6aa20]
+  11  ??? (WhatsApp + 70124776) [0x1071144e8]
+  11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+  10  ??? (WhatsApp + 50555572) [0x105e6aab4]
+  10  ??? (WhatsApp + 22793148) [0x1043f0bbc]
+  10  ??? (WhatsApp + 7903904) [0x1035bdaa0]
+  10  ??? (CoreFoundation + 499920) [0x18399b0d0]
+  10  ??? (Foundation + 758304) [0x182655220]
+  10  ??? (CoreServicesInternal + 21904) [0x18256c590]
+  8   ??? (CoreServicesInternal + 37868) [0x1825703ec]
+  8   ??? (CoreServicesInternal + 65344) [0x182576f40]
+  8   ??? (CoreServicesInternal + 5368) [0x1825684f8]
+  8   ??? (libsystem_kernel.dylib + 24160) [0x1d524ae60]
+
+
+Powerstats for:   WhatsApp [9482] [unique pid 109366]
+UUID:             4C4C44CB-5555-3144-A13B-F100746A328C
+Path:             /private/var/containers/Bundle/Application/27BFCF40-D4DF-475F-9968-2AA960F999D4/WhatsApp.app/WhatsApp
+Identifier:       net.whatsapp.WhatsApp
+Version:          26.46.74 (1123376913)
+Adam ID:          310633997
+Is First Party:   No
+Beta Identifier:  5B412726-8D96-48D4-9986-C18CDF48009D
+Resource Coalition: 12 samples "net.whatsapp.WhatsApp"(3978)
+On Behalf Of:     11 samples UNKNOWN [82] (11 samples originated by UNKNOWN [82])
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        246.02 MB
+Pageins:          1233 pages
+Start time:       2026-12-05 21:06:07.095 +0700
+End time:         2026-12-05 21:08:00.536 +0700
+Num samples:      12 (100%)
+Num threads:      2
+Primary state:    12 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    12 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 12 samples on AC
+  12  ??? (libsystem_pthread.dylib + 2732) [0x20e9d7aac]
+    12  ??? (libsystem_pthread.dylib + 2572) [0x20e9d7a0c]
+      12  ??? (libdispatch.dylib + 84576) [0x18b8dba60]
+        12  ??? (libdispatch.dylib + 86492) [0x18b8dc1dc]
+          12  ??? (libdispatch.dylib + 44460) [0x18b8d1dac]
+            12  ??? (libdispatch.dylib + 41680) [0x18b8d12d0]
+              12  ??? (libdispatch.dylib + 112004) [0x18b8e2584]
+                12  ??? (libdispatch.dylib + 6828) [0x18b8c8aac]
+                  11  ??? (WhatsApp + 7892916) [0x1035bafb4]
+                    11  ??? (WhatsApp + 7892972) [0x1035bafec]
+                      11  ??? (WhatsApp + 22793052) [0x1043f0b5c]
+                        11  ??? (WhatsApp + 7893272) [0x1035bb118]
+                          11  ??? (WhatsApp + 22793212) [0x1043f0bfc]
+                            11  ??? (WhatsApp + 7894832) [0x1035bb730]
+                              11  ??? (WhatsApp + 70124776) [0x1071144e8]
+                                11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+                                  11  ??? (WhatsApp + 50555424) [0x105e6aa20]
+                                    11  ??? (WhatsApp + 70124776) [0x1071144e8]
+                                      11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+                                        11  ??? (WhatsApp + 50555424) [0x105e6aa20]
+                                          11  ??? (WhatsApp + 70124776) [0x1071144e8]
+                                            11  ??? (WhatsApp + 7891360) [0x1035ba9a0]
+                                              10  ??? (WhatsApp + 50555572) [0x105e6aab4]
+                                                10  ??? (WhatsApp + 22793148) [0x1043f0bbc]
+                                                  10  ??? (WhatsApp + 7903904) [0x1035bdaa0]
+                                                    10  ??? (CoreFoundation + 499920) [0x18399b0d0]
+                                                      10  ??? (Foundation + 758304) [0x182655220]
+                                                        10  ??? (CoreServicesInternal + 21904) [0x18256c590]
+                                                          8   ??? (CoreServicesInternal + 37868) [0x1825703ec]
+                                                            8   ??? (CoreServicesInternal + 65344) [0x182576f40]
+                                                              8   ??? (CoreServicesInternal + 5368) [0x1825684f8]
+                                                                8   ??? (libsystem_kernel.dylib + 24160) [0x1d524ae60]
+                                                                  8   <on behalf of UNKNOWN [82] (originated by UNKNOWN [82])>
+                                                          1   ??? (CoreServicesInternal + 37800) [0x1825703a8]
+                                                            1   ??? (CoreServicesInternal + 60432) [0x182575c10]
+                                                              1   ??? (CoreServicesInternal + 59544) [0x182575898]
+                                                                1   ??? (CoreServicesInternal + 61416) [0x182575fe8]
+                                                                  1   ??? (CoreServicesInternal + 12660) [0x18256a174]
+                                                                    1   <on behalf of UNKNOWN [82] (originated by UNKNOWN [82])>
+                                                          1   ??? (CoreServicesInternal + 37428) [0x182570234]
+                                                            1   ??? (CoreServicesInternal + 41968) [0x1825713f0]
+                                                              1   ??? (libsystem_kernel.dylib + 32428) [0x1d524ceac]
+                                                                1   <on behalf of UNKNOWN [82] (originated by UNKNOWN [82])>
+                                              1   ??? (WhatsApp + 50555172) [0x105e6a924]
+                                                1   ??? (WhatsApp + 7897112) [0x1035bc018]
+                                                  1   ??? (WhatsApp + 1643840) [0x102fc5540]
+                                                    1   ??? (Foundation + 439384) [0x182607458]
+                                                      1   ??? (Foundation + 439864) [0x182607638]
+                                                        1   ??? (Foundation + 431344) [0x1826054f0]
+                                                          1   ??? (libsystem_kernel.dylib + 26244) [0x1d524b684]
+                                                            1   <on behalf of UNKNOWN [82] (originated by UNKNOWN [82])>
+                  1   ??? (<4C4C4461-5555-3144-A1A6-644A00A41ED2> + 33084688) [0x111af5510]
+                    1   ??? (<4C4C4461-5555-3144-A1A6-644A00A41ED2> + 17850700) [0x110c6e14c]
+                      1   ??? (libsystem_kernel.dylib + 4884) [0x1d5246314]
+
+  Binary Images:
+           0x102e34000 -                ???  net.whatsapp.WhatsApp 26.46.74 (1123376913) <4C4C44CB-5555-3144-A13B-F100746A328C>  /private/var/containers/Bundle/Application/27BFCF40-D4DF-475F-9968-2AA960F999D4/WhatsApp.app/WhatsApp
+           0x10fb68000 -                ???  ???                                         <4C4C4461-5555-3144-A1A6-644A00A41ED2>
+           0x182567000 -        0x18259b0cf  CoreServicesInternal                        <AB525523-9473-3EE0-A6B0-8F808AF9CAB6>  /System/Library/PrivateFrameworks/CoreServicesInternal.framework/CoreServicesInternal
+           0x18259c000 -        0x1832100df  Foundation                                  <D7146625-C12E-3A72-BD4B-728121E051A8>  /System/Library/Frameworks/Foundation.framework/Foundation
+           0x183921000 -        0x183e9efff  CoreFoundation                              <14DD9D56-7F37-3E2C-B716-D3B91CC0938B>  /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation
+           0x18b8c7000 -        0x18b90cb3f  libdispatch.dylib                           <C19E1CAE-FEE0-3E31-844D-A31BF2C39BD7>  /usr/lib/system/libdispatch.dylib
+           0x1d5245000 -        0x1d527ee6f  libsystem_kernel.dylib                      <C784BD46-12B1-30BC-BE94-38F1BDEA7658>  /usr/lib/system/libsystem_kernel.dylib
+           0x20e9d7000 -        0x20e9e3413  libsystem_pthread.dylib                     <AA68F73A-2E65-3FC5-8374-977A97B0BA84>  /usr/lib/system/libsystem_pthread.dylib

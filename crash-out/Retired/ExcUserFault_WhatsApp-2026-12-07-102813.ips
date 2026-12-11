@@ -1,0 +1,81 @@
+{"is_simulated":1,"app_name":"WhatsApp","timestamp":"2026-12-07 10:28:13.00 +0700","app_version":"26.47.74","slice_uuid":"4c4c4434-5555-3144-a185-2d44c4d451fb","adam_id":"310633997","build_version":"1129600208","platform":2,"bundleID":"net.whatsapp.WhatsApp","share_with_app_devs":0,"is_first_party":0,"bug_type":"308","os_version":"iPhone OS 18.7.12 (22H390)","incident_id":"FB6C3686-B3E2-410B-99B7-EEF737EAECF1","name":"WhatsApp","roots_installed":0}
+{
+  "uptime" : 540000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "iPhone11,8",
+  "coalitionID" : 3978,
+  "osVersion" : {
+    "isEmbedded" : true,
+    "train" : "iPhone OS 18.7.12",
+    "releaseType" : "User",
+    "build" : "22H390"
+  },
+  "captureTime" : "2026-12-07 10:28:13.6321 +0700",
+  "codeSigningMonitor" : 1,
+  "incident" : "FB6C3686-B3E2-410B-99B7-EEF737EAECF1",
+  "pid" : 30146,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "roots_installed" : 0,
+  "bug_type" : "308",
+  "procStartAbsTime" : 13144741473186,
+  "procName" : "WhatsApp",
+  "procPath" : "\/private\/var\/containers\/Bundle\/Application\/74FE85E2-C087-448B-B0B9-C5A5B42D6731\/WhatsApp.app\/WhatsApp",
+  "bundleInfo" : {"CFBundleShortVersionString":"26.47.74","CFBundleVersion":"1129600208","CFBundleIdentifier":"net.whatsapp.WhatsApp","DTAppStoreToolsBuild":"27B52"},
+  "storeInfo" : {"itemID":"310633997","storeCohortMetadata":"7|date=1578308400000&sf=143476&pgtp=Search&pgid=d37678cd-75de-4e87-a27c-a9041c504699&prpg=Genre_179183&ctxt=Search&issrch=1","distributorID":"com.apple.AppStore","deviceIdentifierForVendor":"5B412726-8D96-48D4-9986-C18CDF48009D","softwareVersionExternalIdentifier":"896582380","applicationVariant":"1:iPhone11,8:18","thirdParty":true},
+  "parentPid" : 1,
+  "coalitionName" : "net.whatsapp.WhatsApp",
+  "crashReporterKey" : "45178ed89161de081828aa5f8e04ac0051c19c17",
+  "lowPowerMode" : 1,
+  "wasUnlockedSinceBoot" : 1,
+  "isLocked" : 0,
+  "codeSigningValidationCategory" : 0,
+  "codeSigningTrustLevel" : 0,
+  "bootSessionUUID" : "7E505330-C18D-4A79-A05F-6ADE13711B00",
+  "basebandVersion" : "7.03.02",
+  "isLightWeightCorpse" : 1,
+  "exception" : {"codes":"0x6000000000000007, 0x0000000000000009","reason":9,"message":"namespc 7 reason_code 0x0000000000000009","subtype":"GUARD_TYPE_USER","type":"EXC_GUARD","rawCodes":[6917529027641081863,9],"namespc":7},
+  "termination" : {"flags":518,"code":9,"namespace":"LIBXPC","indicator":"XPC_EXIT_REASON_FAULT"},
+  "faultingThread" : 0,
+  "threads" : [{"id":7121214,"frames":[{"imageOffset":1414195440,"imageIndex":0},{"imageOffset":2378736028,"imageIndex":0},{"imageOffset":2378779276,"imageIndex":0},{"imageOffset":2378783468,"imageIndex":0},{"imageOffset":181154312,"imageIndex":0},{"imageOffset":181153320,"imageIndex":0},{"imageOffset":499244696,"imageIndex":0},{"imageOffset":499312072,"imageIndex":0},{"imageOffset":499311492,"imageIndex":0},{"imageOffset":2378791352,"imageIndex":0},{"imageOffset":2378799024,"imageIndex":0},{"imageOffset":179594700,"imageIndex":0},{"imageOffset":179605048,"imageIndex":0},{"imageOffset":179523896,"imageIndex":0},{"imageOffset":179608476,"imageIndex":0},{"imageOffset":179523896,"imageIndex":0},{"imageOffset":179527136,"imageIndex":0},{"imageOffset":179569116,"imageIndex":0},{"imageOffset":179567200,"imageIndex":0},{"imageOffset":2378414604,"imageIndex":0},{"imageOffset":2378414764,"imageIndex":0}],"threadState":{"x":[{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":0},"esr":{"value":0,"description":" Address size fault"},"pc":{"value":0,"matchesCrashFrame":0},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "size" : 3792250576,
+    "source" : "S",
+    "base" : 6442450944,
+    "uuid" : "b5aed713-b352-3a80-8e77-e4f8a7c8e953"
+  }
+],
+  "legacyInfo" : {
+  "threadTriggered" : {
+
+  }
+},
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "6081eda9c724863038027c4f",
+      "factorPackIds" : {
+        "BIFROST_PROD_2" : "6afe474254f743076657ad18"
+      },
+      "deploymentId" : 240002203
+    },
+    {
+      "rolloutId" : "654439cdafbf5b61207873a9",
+      "factorPackIds" : {
+        "SIRI_DATA_SHARING_MTE_OPT_OUT" : "65443a1cf764584e3e121675"
+      },
+      "deploymentId" : 240000004
+    }
+  ],
+  "experiments" : [
+
+  ]
+},
+  "reportNotes" : [
+  "PC register does not match crashing frame (0x0 vs 0x1D44AE8F0)"
+]
+}

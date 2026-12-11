@@ -73,12 +73,13 @@ final class LookEngine {
             ])
         }
 
-        // 4. Highlight bloom (CCD glow)
+        // 4. Highlight bloom (CCD glow). The glow is soft, so it's computed
+        // at half resolution and only the glow itself (bloomed minus
+        // unbloomed) is added back at full resolution: same look, about a
+        // quarter of the GPU work (measured on an A12, where full-res bloom
+        // pushed 1080p video past its frame budget).
         if look.bloomIntensity > 0 {
-            image = image.applyingFilter("CIBloom", parameters: [
-                kCIInputIntensityKey: look.bloomIntensity,
-                kCIInputRadiusKey: look.bloomRadius,
-            ]).cropped(to: input.extent)
+            image = addBloom(to: image, intensity: look.bloomIntensity, radius: look.bloomRadius)
         }
 
         // 5. Halation: film's red-orange glow around bright lights.
@@ -116,10 +117,35 @@ final class LookEngine {
         return image.cropped(to: input.extent)
     }
 
+    private func addBloom(to image: CIImage, intensity: CGFloat, radius: CGFloat) -> CIImage {
+        let extent = image.extent
+        let half = CGAffineTransform(scaleX: 0.5, y: 0.5)
+        let small = image.transformed(by: half)
+        let bloomed = small
+            .applyingFilter("CIBloom", parameters: [
+                kCIInputIntensityKey: intensity,
+                kCIInputRadiusKey: radius * 0.5,
+            ])
+            .cropped(to: small.extent)
+        // Glow only: what bloom added on top of the small image. The subtract
+        // blend computes background minus input, so this is bloomed − small.
+        let glow = small
+            .applyingFilter("CISubtractBlendMode", parameters: [kCIInputBackgroundImageKey: bloomed])
+            .transformed(by: half.inverted())
+            .cropped(to: extent)
+        return glow
+            .applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: image])
+            .cropped(to: extent)
+    }
+
     private func addHalation(to image: CIImage, amount: CGFloat, radius: CGFloat) -> CIImage {
         let extent = image.extent
+        // Work at half resolution: the glow is a wide blur, so the lost
+        // detail is invisible and the GPU does a quarter of the work.
+        let half = CGAffineTransform(scaleX: 0.5, y: 0.5)
         // Keep only values above ~0.75; scale what remains back to full range.
         let highlights = image
+            .transformed(by: half)
             .applyingFilter("CIColorMatrix", parameters: [
                 "inputRVector": CIVector(x: 4, y: 0, z: 0, w: 0),
                 "inputGVector": CIVector(x: 0, y: 4, z: 0, w: 0),
@@ -130,11 +156,13 @@ final class LookEngine {
                 "inputMinComponents": CIVector(x: 0, y: 0, z: 0, w: 0),
                 "inputMaxComponents": CIVector(x: 1, y: 1, z: 1, w: 1),
             ])
-        // Blur scaled to frame size so the glow is resolution-independent.
-        let blurRadius = radius * max(extent.width, extent.height) / 2500.0
+        // Blur scaled to frame size so the glow is resolution-independent
+        // (halved, because the highlights are at half resolution).
+        let blurRadius = radius * max(extent.width, extent.height) / 2500.0 * 0.5
         let glow = highlights
             .clampedToExtent()
             .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: blurRadius])
+            .transformed(by: half.inverted())
             .cropped(to: extent)
             // Tint the glow warm: full red, some green, almost no blue.
             .applyingFilter("CIColorMatrix", parameters: [

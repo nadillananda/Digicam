@@ -97,12 +97,21 @@ struct LevelOverlay: View {
         let isLevel = abs(roll) < 1.5
         HStack(spacing: 20) {
             Rectangle().fill(.white.opacity(0.5)).frame(width: 60, height: 1)
-            Rectangle()
-                .fill(isLevel ? Theme.amber : .white.opacity(0.8))
-                .frame(width: 56, height: isLevel ? 2 : 1.5)
-                .rotationEffect(.degrees(isLevel ? 0 : -roll))
+            if motion.isFlat {
+                // Lying flat, roll is meaningless; say so instead of spinning.
+                Text("FLAT")
+                    .font(Theme.label(10))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .frame(width: 56)
+            } else {
+                Rectangle()
+                    .fill(isLevel ? Theme.amber : .white.opacity(0.8))
+                    .frame(width: 56, height: isLevel ? 2 : 1.5)
+                    .rotationEffect(.degrees(isLevel ? 0 : -roll))
+            }
             Rectangle().fill(.white.opacity(0.5)).frame(width: 60, height: 1)
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

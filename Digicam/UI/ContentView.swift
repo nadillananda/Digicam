@@ -11,8 +11,8 @@ struct ContentView: View {
     @StateObject private var motion = MotionLevel()
     @State private var activeParameter: Parameter?
     @State private var drawerOpen = false
-    @State private var gridOn = false
-    @State private var levelOn = false
+    @AppStorage("gridOn") private var gridOn = false
+    @AppStorage("levelOn") private var levelOn = false
     @State private var showEditor = false
     @State private var shutterFlash = false
     @State private var pinchStartZoom: CGFloat = 1
@@ -31,7 +31,7 @@ struct ContentView: View {
                     portraitLayout
                 }
                 if drawerOpen {
-                    drawerOverlay
+                    drawerOverlay(landscape: isLandscape)
                 }
                 if shutterFlash {
                     Color.black.ignoresSafeArea().allowsHitTesting(false).transition(.opacity)
@@ -217,11 +217,34 @@ struct ContentView: View {
                 .frame(maxWidth: .infinity, alignment: .top)
             if camera.histogramEnabled {
                 HistogramView(bins: camera.histogramBins)
-                    .allowsHitTesting(false)
                     .padding(14)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                     .allowsHitTesting(false)
             }
+            zoomReadout
+                .padding(.bottom, 14)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        }
+    }
+
+    /// Current zoom, shown only when zoomed in; tap to go back to 1×.
+    @ViewBuilder private var zoomReadout: some View {
+        if camera.zoomFactor > 1.01 {
+            Button {
+                camera.setZoom(1)
+                pinchStartZoom = 1
+            } label: {
+                Text(String(format: "%.1f×", camera.zoomFactor))
+                    .font(Theme.value(12))
+                    .foregroundStyle(Theme.amber)
+                    .padding(.horizontal, 12).padding(.vertical, 7)
+                    .background(Capsule().fill(.black.opacity(0.6)))
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Zoom")
+            .accessibilityValue(String(format: "%.1f times", camera.zoomFactor))
+            .accessibilityHint("Resets to 1×")
         }
     }
 
@@ -329,6 +352,7 @@ struct ContentView: View {
                 ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
                     .padding(.top, 52)
                 Spacer()
+                zoomReadout
                 HStack(alignment: .bottom) {
                     if camera.histogramEnabled {
                         HistogramView(bins: camera.histogramBins).allowsHitTesting(false)
@@ -352,13 +376,26 @@ struct ContentView: View {
 
     // MARK: Shared pieces
 
-    private var drawerOverlay: some View {
-        VStack {
-            Spacer()
-            LooksDrawer(camera: camera, isOpen: $drawerOpen)
+    /// Portrait: a bottom sheet. Landscape: a side panel, so most of the
+    /// picture stays visible while choosing a look.
+    @ViewBuilder
+    private func drawerOverlay(landscape: Bool) -> some View {
+        if landscape {
+            HStack {
+                Spacer()
+                LooksDrawer(camera: camera, isOpen: $drawerOpen, edge: .trailing)
+                    .frame(width: 330)
+            }
+            .ignoresSafeArea(edges: [.trailing, .vertical])
+            .transition(.move(edge: .trailing))
+        } else {
+            VStack {
+                Spacer()
+                LooksDrawer(camera: camera, isOpen: $drawerOpen, edge: .bottom)
+            }
+            .ignoresSafeArea(edges: .bottom)
+            .transition(.move(edge: .bottom))
         }
-        .ignoresSafeArea(edges: .bottom)
-        .transition(.move(edge: .bottom))
     }
 
     private var editEntry: some View {

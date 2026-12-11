@@ -43,9 +43,12 @@ final class CameraManager: NSObject, ObservableObject {
     @Published var wbTemperature: Float = 5600       // manual target, Kelvin
     @Published var lensPosition: Float = 0.5         // manual target, 0...1
 
-    // Live auto values read from the device (shown on chips while in A)
+    // Live auto values read from the device (shown on chips while in A, and
+    // the starting point when the user takes manual control)
     @Published var currentISO: Float = 100
     @Published var currentShutterSeconds: Double = 1.0 / 60
+    @Published var currentWBTemperature: Float = 5600
+    @Published var currentLensPosition: Float = 0.5
 
     @Published private(set) var position: AVCaptureDevice.Position = .back
     @Published var isCapturing = false
@@ -92,19 +95,21 @@ final class CameraManager: NSObject, ObservableObject {
 
     // Look state (drives both preview and capture render)
     @Published var look: Look = Look.all[1] {        // CCD03 by default
-        didSet { previewFrame.setLook(look, intensity: lookIntensity) }
+        didSet { previewFrame.setLook(look, intensity: lookIntensity); savePreferences() }
     }
     @Published var lookIntensity: CGFloat = 1.0 {
-        didSet { previewFrame.setLook(look, intensity: lookIntensity) }
+        didSet { previewFrame.setLook(look, intensity: lookIntensity); savePreferences() }
     }
-    @Published var dateStampEnabled = true
+    @Published var dateStampEnabled = true {
+        didSet { savePreferences() }
+    }
 
     // Monitoring overlays (preview-only aids; never baked into captures)
     @Published var monitor = MonitorState() {
-        didSet { previewFrame.setMonitor(monitor) }
+        didSet { previewFrame.setMonitor(monitor); savePreferences() }
     }
     @Published var histogramEnabled = true {
-        didSet { previewFrame.setHistogramEnabled(histogramEnabled) }
+        didSet { previewFrame.setHistogramEnabled(histogramEnabled); savePreferences() }
     }
     @Published var histogramBins: [Float] = Array(repeating: 0, count: 32)
 
@@ -128,6 +133,7 @@ final class CameraManager: NSObject, ObservableObject {
     private let captureContext = CIContext(options: [.cacheIntermediates: false])
     private let monitorContext = CIContext(options: [.cacheIntermediates: false])
     private var frameCounter = 0 // videoQueue only
+    private var histogramPeak: Float = 0.0001 // videoQueue only
     private let pendingCaptures = PendingCaptures()
     private var noticeDismissal: DispatchWorkItem?   // main only
     private var focusDismissal: DispatchWorkItem?    // main only
@@ -154,6 +160,30 @@ final class CameraManager: NSObject, ObservableObject {
     private var diagShutterPressed: CFAbsoluteTime = 0        // main only
     private var diagLastCaptureMs = 0                         // main only
     #endif
+
+    override init() {
+        super.init()
+        // Restore the last session's choices. Property observers don't run
+        // during init, so push the restored state to the frame box directly.
+        let prefs = CameraPreferences.load()
+        look = Look.all.first { $0.id == prefs.lookID } ?? Look.all[1]
+        lookIntensity = CGFloat(min(max(prefs.intensity, 0.2), 1))
+        dateStampEnabled = prefs.dateStamp
+        histogramEnabled = prefs.histogram
+        monitor = MonitorState(zebra: prefs.zebra, peaking: prefs.peaking)
+        isVideoMode = prefs.videoMode
+        previewFrame.setLook(look, intensity: lookIntensity)
+        previewFrame.setHistogramEnabled(histogramEnabled)
+        previewFrame.setMonitor(monitor)
+        previewFrame.setPreviewLimit(isVideoMode ? nil : Self.photoPreviewMaxDimension)
+    }
+
+    private func savePreferences() {
+        CameraPreferences(lookID: look.id, intensity: Double(lookIntensity),
+                          dateStamp: dateStampEnabled, histogram: histogramEnabled,
+                          zebra: monitor.zebra, peaking: monitor.peaking,
+                          videoMode: isVideoMode).save()
+    }
 
     private func onMain(_ body: @escaping () -> Void) {
         if Thread.isMainThread { body() } else { DispatchQueue.main.async(execute: body) }
@@ -185,9 +215,13 @@ final class CameraManager: NSObject, ObservableObject {
         guard granted else { return }
         observeSystemEvents()
         let setup = currentSetup()
+        // Restored into video mode: attach the mic only if already allowed;
+        // never prompt for it at launch.
+        let micAllowed = setup.video && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
         sessionQueue.async { [weak self] in
             guard let self else { return }
             self.configureSession(setup)
+            if micAllowed { self.configureAudio(enabled: true) }
             self.session.startRunning()
             self.onMain { self.isSessionRunning = self.session.isRunning }
         }
@@ -381,7 +415,37 @@ final class CameraManager: NSObject, ObservableObject {
             let value = d.exposureDuration.seconds
             self?.onMain { self?.currentShutterSeconds = value }
         })
+        kvoObservations.append(device.observe(\.deviceWhiteBalanceGains, options: [.initial, .new]) { [weak self] d, _ in
+            let kelvin = d.temperatureAndTintValues(for: d.deviceWhiteBalanceGains).temperature
+            guard kelvin.isFinite else { return }
+            self?.onMain { self?.currentWBTemperature = kelvin }
+        })
+        kvoObservations.append(device.observe(\.lensPosition, options: [.initial, .new]) { [weak self] d, _ in
+            let value = d.lensPosition
+            self?.onMain { self?.currentLensPosition = value }
+        })
     }
+
+    /// Before the user takes manual control of a parameter, start its dial
+    /// from what the camera is doing right now, so the first drag doesn't
+    /// jump exposure, color or focus. Main thread.
+    func prepareManualControl(_ parameter: Parameter) {
+        switch parameter {
+        case .iso where !manual.iso:
+            iso = min(max(currentISO, isoRange.lowerBound), isoRange.upperBound)
+        case .shutter where !manual.shutter:
+            shutterSeconds = min(max(currentShutterSeconds, shutterRange.lowerBound), shutterRange.upperBound)
+        case .wb where !manual.whiteBalance:
+            wbTemperature = min(max(currentWBTemperature, 2500), 8000)
+        case .focus where !manual.focus:
+            lensPosition = currentLensPosition
+        default:
+            break
+        }
+    }
+
+    /// EV only steers auto exposure; with ISO or shutter manual it has no effect.
+    var isEVAvailable: Bool { !manual.iso && !manual.shutter }
 
     /// Main thread.
     func flipCamera() {
@@ -398,6 +462,7 @@ final class CameraManager: NSObject, ObservableObject {
     func setVideoMode(_ on: Bool) {
         guard !isRecording, on != isVideoMode else { return }
         isVideoMode = on
+        savePreferences()
         let setup = currentSetup()
         guard on else {
             sessionQueue.async { [weak self] in
@@ -760,10 +825,12 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
             }
         }
 
+        // Exposure and focus tools measure the camera signal (before the
+        // look), and are drawn over the look.
         var preview = filtered
         let m = previewFrame.monitorSnapshot
-        if m.zebra { preview = MonitorRender.zebra(over: preview) }
-        if m.peaking { preview = MonitorRender.peaking(over: preview) }
+        if m.zebra { preview = MonitorRender.zebra(over: preview, measuring: image) }
+        if m.peaking { preview = MonitorRender.peaking(over: preview, measuring: image) }
         previewFrame.store(preview)
 
         frameCounter += 1
@@ -775,8 +842,13 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
 
         // Histogram: a small extra render, throttled to every 6th frame.
         if previewFrame.histogramOn, frameCounter % 6 == 0 {
-            let small = filtered.transformed(by: CGAffineTransform(scaleX: 0.2, y: 0.2))
-            let bins = MonitorRender.histogram(of: small, context: monitorContext)
+            let scale = 256 / max(image.extent.width, image.extent.height)
+            let small = image.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+            let raw = MonitorRender.histogram(of: small, context: monitorContext)
+            // Scale against a slowly decaying peak so the bars don't jump to
+            // full height on every update; square root keeps small bins visible.
+            histogramPeak = max(raw.max() ?? 0, histogramPeak * 0.92, 0.0001)
+            let bins = raw.map { min(1, ($0 / histogramPeak).squareRoot()) }
             onMain { self.histogramBins = bins }
         }
     }

@@ -6,12 +6,40 @@ import SwiftUI
 struct LooksDrawer: View {
     @ObservedObject var camera: CameraManager
     @Binding var isOpen: Bool
+    /// The screen edge it slides in from: bottom (portrait) or trailing (landscape).
+    var edge: Edge = .bottom
+
+    /// Follows the finger while dragging toward the edge; past the threshold
+    /// on release, the drawer closes.
+    @GestureState private var drag: CGFloat = 0
 
     var body: some View {
+        content
+            .offset(x: edge == .trailing ? max(drag, 0) : 0,
+                    y: edge == .bottom ? max(drag, 0) : 0)
+            .gesture(
+                DragGesture(minimumDistance: 10)
+                    .updating($drag) { value, state, _ in
+                        state = edge == .bottom ? value.translation.height : value.translation.width
+                    }
+                    .onEnded { value in
+                        let distance = edge == .bottom ? value.translation.height : value.translation.width
+                        if distance > 70 {
+                            withAnimation(.snappy(duration: 0.22)) { isOpen = false }
+                        }
+                    }
+            )
+            .accessibilityAction(.escape) { isOpen = false }
+    }
+
+    private var content: some View {
         VStack(spacing: 14) {
-            Capsule()
-                .fill(Theme.textDim.opacity(0.6))
-                .frame(width: 36, height: 4)
+            if edge == .bottom {
+                Capsule()
+                    .fill(Theme.textDim.opacity(0.6))
+                    .frame(width: 36, height: 4)
+                    .accessibilityHidden(true)
+            }
 
             HStack {
                 Text("LOOKS")
@@ -25,7 +53,9 @@ struct LooksDrawer: View {
                     Image(systemName: "xmark")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Theme.textDim)
+                        .frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Close looks")
             }
 
             ForEach(LookCategory.allCases, id: \.self) { category in
@@ -46,11 +76,14 @@ struct LooksDrawer: View {
             }
         }
         .padding(.horizontal, 16)
-        .padding(.top, 10)
+        .padding(.top, edge == .bottom ? 10 : 24)
         .padding(.bottom, 28)
+        .frame(maxHeight: edge == .trailing ? .infinity : nil, alignment: .top)
         .background(
             Theme.surface
-                .clipShape(UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20))
+                .clipShape(edge == .bottom
+                           ? UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20)
+                           : UnevenRoundedRectangle(topLeadingRadius: 20, bottomLeadingRadius: 20))
         )
     }
 

@@ -13,10 +13,12 @@ struct MonitorState {
 enum MonitorRender {
 
     /// Diagonal stripes over near-clipped highlights (zebra at ~95 IRE).
-    static func zebra(over image: CIImage) -> CIImage {
+    /// `signal` is the camera image before the look: a look that pulls
+    /// highlights down must not hide real clipping.
+    static func zebra(over image: CIImage, measuring signal: CIImage) -> CIImage {
         let extent = image.extent
         // Mask: luma above ~0.95 → white, else black.
-        let luma = image.applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0])
+        let luma = signal.applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0])
         let mask = luma.applyingFilter("CIColorMatrix", parameters: [
             "inputRVector": CIVector(x: 20, y: 0, z: 0, w: 0),
             "inputGVector": CIVector(x: 0, y: 20, z: 0, w: 0),
@@ -46,9 +48,14 @@ enum MonitorRender {
     }
 
     /// Red edge overlay where luminance edges are strong (focus peaking).
-    static func peaking(over image: CIImage) -> CIImage {
+    /// Measured on the camera image before the look, lightly smoothed, so
+    /// film grain and sensor noise don't light up as false focus.
+    static func peaking(over image: CIImage, measuring signal: CIImage) -> CIImage {
         let extent = image.extent
-        let edges = image
+        let edges = signal
+            .clampedToExtent()
+            .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: 0.8])
+            .cropped(to: extent)
             .applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0])
             .applyingFilter("CIEdges", parameters: [kCIInputIntensityKey: 8])
             // Threshold the edge response, then paint it red.
@@ -68,7 +75,8 @@ enum MonitorRender {
         ]).cropped(to: extent)
     }
 
-    /// 32-bin luma histogram of a frame, normalized 0...1 per bin.
+    /// 32-bin luma histogram of a frame, as raw bin values (not normalized;
+    /// the caller scales them so the display doesn't jump between frames).
     /// Costs a small render; call every few frames, not every frame.
     static func histogram(of image: CIImage, context: CIContext) -> [Float] {
         let bins = 32
@@ -89,14 +97,15 @@ enum MonitorRender {
             let r = Float(pixels[i * 4]), g = Float(pixels[i * 4 + 1]), b = Float(pixels[i * 4 + 2])
             out[i] = (r + g + b) / (3 * 255)
         }
-        let peak = max(out.max() ?? 1, 0.001)
-        return out.map { $0 / peak }
+        return out
     }
 }
 
 /// CoreMotion wrapper for the horizon level indicator.
 final class MotionLevel: ObservableObject {
     @Published var rollDegrees: Double = 0
+    /// Phone lying flat (screen up or down): roll is meaningless then.
+    @Published var isFlat = false
     private let manager = CMMotionManager()
 
     func start() {
@@ -106,6 +115,7 @@ final class MotionLevel: ObservableObject {
             guard let motion else { return }
             // Gravity vector → roll relative to the current interface orientation.
             let g = motion.gravity
+            self?.isFlat = abs(g.z) > 0.9
             self?.rollDegrees = atan2(g.x, g.y) * 180 / .pi + 180
         }
     }

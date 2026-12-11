@@ -24,7 +24,9 @@ enum Format {
     }
     static func iso(_ iso: Float) -> String { "\(Int(iso.rounded()))" }
     static func ev(_ bias: Float) -> String { String(format: "%+.1f", bias) }
-    static func kelvin(_ k: Float) -> String { "\(Int(k.rounded() / 100) * 100)K" }
+    static func kelvin(_ k: Float) -> String { "\(Int((k / 100).rounded()) * 100)K" }
+    /// Manual focus as a percentage of the lens travel (0% near, 100% far).
+    static func focus(_ lensPosition: Float) -> String { "\(Int((lensPosition * 100).rounded()))%" }
     /// Video shutter as an angle, Blackmagic-style: 1/60 at 30fps = 180°.
     static func shutterAngle(_ seconds: Double, fps: Double) -> String {
         "\(Int((seconds * fps * 360).rounded()))°"

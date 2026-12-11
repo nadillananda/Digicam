@@ -26,6 +26,27 @@ final class LookEngine {
                grainOffset: CGPoint = .zero) -> CIImage {
         var image = input
 
+        // 0. Low-light help, before anything else: clean the high-ISO noise
+        // (so the film grain added later lands on a clean base instead of
+        // stacking on sensor noise), then brighten and open the shadows.
+        if look.noiseReduction > 0 {
+            image = image.applyingFilter("CINoiseReduction", parameters: [
+                "inputNoiseLevel": look.noiseReduction,
+                "inputSharpness": 0.4,
+            ])
+        }
+        if look.exposureBoost > 0 {
+            image = image.applyingFilter("CIExposureAdjust", parameters: [
+                kCIInputEVKey: look.exposureBoost,
+            ])
+        }
+        if look.shadowLift > 0 {
+            image = image.applyingFilter("CIHighlightShadowAdjust", parameters: [
+                "inputShadowAmount": look.shadowLift,
+                "inputHighlightAmount": 1.0,
+            ])
+        }
+
         // 1. White-balance shift (output rendering, not sensor WB)
         if look.temperature != 6500 || look.tint != 0 {
             image = image.applyingFilter("CITemperatureAndTint", parameters: [

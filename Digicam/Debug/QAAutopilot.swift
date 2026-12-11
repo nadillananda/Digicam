@@ -3,6 +3,7 @@ import SwiftUI
 import AVFoundation
 import Photos
 import CoreImage
+import ImageIO
 
 /// Debug-only QA walk-through, started with the `-qaJourney` launch argument.
 /// It drives the camera the way a user would (every look, monitors, a photo,
@@ -73,15 +74,27 @@ final class QAAutopilot {
         log(String(format: "photo: captured=%@ seconds=%.2f preview frame=%dx%d",
                    captured ? "yes" : "no", Date().timeIntervalSince(shutterTime),
                    Int(previewSize.width), Int(previewSize.height)))
+        // Wait for the full render to replace the instant thumbnail.
+        _ = await wait(seconds: 10) { self.camera.lastCaptureJPEG != nil && !self.camera.isCapturing }
         if let jpeg = camera.lastCaptureJPEG {
             try? jpeg.write(to: dir.appendingPathComponent("04-photo.jpg"))
             if let image = CIImage(data: jpeg) {
                 log("photo size=\(Int(image.extent.width))x\(Int(image.extent.height)) bytes=\(jpeg.count)")
-                reproduceEditor(on: jpeg)
             }
+            log("photo metadata: \(Self.describeMetadata(jpeg))")
+            await exerciseEditor(with: jpeg)
         }
         await pause(3)
         log("photosAdd after capture=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
+
+        // Looks drawer thumbnails: every look on the current scene.
+        let thumbStart = Date()
+        let thumbnails = await camera.lookThumbnails()
+        log(String(format: "look thumbnails: %d of %d in %.2f s", thumbnails.count, Look.all.count,
+                   Date().timeIntervalSince(thumbStart)))
+        if let nite = thumbnails["nite"]?.jpegData(compressionQuality: 0.8) {
+            try? nite.write(to: dir.appendingPathComponent("04b-thumbnail-NITE.jpg"))
+        }
 
         // Video.
         camera.setVideoMode(true)
@@ -131,18 +144,55 @@ final class QAAutopilot {
                                                   atomically: true, encoding: .utf8)
     }
 
-    /// What EditView shows when opened from the thumbnail: CCD03 at 100% over
-    /// the already-processed shot (finding C6), plus the export render time on
-    /// the main thread (finding E1).
-    private func reproduceEditor(on jpeg: Data) {
-        guard let image = CIImage(data: jpeg, options: [.applyOrientationProperty: true]) else { return }
-        let engine = LookEngine()
-        let doubled = engine.apply(Look.all[1], to: image)
-        let start = Date()
-        if let data = context.jpegRepresentation(of: doubled, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!) {
-            try? data.write(to: dir.appendingPathComponent("04-photo-as-editor-shows.jpg"))
+    /// The editor on the shot just taken: it must open on CLEAN (no second
+    /// look), render a preview, apply adjustments, and export a copy that
+    /// keeps the photo's metadata, without blocking the main thread.
+    private func exerciseEditor(with jpeg: Data) async {
+        let session = EditSession(initialJPEG: jpeg)
+        log("editor: opens on \(session.look.name)")
+        session.look = Look.all.first { $0.id == "nite" }!
+        session.adjustments.exposure = 0.5
+        session.adjustments.crop = .square
+        session.stampOn = true
+        await session.refreshPreview()
+        if let preview = session.preview?.jpegData(compressionQuality: 0.8) {
+            try? preview.write(to: dir.appendingPathComponent("04c-editor-preview.jpg"))
         }
-        log(String(format: "editor full-res render on main thread: %.2f s", Date().timeIntervalSince(start)))
+        log("editor: preview \(session.preview.map { "\(Int($0.size.width))x\(Int($0.size.height))" } ?? "missing")")
+
+        // Export, measuring how long the main thread stays responsive.
+        var mainThreadGaps: [Double] = []
+        var last = Date()
+        let start = Date()
+        session.export()
+        while session.isExporting, Date().timeIntervalSince(start) < 30 {
+            try? await Task.sleep(nanoseconds: 20_000_000)
+            mainThreadGaps.append(Date().timeIntervalSince(last))
+            last = Date()
+        }
+        log(String(format: "editor export: %.2f s, longest main-thread stall %.0f ms, result: %@",
+                   Date().timeIntervalSince(start), (mainThreadGaps.max() ?? 0) * 1000,
+                   session.notice?.message ?? "no notice"))
+        if let shared = session.sharedFile, let data = try? Data(contentsOf: shared) {
+            try? data.write(to: dir.appendingPathComponent("04d-editor-export.jpg"))
+            log("editor export metadata: \(Self.describeMetadata(data))")
+        }
+        session.cleanUp()
+    }
+
+    /// Size, orientation, date taken, ISO and exposure from a JPEG's metadata.
+    private static func describeMetadata(_ data: Data) -> String {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any]
+        else { return "unreadable" }
+        let exif = props[kCGImagePropertyExifDictionary as String] as? [String: Any] ?? [:]
+        let iso = (exif[kCGImagePropertyExifISOSpeedRatings as String] as? [Int])?.first
+        let exposure = exif[kCGImagePropertyExifExposureTime as String] as? Double
+        return "\(props[kCGImagePropertyPixelWidth as String] ?? "?")x\(props[kCGImagePropertyPixelHeight as String] ?? "?")"
+            + " orientation=\(props[kCGImagePropertyOrientation as String] ?? "none")"
+            + " taken=\(exif[kCGImagePropertyExifDateTimeOriginal as String] ?? "none")"
+            + " iso=\(iso.map(String.init) ?? "none")"
+            + " exposure=\(exposure.map { String(format: "1/%.0f", 1 / $0) } ?? "none")"
     }
 
     // MARK: Helpers

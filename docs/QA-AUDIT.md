@@ -14,11 +14,11 @@ behind it.
 - **Evidence.** *Code*: found by reading the source. *Device*: seen on the
   iPhone during the automated walk-through (screenshots in the test results).
 
-**Device run status.** The on-device walk-through is built and installs on
-the iPhone, but iOS refused to open the app until the renewed developer
-certificate is trusted on the phone (Settings → General → VPN & Device
-Management → Trust). Findings marked "confirm on device" are runtime
-behavior to measure with `scripts/device-qa.sh` once that is done.
+**Device run.** After the code audit, the app ran on the iPhone XR through a
+debug-only autopilot (`scripts/device-qa.sh`) that drives the real camera and
+records frame rate, GPU time, screenshots, the captured photo and its
+metadata. Section 11 lists what the device run found that code reading
+missed, and the numbers that confirm the fixes.
 
 ## 1. First launch and permissions
 
@@ -38,7 +38,7 @@ behavior to measure with `scripts/device-qa.sh` once that is done.
 |---|---|---|---|
 | V1 | Critical | The preview is not what you get. The 4:3 camera frame is stretched to fill the whole tall screen, so in portrait about 38% of the width is cut off the preview but still lands in the photo. The status bar and bottom panel also cover the top and bottom of the preview. | Code |
 | V2 | High | Video records at the preview's 4:3 size, not 16:9 HD, because the camera stays in photo mode. | Code |
-| V3 | High | Every camera frame gets the full look recipe at full frame size, including wide blurs. On the XR the preview frame rate may drop well below 30 frames per second with heavy looks. | Code (confirm on device) |
+| V3 | High | Every camera frame gets the full look recipe at full frame size, including wide blurs. On the XR, 1080p video with heavy looks dropped to 26–29 fps. | Device |
 | V4 | Medium | Film grain is a fixed pattern, so in the live preview and in videos it does not move between frames. It looks like dirt on the lens, not grain. | Code |
 | V5 | Medium | The date stamp shows on the preview in video mode, but it is never burned into videos. | Code |
 | V6 | Medium | The preview date stamp sits at the corner of the screen, but the saved stamp sits at the corner of the full 4:3 photo. Because of V1 they are in different places. | Code |
@@ -63,7 +63,7 @@ behavior to measure with `scripts/device-qa.sh` once that is done.
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| C1 | High | There is no "saved" confirmation. The thumbnail only updates after the full 12-megapixel render finishes, which can take seconds. Meanwhile the shutter silently ignores presses. | Code (confirm on device) |
+| C1 | High | There is no "saved" confirmation. The thumbnail only updates after the full 12-megapixel render finishes, about 1.2 s on the XR. Meanwhile the shutter silently ignores presses. | Device |
 | C2 | Medium | The look, intensity and date stamp are read when processing finishes, not when the shutter is pressed. Changing the look right after shooting changes the photo you just took. | Code |
 | C3 | High | Saved photos have no camera metadata: no date taken, ISO, shutter speed, lens, or location. | Code |
 | C4 | Medium | If the shutter is pressed when no camera is connected (for example, the front camera failed to start), AVFoundation throws an exception and the app crashes. | Code |
@@ -93,7 +93,7 @@ behavior to measure with `scripts/device-qa.sh` once that is done.
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| M1 | High | Opening a dial shows the last manual value (ISO 100, 1/60, 5600K, focus 0.50), not the live value on the chip. The first drag makes the exposure, color or focus jump. Blackmagic Camera starts from the current value. | Code (confirm on device) |
+| M1 | High | Opening a dial shows the last manual value (ISO 100, 1/60, 5600K, focus 0.50), not the live value on the chip. On the phone the camera was at ISO 2304 while the dial opened at ISO 100, a 4.5-stop jump. | Device |
 | M2 | Medium | The EV dial does nothing while ISO or shutter is manual, but it still looks active. | Code |
 | M3 | Low | EV has no reset button. You have to drag back to exactly 0. | Code |
 | M4 | Low | In auto white balance the chip says AUTO instead of showing the current Kelvin value. | Code |
@@ -144,11 +144,38 @@ behavior to measure with `scripts/device-qa.sh` once that is done.
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
 | S1 | High | Camera interruptions are not handled: a phone call, Siri, another app taking the camera, or a media-services reset. The preview freezes with no message and does not recover. | Code |
-| S2 | Medium | Background queues wait synchronously on the main thread in two places. If the main thread is busy (see E1), capture stalls; in the worst case the app deadlocks. | Code |
+| S2 | Critical | Background queues wait synchronously on the main thread. AVFoundation delivered the photo on the main thread, so the photo handler waited on itself: the build before this audit crashed on every shutter press. | Device (crash report) |
 | S3 | Medium | Device heat is never checked. Long sessions with heavy looks can overheat the phone, and the app never lowers its workload. | Code |
 | S4 | Medium | The signing team is not saved in the project file. Every regeneration of the Xcode project drops it, and you have to set it again by hand before running on your phone. | Code |
 | S5 | Low | The battery percentage is read once and does not update. | Code |
 | S6 | Low | Only screen-level smoke tests exist. There are no unit tests for the look math or the formatting. | Code |
+
+## 11. Found on the device
+
+These came from running the app on the iPhone, not from reading the code.
+
+| ID | Sev | Finding | Evidence | Status |
+|---|---|---|---|---|
+| D1 | High | The full-resolution photo render ran on the main thread (AVFoundation delivers the photo there), freezing the screen for about a second after every shot. | Crash report stack | Fixed: own processing queue |
+| D2 | High | The preview rotated one turn late: landscape showed portrait frames, and portrait then showed landscape frames. | Frame sizes logged after each rotation | Fixed: waits for the scene orientation to match the layout |
+| D3 | High | Heavy looks dropped 1080p video to 26 fps (VHS) and 27–29 fps (N400, NITE, CCD03). Each frame waited for setup plus GPU time, one after the other. | Frame rate and GPU time per look | Fixed: half-resolution glow and pipelined rendering; every look holds 30 fps |
+| D4 | High | Auto-Lock ends the session after a minute without touches, which stops a tripod shot, a long recording or a video export. | Runs stopped about 60 s in | Fixed: screen stays awake while the camera runs and during export |
+| D5 | Medium | The status bar wrapped onto two lines while recording ("DIGIC / AM", "00:00 / :04"). | Screenshot | Fixed |
+| D6 | Medium | In landscape the parameter chips covered the date stamp and histogram, and the status bar covered the top of the picture. | Screenshot | Fixed: controls in side bars, picture fully visible |
+| D7 | Low | The histogram sat half outside the picture. | Screenshot | Fixed |
+| D8 | Info | In very dark scenes iOS chooses a 1/4 s exposure for the still and processes it, as the system Camera does. The preview's exposure limits don't apply to it. | Photo EXIF | Not a Digicam bug; left to iOS |
+
+### Measurements after the fixes (iPhone XR)
+
+| What | Result |
+|---|---|
+| 1080p video, every look | 29.6–30.2 fps; the camera queue is blocked 9–10 ms per frame (was 26–36 ms) |
+| Photo thumbnail after the shutter | 0.21 s; full render about 1.0 s, off the main thread |
+| Dial start values | Equal to the live values (ISO, shutter, white balance, focus) |
+| Rotation | Frames match the screen in both directions |
+| Captured photo | 3024×4032 with date taken, ISO and exposure |
+| Editor export | 0.4 s, longest main-thread stall 23 ms, metadata and crop kept |
+| Look thumbnails | 8 of 8 in 0.46 s |
 
 ## Implementation plan
 
@@ -257,3 +284,4 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 | 3. Controls and looks | Done; full Debug and Release device builds pass | M1–M7, F3, V7–V10, L1, L2, L4, L5, R9 (M8 needs a device check) |
 | 4. Edit mode | Done; full Debug and Release device builds pass | E1–E14 |
 | 5. Polish and safety net | Done; app and unit-test bundle build for the device | C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6 |
+| Device fixes | Done; verified on the iPhone XR with `scripts/device-qa.sh` | D1–D7 (D8 is iOS behavior) |

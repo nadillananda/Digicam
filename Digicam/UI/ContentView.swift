@@ -418,6 +418,8 @@ struct ContentView: View {
             }
         }
         .buttonStyle(.plain)
+        .disabled(camera.isRecording)
+        .opacity(camera.isRecording ? 0.4 : 1)
         .accessibilityLabel("Edit")
         .accessibilityHint(camera.lastCapture == nil ? "Opens the editor" : "Opens your last shot in the editor")
     }

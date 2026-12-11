@@ -43,9 +43,10 @@ enum PhotoSaver {
         }
     }
 
-    /// Saves the video file, then deletes it from temporary storage.
-    static func saveVideo(at url: URL) async -> Outcome {
-        defer { try? FileManager.default.removeItem(at: url) }
+    /// Saves the video file. By default the file is then deleted from
+    /// temporary storage; the editor keeps it for sharing.
+    static func saveVideo(at url: URL, removeAfterwards: Bool = true) async -> Outcome {
+        defer { if removeAfterwards { try? FileManager.default.removeItem(at: url) } }
         guard await requestAccess() else { return .denied }
         do {
             try await PHPhotoLibrary.shared().performChanges {

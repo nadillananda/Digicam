@@ -64,7 +64,7 @@ final class SmokeTests: XCTestCase {
         let closedByTap = !app.staticTexts["LOOKS"].waitForExistence(timeout: 1)
         shot("03-after-outside-tap")
         if !closedByTap {
-            app.buttons["xmark"].firstMatch.tap()
+            app.buttons["Close looks"].firstMatch.tap()
         }
         XCTAssertTrue(closedByTap, "tap outside the drawer did not close it")
     }
@@ -97,11 +97,12 @@ final class SmokeTests: XCTestCase {
 
     func testEditModeOpens() throws {
         app.staticTexts["EDIT"].firstMatch.tap()
-        // Import prompt with the dashed IMPORT button.
-        XCTAssertTrue(app.staticTexts["IMPORT"].waitForExistence(timeout: 4))
-        
+        // Library grid with the instructions above it.
+        let intro = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pick a photo or video'")).firstMatch
+        XCTAssertTrue(intro.waitForExistence(timeout: 4))
+        shot("10-edit-library")
         // Back out.
-        app.buttons["chevron.left"].firstMatch.tap()
+        app.buttons["Close edit mode"].tap()
         XCTAssertTrue(app.staticTexts["DIGICAM"].waitForExistence(timeout: 4))
     }
 
@@ -138,42 +139,45 @@ final class SmokeTests: XCTestCase {
         return px[0] > 180 && px[1] > 110 && px[1] < 220 && px[2] < 90
     }
 
-    /// Edit mode: import a library photo, switch look, drag intensity, export.
+    /// Edit mode: pick a library photo, switch look, adjust, crop, compare, export.
     func testEditImportAndExport() throws {
         app.staticTexts["EDIT"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["IMPORT"].waitForExistence(timeout: 4))
-        app.staticTexts["IMPORT"].tap()
-
-        // System Photos picker: pick the first thumbnail.
-        let picker = app.images.matching(NSPredicate(format: "label CONTAINS 'Photo'")).firstMatch
-        let anyImage = picker.waitForExistence(timeout: 8) ? picker : app.images.firstMatch
-        XCTAssertTrue(anyImage.waitForExistence(timeout: 8), "photos picker showed no images")
+        // The library grid is the system picker shown inline: pick the first image.
+        let anyImage = app.images.firstMatch
+        XCTAssertTrue(anyImage.waitForExistence(timeout: 10), "library grid showed no images")
         // Picker cells report as not hittable from outside the remote view;
         // tapping by coordinate works.
         anyImage.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         if !app.buttons["EXPORT"].waitForExistence(timeout: 10) {
-            // The remote picker sometimes needs a second tap once settled.
             app.images.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
-        XCTAssertTrue(app.buttons["EXPORT"].waitForExistence(timeout: 15), "editor did not open after import")
+        XCTAssertTrue(app.buttons["EXPORT"].waitForExistence(timeout: 15), "editor did not open after picking")
         sleep(2) // first render
         shot("11-edit-loaded")
         app.buttons["LOW LIGHT"].tap()
         let vhs = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'VHS'")).firstMatch
         XCTAssertTrue(vhs.waitForExistence(timeout: 2))
         vhs.tap()
+        app.buttons["ADJUST"].tap()
+        app.buttons["WARM"].tap()
+        app.buttons["CROP"].tap()
+        app.buttons["1:1"].tap()
+        app.buttons["COMPARE"].tap()
         sleep(1)
-        shot("12-edit-vhs")
+        shot("12-edit-vhs-square-compare")
+        app.buttons["DONE"].tap()
         app.buttons["EXPORT"].tap()
         // First export asks for add-only Photos access via a system alert.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let allow = springboard.buttons["Allow"]
         if allow.waitForExistence(timeout: 5) { allow.tap() }
-        let saved = app.staticTexts["Saved a copy to Photos"].waitForExistence(timeout: 30)
+        let notice = app.descendants(matching: .any)["notice"]
+        XCTAssertTrue(notice.waitForExistence(timeout: 30), "export showed no result")
         shot("13-edit-exported")
-        let failure = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Export failed' OR label BEGINSWITH 'Photos access'")).firstMatch
-        XCTAssertTrue(saved, "export did not report success: \(failure.exists ? failure.label : "no message")")
-        app.buttons["chevron.left"].firstMatch.tap()
+        XCTAssertTrue(notice.label.contains("Saved a copy"), "export did not report success: \(notice.label)")
+        XCTAssertTrue(app.buttons["Share"].exists, "no Share button after export")
+        app.buttons["Back to library"].tap()
+        app.buttons["Close edit mode"].tap()
     }
 
     func testLandscapeLayout() throws {
@@ -186,7 +190,7 @@ final class SmokeTests: XCTestCase {
         app.buttons["FX"].tap()
         XCTAssertTrue(app.staticTexts["LOOKS"].waitForExistence(timeout: 3))
         
-        app.buttons["xmark"].firstMatch.tap()
+        app.buttons["Close looks"].firstMatch.tap()
         XCUIDevice.shared.orientation = .portrait
     }
 }

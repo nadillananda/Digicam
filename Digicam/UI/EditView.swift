@@ -1,324 +1,454 @@
 import SwiftUI
 import PhotosUI
-import AVFoundation
-import Photos
+import AVKit
 
-/// Edit mode (the Chromagraph / Dazz synthesis): import a photo or video from
-/// the system gallery, apply the same look recipes the camera uses, compare
-/// before/after, and export a copy. The original is never touched.
+/// Edit mode (the Chromagraph / Dazz synthesis): pick a photo or video from
+/// the library grid, apply the same look recipes the camera uses plus basic
+/// adjustments and crop, compare before/after, and export a copy. The
+/// original is never touched.
 struct EditView: View {
     @Environment(\.dismiss) private var dismiss
-
+    @StateObject private var session: EditSession
     @State private var pickerItem: PhotosPickerItem?
-    @State private var sourceImage: CIImage?        // photo path
-    @State private var sourceVideoURL: URL?         // video path
-    @State private var videoPosterImage: CIImage?   // first frame, for preview
-    @State private var sourceToken = 0              // bumps per import, keys the render
-    @State private var preview: UIImage?            // cached render for the canvas
+    @State private var showPicker = false
+    @State private var tab: Tab = .looks
+    @State private var comparing = false
+    @State private var split: CGFloat = 0.5
+    @State private var adjustment: AdjustmentKind = .exposure
 
-    /// Opening from the camera's EDIT thumb starts on the last shot. That
-    /// shot already has its look baked in, so the editor starts on CLEAN
-    /// instead of stacking a second look on top.
+    enum Tab: String, CaseIterable { case looks = "LOOKS", adjust = "ADJUST", crop = "CROP" }
+
     init(initialJPEG: Data? = nil) {
-        if let data = initialJPEG,
-           let image = CIImage(data: data, options: [.applyOrientationProperty: true]) {
-            _sourceImage = State(initialValue: image)
-            _look = State(initialValue: Look.all[0])
-        }
+        _session = StateObject(wrappedValue: EditSession(initialJPEG: initialJPEG))
     }
-
-    @State private var look: Look = Look.all[1]
-    @State private var intensity: CGFloat = 1.0
-    @State private var category: LookCategory = .daylight
-    @State private var stampOn = false
-    @State private var showOriginal = false         // press-and-hold compare
-    @State private var isExporting = false
-    @State private var exportMessage: String?
-
-    private let engine = LookEngine()
-    private let context = CIContext(options: [.cacheIntermediates: false])
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            VStack(spacing: 0) {
-                topBar
-                if sourceImage == nil && sourceVideoURL == nil {
-                    importPrompt
-                } else {
-                    canvas
-                    controls
+        GeometryReader { geo in
+            let landscape = geo.size.width > geo.size.height
+            ZStack {
+                Color.black.ignoresSafeArea()
+                VStack(spacing: 0) {
+                    topBar
+                    if session.hasSource {
+                        if landscape {
+                            HStack(spacing: 0) {
+                                canvas
+                                controls.frame(width: min(360, geo.size.width * 0.42))
+                            }
+                        } else {
+                            canvas
+                            controls
+                        }
+                    } else {
+                        library
+                    }
+                }
+                if session.isExporting { exportingOverlay }
+                if session.isLoading { loadingOverlay }
+            }
+            .overlay(alignment: .top) {
+                if let notice = session.notice {
+                    NoticeView(notice: notice)
+                        .padding(.top, 52)
+                        .padding(.horizontal, 16)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .id(notice.id)
                 }
             }
-            if isExporting {
-                exportingOverlay
-            }
+            .animation(.snappy(duration: 0.2), value: session.notice)
         }
         .statusBarHidden()
+        .photosPicker(isPresented: $showPicker, selection: $pickerItem,
+                      matching: .any(of: [.images, .videos]))
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
-            Task { await load(item) }
+            comparing = false
+            Task { await session.load(item) }
+            pickerItem = nil
         }
-        // Render off the main thread whenever an input changes, instead of
-        // re-rendering a 1600px image inside every body evaluation.
-        .task(id: renderKey) {
-            let source = sourceImage ?? videoPosterImage
-            let request = (source, look.scaled(by: intensity), showOriginal,
-                           (stampOn && sourceVideoURL == nil) ? LookEngine.dateStampString() : nil)
-            let engine = engine, context = context
-            preview = await Task.detached(priority: .userInitiated) {
-                Self.render(request.0, look: request.1, original: request.2,
-                            stamp: request.3, engine: engine, context: context)
-            }.value
+        .task(id: session.renderKey) {
+            // Coalesce rapid dial changes, then render off the main thread.
+            try? await Task.sleep(nanoseconds: 40_000_000)
+            guard !Task.isCancelled else { return }
+            await session.refreshPreview()
         }
+        .onDisappear { session.cleanUp() }
     }
 
-    private var renderKey: String {
-        "\(sourceToken)|\(look.id)|\(intensity)|\(showOriginal)|\(stampOn)|\(sourceVideoURL != nil)"
-    }
+    // MARK: Library
 
-    // MARK: Import
-
-    private var importPrompt: some View {
-        VStack {
-            Spacer()
+    /// The library grid (the system picker, inline: no Photos permission
+    /// needed, and it only hands over what the user picks).
+    private var library: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Pick a photo or video. Looks apply to a copy; your original stays as it is.")
+                .font(Theme.label(11))
+                .foregroundStyle(Theme.textDim)
+                .padding(.horizontal, 16)
+                .padding(.top, 10)
             PhotosPicker(selection: $pickerItem, matching: .any(of: [.images, .videos])) {
-                VStack(spacing: 12) {
-                    Image(systemName: "plus")
-                        .font(.system(size: 26, weight: .semibold))
-                        .foregroundStyle(Theme.amber)
-                    Text("IMPORT")
-                        .font(Theme.label(11)).foregroundStyle(Theme.amber).kerning(1.5)
-                    Text("Pick a photo or video from your gallery.\nLooks apply non-destructively; export saves a copy.")
-                        .font(Theme.label(9)).foregroundStyle(Theme.textDim)
-                        .multilineTextAlignment(.center)
-                }
-                .frame(width: 240, height: 170)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(Theme.chip.opacity(0.5))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14)
-                        .stroke(Theme.amber.opacity(0.9), style: StrokeStyle(lineWidth: 1, dash: [6, 5]))
-                )
+                Text("Choose")
             }
-            Spacer()
+            .photosPickerStyle(.inline)
+            .photosPickerDisabledCapabilities([.selectionActions, .stagingArea])
+            .photosPickerAccessoryVisibility(.hidden, edges: .bottom)
+            .accessibilityIdentifier("libraryPicker")
         }
     }
 
-    private func load(_ item: PhotosPickerItem) async {
-        sourceImage = nil; sourceVideoURL = nil; videoPosterImage = nil
-        exportMessage = nil
-        sourceToken += 1
-        if let movie = try? await item.loadTransferable(type: EditMovie.self) {
-            sourceVideoURL = movie.url
-            videoPosterImage = await Self.firstFrame(of: movie.url)
-            return
-        }
-        if let data = try? await item.loadTransferable(type: Data.self),
-           let image = CIImage(data: data, options: [.applyOrientationProperty: true]) {
-            sourceImage = image
-        }
-    }
+    // MARK: Canvas
 
-    static func firstFrame(of url: URL) async -> CIImage? {
-        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
-        generator.appliesPreferredTrackTransform = true
-        guard let cg = try? await generator.image(at: .zero).image else { return nil }
-        return CIImage(cgImage: cg)
-    }
-
-    // MARK: Preview canvas
-
-    /// Downscaled for interactive speed; export renders full-res.
-    private static func render(_ base: CIImage?, look: Look, original: Bool,
-                               stamp: String?, engine: LookEngine, context: CIContext) -> UIImage? {
-        guard let base else { return nil }
-        let maxDim = max(base.extent.width, base.extent.height)
-        let scale = min(1, 1600 / maxDim)
-        let small = base.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-        let out = original ? small : engine.apply(look, to: small, dateStamp: stamp)
-        guard let cg = context.createCGImage(out, from: out.extent) else { return nil }
-        return UIImage(cgImage: cg)
-    }
-
-    private var canvas: some View {
+    @ViewBuilder private var canvas: some View {
         ZStack(alignment: .topLeading) {
-            if let preview {
-                Image(uiImage: preview)
-                    .resizable().scaledToFit()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if let player = session.player {
+                VideoPlayer(player: player)
+                    .accessibilityIdentifier("videoPreview")
+            } else if let preview = session.preview {
+                CompareCanvas(processed: preview,
+                              original: comparing ? session.originalPreview : nil,
+                              split: $split)
             } else {
                 ProgressView().tint(Theme.amber)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             HStack(spacing: 8) {
-                Text(showOriginal ? "BEFORE" : look.name)
-                    .font(Theme.label(8))
-                    .foregroundStyle(showOriginal ? .white : Theme.amber)
+                Text(session.look.name)
+                    .font(Theme.label(10))
+                    .foregroundStyle(Theme.amber)
                     .kerning(1)
-                if sourceVideoURL != nil {
-                    Text("VIDEO")
-                        .font(Theme.label(8)).foregroundStyle(Theme.textDim)
+                if session.isVideo {
+                    Text("VIDEO").font(Theme.label(10)).foregroundStyle(Theme.textDim)
+                }
+                Spacer()
+                if !session.isVideo, session.preview != nil {
+                    Button(comparing ? "DONE" : "COMPARE") {
+                        withAnimation(.snappy(duration: 0.2)) { comparing.toggle() }
+                    }
+                    .font(Theme.label(10))
+                    .foregroundStyle(comparing ? .black : Theme.amber)
+                    .padding(.horizontal, 10).padding(.vertical, 6)
+                    .background(Capsule().fill(comparing ? Theme.amber : .black.opacity(0.6)))
+                    .frame(minHeight: 44)
+                    .accessibilityHint("Shows the original beside the edited picture")
                 }
             }
-            .padding(10)
+            .padding(.horizontal, 12)
         }
-        .contentShape(Rectangle())
-        .onLongPressGesture(minimumDuration: .infinity, pressing: { pressing in
-            showOriginal = pressing
-        }, perform: {})
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
     }
 
     // MARK: Controls
 
     private var controls: some View {
-        VStack(spacing: 14) {
-            // Category segmented control
-            HStack(spacing: 0) {
-                ForEach(LookCategory.allCases, id: \.self) { cat in
-                    Button(cat.rawValue) { category = cat }
-                        .font(Theme.label(9))
-                        .foregroundStyle(category == cat ? .black : Theme.textDim)
-                        .padding(.horizontal, 16).padding(.vertical, 6)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6)
-                                .fill(category == cat ? Theme.amber : .clear)
-                        )
-                }
+        VStack(spacing: 12) {
+            segmented(Tab.allCases.map(\.rawValue), selected: tab.rawValue) { tab = Tab(rawValue: $0)! }
+            switch tab {
+            case .looks: looksPanel
+            case .adjust: adjustPanel
+            case .crop: cropPanel
             }
-            .padding(3)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 12)
+        .frame(maxHeight: 250)
+        .background(Theme.surface)
+    }
 
+    private var looksPanel: some View {
+        VStack(spacing: 12) {
+            segmented(LookCategory.allCases.map(\.rawValue), selected: session.category.rawValue) {
+                session.category = LookCategory(rawValue: $0)!
+            }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    ForEach(Look.all.filter { $0.category == category }) { candidate in
-                        LookChipButton(look: candidate, selected: look == candidate) {
-                            look = candidate
+                    ForEach(Look.all.filter { $0.category == session.category }) { candidate in
+                        LookChipButton(look: candidate, selected: session.look == candidate) {
+                            session.look = candidate
                         }
                     }
                 }
                 .padding(.horizontal, 16)
             }
-
-            if look.id != "off" {
-                DetentDial(
-                    values: stride(from: CGFloat(0.2), through: 1.0, by: 0.05).map { $0 },
-                    selection: $intensity,
-                    format: { "\(Int(($0 * 100).rounded()))%" }
-                )
-                .padding(.horizontal, 16)
-            }
-
-            if sourceVideoURL == nil {
-                HStack {
-                    Text("DATE STAMP")
-                        .font(Theme.label(9)).foregroundStyle(Theme.textDim).kerning(1.5)
-                    Spacer()
-                    Toggle("", isOn: $stampOn).labelsHidden().tint(Theme.amber)
+            if session.look.id != "off" {
+                labeled("INTENSITY") {
+                    DetentDial(values: stride(from: CGFloat(0.2), through: 1.0, by: 0.05).map { $0 },
+                               selection: $session.intensity,
+                               format: { "\(Int(($0 * 100).rounded()))%" })
                 }
-                .padding(.horizontal, 16)
             }
-
-            if let message = exportMessage {
-                Text(message)
-                    .font(Theme.label(9)).foregroundStyle(Theme.amber)
+            if !session.isVideo {
+                Toggle(isOn: $session.stampOn) {
+                    Text("DATE STAMP")
+                        .font(Theme.label(10)).foregroundStyle(Theme.textDim).kerning(1.5)
+                }
+                .tint(Theme.amber)
+                .padding(.horizontal, 16)
             }
         }
-        .padding(.vertical, 14)
-        .background(Theme.surface)
+    }
+
+    enum AdjustmentKind: String, CaseIterable {
+        case exposure = "EXP", contrast = "CON", saturation = "SAT", warmth = "WARM", grain = "GRAIN"
+    }
+
+    private var adjustPanel: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 6) {
+                ForEach(AdjustmentKind.allCases, id: \.self) { kind in
+                    Button(kind.rawValue) { adjustment = kind }
+                        .font(Theme.label(10))
+                        .foregroundStyle(adjustment == kind ? .black : (isAdjusted(kind) ? Theme.amber : .white))
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                        .background(RoundedRectangle(cornerRadius: 8)
+                            .fill(adjustment == kind ? Theme.amber : Theme.chip))
+                }
+            }
+            .padding(.horizontal, 16)
+            HStack(spacing: 10) {
+                adjustmentDial
+                Button("RESET") { resetAdjustment() }
+                    .font(Theme.label(10))
+                    .foregroundStyle(isAdjusted(adjustment) ? Theme.amber : Theme.textDim)
+                    .padding(.horizontal, 10)
+                    .frame(minHeight: 44)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    @ViewBuilder private var adjustmentDial: some View {
+        switch adjustment {
+        case .exposure:
+            DetentDial(values: stride(from: CGFloat(-2), through: 2, by: 0.1).map { $0 },
+                       selection: $session.adjustments.exposure,
+                       format: { String(format: "%+.1f EV", $0) })
+        case .contrast:
+            DetentDial(values: stride(from: CGFloat(0.5), through: 1.5, by: 0.05).map { $0 },
+                       selection: $session.adjustments.contrast,
+                       format: { String(format: "%+d", Int((($0 - 1) * 100).rounded())) })
+        case .saturation:
+            DetentDial(values: stride(from: CGFloat(0), through: 2, by: 0.05).map { $0 },
+                       selection: $session.adjustments.saturation,
+                       format: { String(format: "%+d", Int((($0 - 1) * 100).rounded())) })
+        case .warmth:
+            DetentDial(values: stride(from: CGFloat(-1), through: 1, by: 0.05).map { $0 },
+                       selection: $session.adjustments.warmth,
+                       format: { String(format: "%+d", Int(($0 * 100).rounded())) },
+                       endLabels: ("COOL", "WARM"))
+        case .grain:
+            DetentDial(values: stride(from: CGFloat(0), through: 1, by: 0.05).map { $0 },
+                       selection: $session.adjustments.grain,
+                       format: { "\(Int(($0 * 100).rounded()))" })
+        }
+    }
+
+    private func isAdjusted(_ kind: AdjustmentKind) -> Bool {
+        let a = session.adjustments, neutral = Adjustments()
+        switch kind {
+        case .exposure: return a.exposure != neutral.exposure
+        case .contrast: return a.contrast != neutral.contrast
+        case .saturation: return a.saturation != neutral.saturation
+        case .warmth: return a.warmth != neutral.warmth
+        case .grain: return a.grain != neutral.grain
+        }
+    }
+
+    private func resetAdjustment() {
+        let neutral = Adjustments()
+        switch adjustment {
+        case .exposure: session.adjustments.exposure = neutral.exposure
+        case .contrast: session.adjustments.contrast = neutral.contrast
+        case .saturation: session.adjustments.saturation = neutral.saturation
+        case .warmth: session.adjustments.warmth = neutral.warmth
+        case .grain: session.adjustments.grain = neutral.grain
+        }
+    }
+
+    private var cropPanel: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(CropAspect.allCases) { aspect in
+                    let selected = session.adjustments.crop == aspect
+                    Button(aspect.rawValue) { session.adjustments.crop = aspect }
+                        .font(Theme.label(11))
+                        .foregroundStyle(selected ? .black : .white)
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 40)
+                        .background(Capsule().fill(selected ? Theme.amber : Theme.chip))
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    // MARK: Pieces
+
+    private func segmented(_ options: [String], selected: String, select: @escaping (String) -> Void) -> some View {
+        HStack(spacing: 0) {
+            ForEach(options, id: \.self) { option in
+                Button(option) { select(option) }
+                    .font(Theme.label(10))
+                    .foregroundStyle(option == selected ? .black : Theme.textDim)
+                    .padding(.horizontal, 14).padding(.vertical, 7)
+                    .background(RoundedRectangle(cornerRadius: 6)
+                        .fill(option == selected ? Theme.amber : .clear))
+                    .accessibilityAddTraits(option == selected ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Theme.chip))
+    }
+
+    private func labeled<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(Theme.label(9)).foregroundStyle(Theme.textDim).kerning(1.5)
+            content()
+        }
+        .padding(.horizontal, 16)
     }
 
     private var topBar: some View {
-        HStack {
-            Button { dismiss() } label: {
+        HStack(spacing: 14) {
+            Button {
+                // From an open picture, back goes to the library; from the
+                // library, back closes edit mode.
+                if session.hasSource { session.clearSource() } else { dismiss() }
+            } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
             }
+            .accessibilityLabel(session.hasSource ? "Back to library" : "Close edit mode")
             Spacer()
             Text("EDIT")
                 .font(Theme.label(12)).foregroundStyle(Theme.amber).kerning(2)
             Spacer()
-            if sourceImage != nil || sourceVideoURL != nil {
-                PhotosPicker(selection: $pickerItem, matching: .any(of: [.images, .videos])) {
+            if session.hasSource {
+                Button { showPicker = true } label: {
                     Image(systemName: "plus.rectangle.on.rectangle")
                         .font(.system(size: 14))
                         .foregroundStyle(Theme.textDim)
+                        .frame(width: 36, height: 44)
                 }
-                Button("EXPORT") { Task { await exportCurrent() } }
-                    .font(Theme.label(10))
+                .accessibilityLabel("Pick another photo or video")
+                if let shared = session.sharedFile {
+                    ShareLink(item: shared) {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 15))
+                            .foregroundStyle(Theme.amber)
+                            .frame(width: 36, height: 44)
+                    }
+                    .accessibilityLabel("Share")
+                }
+                Button("EXPORT") { session.export() }
+                    .font(Theme.label(11))
                     .foregroundStyle(Theme.amber)
-                    .padding(.leading, 14)
-                    .disabled(isExporting)
+                    .frame(minHeight: 44)
+                    .disabled(session.isExporting)
+            } else {
+                Color.clear.frame(width: 44, height: 44)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 10)
         .background(Theme.surface)
     }
 
     private var exportingOverlay: some View {
-        VStack(spacing: 10) {
-            ProgressView().tint(Theme.amber)
-            Text("EXPORTING")
-                .font(Theme.label(9)).foregroundStyle(Theme.textDim).kerning(1.5)
+        VStack(spacing: 12) {
+            if let progress = session.exportProgress {
+                ProgressView(value: progress)
+                    .tint(Theme.amber)
+                    .frame(width: 180)
+                Text("EXPORTING \(Int(progress * 100))%")
+                    .font(Theme.label(10)).foregroundStyle(Theme.textDim).kerning(1.5)
+                Button("CANCEL") { session.cancelExport() }
+                    .font(Theme.label(11))
+                    .foregroundStyle(Theme.amber)
+                    .frame(minHeight: 44)
+            } else {
+                ProgressView().tint(Theme.amber)
+                Text("EXPORTING")
+                    .font(Theme.label(10)).foregroundStyle(Theme.textDim).kerning(1.5)
+            }
         }
         .padding(28)
         .background(RoundedRectangle(cornerRadius: 14).fill(Theme.surface))
+        .accessibilityElement(children: .combine)
     }
 
-    // MARK: Export
-
-    private func exportCurrent() async {
-        isExporting = true
-        defer { isExporting = false }
-        exportMessage = nil
-        guard await PhotoSaver.requestAccess() else {
-            exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
-            return
+    private var loadingOverlay: some View {
+        VStack(spacing: 10) {
+            ProgressView().tint(Theme.amber)
+            Text("OPENING")
+                .font(Theme.label(10)).foregroundStyle(Theme.textDim).kerning(1.5)
         }
-        do {
-            let outcome: PhotoSaver.Outcome
-            if let image = sourceImage {
-                let stamp = stampOn ? LookEngine.dateStampString() : nil
-                let rendered = engine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)
-                guard let jpeg = context.jpegRepresentation(
-                    of: rendered,
-                    colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
-                    options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.92]
-                ) else { throw VideoExporter.ExportError.exportFailed("render failed") }
-                outcome = await PhotoSaver.savePhoto(jpeg)
-            } else if let url = sourceVideoURL {
-                let outURL = try await VideoExporter.export(url: url, look: look, intensity: intensity)
-                outcome = await PhotoSaver.saveVideo(at: outURL)
-            } else {
-                return
-            }
-            switch outcome {
-            case .saved: exportMessage = "Saved a copy to Photos"
-            case .denied: exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
-            case .failed(let reason): exportMessage = "Export failed: \(reason)"
-            }
-        } catch {
-            exportMessage = "Export failed: \(error.localizedDescription)"
-        }
+        .padding(24)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.surface))
     }
 }
 
-/// PhotosPicker transferable that lands an imported video as a temp file.
-struct EditMovie: Transferable {
-    let url: URL
+/// The edited picture with an optional before/after divider: drag it to
+/// reveal the original on the left.
+struct CompareCanvas: View {
+    let processed: UIImage
+    /// Present while comparing.
+    let original: UIImage?
+    @Binding var split: CGFloat
 
-    static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(contentType: .movie) { movie in
-            SentTransferredFile(movie.url)
-        } importing: { received in
-            let copy = FileManager.default.temporaryDirectory
-                .appendingPathComponent("digicam-import-\(UUID().uuidString).mov")
-            try FileManager.default.copyItem(at: received.file, to: copy)
-            return EditMovie(url: copy)
+    var body: some View {
+        GeometryReader { geo in
+            let rect = FrameGeometry.fit(aspect: processed.size.width / max(processed.size.height, 1),
+                                         in: geo.size)
+            ZStack(alignment: .topLeading) {
+                Image(uiImage: processed)
+                    .resizable()
+                    .frame(width: rect.width, height: rect.height)
+                if let original {
+                    Image(uiImage: original)
+                        .resizable()
+                        .frame(width: rect.width, height: rect.height)
+                        .mask(alignment: .leading) {
+                            Rectangle().frame(width: rect.width * split)
+                        }
+                    divider(height: rect.height)
+                        .position(x: rect.width * split, y: rect.height / 2)
+                    Text("BEFORE")
+                        .font(Theme.label(9)).foregroundStyle(.white.opacity(0.8))
+                        .padding(8)
+                }
+            }
+            .frame(width: rect.width, height: rect.height)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        guard original != nil else { return }
+                        split = min(max(value.location.x / rect.width, 0), 1)
+                    }
+            )
+            .position(x: rect.midX, y: rect.midY)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(original == nil ? "Edited picture" : "Before and after comparison")
+        .accessibilityValue(original == nil ? "" : "\(Int(split * 100)) percent original")
+        .accessibilityAdjustableAction { direction in
+            guard original != nil else { return }
+            split = min(max(split + (direction == .increment ? 0.1 : -0.1), 0), 1)
+        }
+    }
+
+    private func divider(height: CGFloat) -> some View {
+        ZStack {
+            Rectangle().fill(.white).frame(width: 2, height: height)
+            Circle().fill(.white).frame(width: 28, height: 28)
+            Image(systemName: "arrow.left.and.right")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(.black)
         }
     }
 }

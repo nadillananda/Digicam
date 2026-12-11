@@ -84,12 +84,12 @@ final class DeviceJourneyTests: XCTestCase {
             shot("03-look-\(name)")
             log("look \(name)")
         }
-        app.buttons["xmark"].firstMatch.tap()
+        app.buttons["Close looks"].firstMatch.tap()
 
         // 3. Heaviest look + all monitors: the worst-case preview load.
         app.buttons["FX"].tap()
         app.staticTexts["CHR64"].tap()
-        app.buttons["xmark"].firstMatch.tap()
+        app.buttons["Close looks"].firstMatch.tap()
         for label in ["GRID", "ZBRA", "PEAK", "LVL", "HIST"] where app.buttons[label].exists {
             app.buttons[label].tap()
         }
@@ -157,7 +157,7 @@ final class DeviceJourneyTests: XCTestCase {
         app.buttons["FX"].tap()
         sleep(1)
         shot("13-landscape-drawer")
-        if app.buttons["xmark"].exists { app.buttons["xmark"].firstMatch.tap() }
+        if app.buttons["Close looks"].exists { app.buttons["Close looks"].firstMatch.tap() }
         app.staticTexts["ISO"].tap()
         sleep(1)
         shot("14-landscape-dial")
@@ -173,7 +173,8 @@ final class DeviceJourneyTests: XCTestCase {
             let start = Date()
             app.buttons["EXPORT"].tap()
             acceptSystemAlerts(timeout: 3)
-            let saved = app.staticTexts["Saved a copy to Photos"].waitForExistence(timeout: 30)
+            let notice = app.descendants(matching: .any)["notice"]
+            let saved = notice.waitForExistence(timeout: 30) && notice.label.contains("Saved a copy")
             findings.append(String(format: "edit export: saved=%@ seconds=%.1f",
                                    saved ? "yes" : "no", Date().timeIntervalSince(start)))
             shot("16-edit-exported")
@@ -184,7 +185,8 @@ final class DeviceJourneyTests: XCTestCase {
         sleep(2)
         shot("17-edit-landscape")
         XCUIDevice.shared.orientation = .portrait
-        app.buttons["chevron.left"].firstMatch.tap()
+        app.buttons["Back to library"].tap()
+        app.buttons["Close edit mode"].tap()
     }
 
     // MARK: Element lookup

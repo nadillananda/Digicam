@@ -24,6 +24,20 @@ struct CaptureRequest {
     let look: Look                 // already scaled by intensity
     let dateStamp: String?
     let position: AVCaptureDevice.Position
+    var flash: AVCaptureDevice.FlashMode = .off
+}
+
+/// Flash for photos; in video mode ON means the torch.
+enum FlashSetting: String, CaseIterable {
+    case off = "OFF", on = "ON", auto = "AUTO"
+
+    var captureMode: AVCaptureDevice.FlashMode {
+        switch self {
+        case .off: return .off
+        case .on: return .on
+        case .auto: return .auto
+        }
+    }
 }
 
 /// Session work runs on `sessionQueue`; all @Published state is written on the
@@ -77,6 +91,30 @@ final class CameraManager: NSObject, ObservableObject {
 
     /// True when the phone is hot and the preview has been simplified.
     @Published private(set) var isThermallyLimited = false
+
+    /// Flash (photo) or torch (video), when the current camera has one.
+    @Published var flash = FlashSetting.off {
+        didSet { applyTorch() }
+    }
+    @Published private(set) var isFlashAvailable = false
+
+    /// Cycles OFF → ON → AUTO for photos, OFF → ON for the video torch.
+    func cycleFlash() {
+        switch flash {
+        case .off: flash = .on
+        case .on: flash = isVideoMode ? .off : .auto
+        case .auto: flash = .off
+        }
+    }
+
+    /// The torch follows the flash setting in video mode only.
+    private func applyTorch() {
+        let on = isVideoMode && flash != .off
+        withDevice { device in
+            guard device.hasTorch, device.isTorchModeSupported(on ? .on : .off) else { return }
+            device.torchMode = on ? .on : .off
+        }
+    }
     private var observers: [NSObjectProtocol] = []
 
     // Video recording
@@ -313,7 +351,12 @@ final class CameraManager: NSObject, ObservableObject {
         let maxShutter = min(fmt.maxExposureDuration.seconds, slowest)
         let isoRange = fmt.minISO...fmt.maxISO
         let megapixels = max(1, Int((Double(photoDims.width) * Double(photoDims.height) / 1_000_000).rounded()))
+        let flashAvailable = video ? device.hasTorch : photoOutput.supportedFlashModes.contains(.on)
         onMain {
+            self.isFlashAvailable = flashAvailable
+            if !flashAvailable { self.flash = .off }
+            if video, self.flash == .auto { self.flash = .on }
+            self.applyTorch()
             self.isoRange = isoRange
             self.shutterRange = minShutter...maxShutter
             self.photoMegapixels = megapixels
@@ -718,7 +761,8 @@ final class CameraManager: NSObject, ObservableObject {
         #endif
         let request = CaptureRequest(look: look.scaled(by: lookIntensity),
                                      dateStamp: dateStampEnabled ? LookEngine.dateStampString() : nil,
-                                     position: position)
+                                     position: position,
+                                     flash: isFlashAvailable ? flash.captureMode : .off)
         Task { @MainActor in
             guard await PhotoSaver.requestAccess() else {
                 self.isCapturing = false
@@ -761,6 +805,9 @@ final class CameraManager: NSObject, ObservableObject {
             ? AVCapturePhotoSettings(format: [kCVPixelBufferPixelFormatTypeKey as String: bgra])
             : AVCapturePhotoSettings()
         settings.maxPhotoDimensions = photoOutput.maxPhotoDimensions
+        if photoOutput.supportedFlashModes.contains(request.flash) {
+            settings.flashMode = request.flash
+        }
         pendingCaptures.insert(request, for: settings.uniqueID)
         photoOutput.capturePhoto(with: settings, delegate: self)
     }

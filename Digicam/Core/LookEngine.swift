@@ -168,30 +168,25 @@ final class LookEngine {
         ])
     }
 
-    /// Classic orange 7-segment-style date stamp, bottom-right like a '98 compact.
+    /// Classic amber seven-segment date stamp, bottom-right like a '98
+    /// compact, with a slight LED glow.
     private func bakeDateStamp(_ text: String, over image: CIImage) -> CIImage {
         let extent = image.extent
-        let fontSize = max(extent.width, extent.height) * 0.028
-        guard let textFilter = CIFilter(name: "CITextImageGenerator") else { return image }
-        textFilter.setValue(text, forKey: "inputText")
-        textFilter.setValue("Menlo-Bold", forKey: "inputFontName")
-        textFilter.setValue(fontSize, forKey: "inputFontSize")
-        textFilter.setValue(1.0, forKey: "inputScaleFactor")
-        guard var stamp = textFilter.outputImage else { return image }
+        let longSide = max(extent.width, extent.height)
+        let height = longSide * SevenSegment.heightFraction
+        guard let digits = SevenSegment.image(text, height: height) else { return image }
+        var stamp = CIImage(cgImage: digits)
+        let glow = stamp
+            .clampedToExtent()
+            .applyingFilter("CIGaussianBlur", parameters: [kCIInputRadiusKey: height * 0.18])
+            .cropped(to: stamp.extent.insetBy(dx: -height * 0.5, dy: -height * 0.5))
+        stamp = stamp.composited(over: glow.applyingFilter("CIColorMatrix", parameters: [
+            "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0.7),
+        ]))
 
-        // Tint the white text the classic amber-orange, slight glow.
-        stamp = stamp.applyingFilter("CIColorMatrix", parameters: [
-            "inputRVector": CIVector(x: 1.0, y: 0, z: 0, w: 0),
-            "inputGVector": CIVector(x: 0, y: 0.55, z: 0, w: 0),
-            "inputBVector": CIVector(x: 0, y: 0, z: 0.1, w: 0),
-        ])
-        stamp = stamp.applyingFilter("CIBloom", parameters: [
-            kCIInputIntensityKey: 0.8, kCIInputRadiusKey: fontSize * 0.12,
-        ])
-
-        let margin = fontSize * 1.2
+        let margin = longSide * SevenSegment.marginFraction
         let offset = CGAffineTransform(
-            translationX: extent.maxX - stamp.extent.width - margin,
+            translationX: extent.maxX - CGFloat(digits.width) - margin,
             y: extent.minY + margin)
         return stamp.transformed(by: offset)
             .composited(over: image)

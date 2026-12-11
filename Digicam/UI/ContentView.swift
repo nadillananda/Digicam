@@ -13,8 +13,11 @@ struct ContentView: View {
     @State private var drawerOpen = false
     @AppStorage("gridOn") private var gridOn = false
     @AppStorage("levelOn") private var levelOn = false
-    @State private var showEditor = false
+    @State private var presented: Presented?
     @State private var shutterFlash = false
+    @AppStorage("selfTimer") private var selfTimer = 0   // seconds: 0, 3 or 10
+    @State private var countdown: Int?
+    @State private var countdownTask: Task<Void, Never>?
     @State private var pinchStartZoom: CGFloat = 1
     @State private var freeGigabytes: Int = 0
 
@@ -24,7 +27,7 @@ struct ContentView: View {
             ZStack {
                 Color.black.ignoresSafeArea()
                 if camera.access == .denied {
-                    CameraAccessView(openEditor: { showEditor = true })
+                    CameraAccessView(openEditor: { presented = .editor(nil) })
                 } else if isLandscape {
                     landscapeLayout(size: geo.size)
                 } else {
@@ -32,6 +35,16 @@ struct ContentView: View {
                 }
                 if drawerOpen {
                     drawerOverlay(landscape: isLandscape)
+                }
+                if let countdown {
+                    Text("\(countdown)")
+                        .font(.system(size: 120, weight: .bold, design: .monospaced))
+                        .foregroundStyle(Theme.amber)
+                        .shadow(color: .black.opacity(0.6), radius: 8)
+                        .allowsHitTesting(false)
+                        .accessibilityLabel("Self-timer, \(countdown)")
+                        .id(countdown)
+                        .transition(.scale.combined(with: .opacity))
                 }
                 if shutterFlash {
                     Color.black.ignoresSafeArea().allowsHitTesting(false).transition(.opacity)
@@ -59,6 +72,8 @@ struct ContentView: View {
             .onChange(of: isLandscape) { _, _ in syncInterfaceRotation() }
         }
         .statusBarHidden()
+        // The volume buttons work as a shutter, like the system camera.
+        .background(CaptureButtonsView(action: shutterPressed))
         .task {
             UIDevice.current.isBatteryMonitoringEnabled = true
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()
@@ -94,8 +109,74 @@ struct ContentView: View {
             // lock); the preview must follow the window, not the device.
             syncInterfaceRotation()
         }
-        .fullScreenCover(isPresented: $showEditor) {
-            EditView(initialJPEG: camera.lastCaptureJPEG)
+        .fullScreenCover(item: $presented) { destination in
+            switch destination {
+            case .viewer(let jpeg):
+                LastShotView(jpeg: jpeg, onEdit: { presented = .editor(jpeg) })
+            case .editor(let jpeg):
+                EditView(initialJPEG: jpeg)
+            }
+        }
+    }
+
+    /// What's shown over the camera: the last shot, or the editor.
+    enum Presented: Identifiable {
+        case viewer(Data)
+        case editor(Data?)
+
+        var id: String {
+            switch self {
+            case .viewer: return "viewer"
+            case .editor: return "editor"
+            }
+        }
+    }
+
+    // MARK: Shutter
+
+    /// Shutter button, volume buttons: take a photo, start or stop a
+    /// recording, or run the self-timer first. Pressing during a countdown
+    /// cancels it.
+    private func shutterPressed() {
+        if let task = countdownTask {
+            task.cancel()
+            countdownTask = nil
+            withAnimation { countdown = nil }
+            return
+        }
+        if camera.isRecording {
+            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+            camera.stopRecording()
+            return
+        }
+        guard camera.isSessionRunning, presented == nil else { return }
+        guard selfTimer > 0 else {
+            fire()
+            return
+        }
+        countdownTask = Task { @MainActor in
+            for remaining in stride(from: selfTimer, to: 0, by: -1) {
+                withAnimation(.snappy(duration: 0.2)) { countdown = remaining }
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                if Task.isCancelled { return }
+            }
+            withAnimation { countdown = nil }
+            countdownTask = nil
+            fire()
+        }
+    }
+
+    private func fire() {
+        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+        if camera.isVideoMode {
+            camera.startRecording()
+        } else {
+            camera.capturePhoto()
+            withAnimation(.easeIn(duration: 0.06)) { shutterFlash = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                withAnimation(.easeOut(duration: 0.12)) { shutterFlash = false }
+            }
         }
     }
 
@@ -167,12 +248,10 @@ struct ContentView: View {
             // Same size and margin as the stamp baked into photos. Videos
             // carry no stamp, so neither does the video preview.
             if camera.dateStampEnabled && !camera.isVideoMode {
-                let fontSize = max(rect.width, rect.height) * 0.028
-                Text(LookEngine.dateStampString())
-                    .font(.custom("Menlo-Bold", size: fontSize))
-                    .foregroundStyle(Theme.amber)
-                    .shadow(color: Theme.amber.opacity(0.8), radius: fontSize * 0.2)
-                    .padding(fontSize * 1.2)
+                let longSide = max(rect.width, rect.height)
+                DateStampPreview(text: LookEngine.dateStampString(),
+                                 height: longSide * SevenSegment.heightFraction)
+                    .padding(longSide * SevenSegment.marginFraction)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
             }
         }
@@ -261,6 +340,18 @@ struct ContentView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Recording, \(camera.recordingSeconds) seconds")
             }
+            if camera.isFlashAvailable {
+                statusButton(symbol: camera.flash == .off ? "bolt.slash" : "bolt.fill",
+                             badge: camera.flash == .auto ? "A" : nil,
+                             active: camera.flash != .off,
+                             label: camera.isVideoMode ? "Torch" : "Flash",
+                             value: camera.flash.rawValue) { camera.cycleFlash() }
+            }
+            statusButton(symbol: "timer", badge: selfTimer > 0 ? "\(selfTimer)" : nil,
+                         active: selfTimer > 0, label: "Self-timer",
+                         value: selfTimer > 0 ? "\(selfTimer) seconds" : "Off") {
+                selfTimer = selfTimer == 0 ? 3 : (selfTimer == 3 ? 10 : 0)
+            }
             Spacer()
             Text(camera.isVideoMode ? videoFormatText : "4:3 • \(camera.photoMegapixels)MP")
                 .font(Theme.label(9)).foregroundStyle(Theme.textDim)
@@ -281,6 +372,23 @@ struct ContentView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Theme.surface)
+    }
+
+    /// A small status-bar toggle: an icon, an optional badge (A, 3, 10).
+    private func statusButton(symbol: String, badge: String?, active: Bool, label: String,
+                              value: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 1) {
+                Image(systemName: symbol).font(.system(size: 13, weight: .semibold))
+                if let badge { Text(badge).font(Theme.label(9)) }
+            }
+            .foregroundStyle(active ? Theme.amber : Theme.textDim)
+            .frame(minWidth: 30, minHeight: 30)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityValue(value)
     }
 
     /// The real recorded size, from the frames themselves.
@@ -315,7 +423,7 @@ struct ContentView: View {
             HStack {
                 editEntry
                 Spacer()
-                ShutterButton(camera: camera, shutterFlash: $shutterFlash)
+                ShutterButton(camera: camera, isCounting: countdown != nil, action: shutterPressed)
                 Spacer()
                 flipButton
             }
@@ -342,7 +450,7 @@ struct ContentView: View {
                 Spacer()
                 VStack(spacing: 18) {
                     flipButton
-                    ShutterButton(camera: camera, shutterFlash: $shutterFlash)
+                    ShutterButton(camera: camera, isCounting: countdown != nil, action: shutterPressed)
                     editEntry
                     modeSwitch
                 }
@@ -399,7 +507,13 @@ struct ContentView: View {
     }
 
     private var editEntry: some View {
-        Button { showEditor = true } label: {
+        Button {
+            if let jpeg = camera.lastCaptureJPEG {
+                presented = .viewer(jpeg)
+            } else {
+                presented = .editor(nil)
+            }
+        } label: {
             VStack(spacing: 3) {
                 Group {
                     if let image = camera.lastCapture {
@@ -413,15 +527,15 @@ struct ContentView: View {
                 .frame(width: 44, height: 44)
                 .background(Theme.chip)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
-                Text("EDIT")
-                    .font(Theme.label(7)).foregroundStyle(Theme.textDim)
+                Text(camera.lastCaptureJPEG == nil ? "EDIT" : "VIEW")
+                    .font(Theme.label(9)).foregroundStyle(Theme.textDim)
             }
         }
         .buttonStyle(.plain)
         .disabled(camera.isRecording)
         .opacity(camera.isRecording ? 0.4 : 1)
-        .accessibilityLabel("Edit")
-        .accessibilityHint(camera.lastCapture == nil ? "Opens the editor" : "Opens your last shot in the editor")
+        .accessibilityLabel(camera.lastCaptureJPEG == nil ? "Edit" : "Last shot")
+        .accessibilityHint(camera.lastCaptureJPEG == nil ? "Opens the editor" : "Shows your last shot")
     }
 
     private var flipButton: some View {
@@ -504,30 +618,24 @@ struct CameraAccessView: View {
 }
 
 /// Capture button: white for photo, red for video, red stop square while
-/// recording. Haptic + full-screen blink on photo capture.
+/// recording, amber ring while the self-timer counts down. The action lives
+/// in ContentView so the volume buttons share it.
 struct ShutterButton: View {
     @ObservedObject var camera: CameraManager
-    @Binding var shutterFlash: Bool
+    let isCounting: Bool
+    let action: () -> Void
 
     var body: some View {
-        Button {
-            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-            if camera.isVideoMode {
-                camera.isRecording ? camera.stopRecording() : camera.startRecording()
-            } else {
-                camera.capturePhoto()
-                withAnimation(.easeIn(duration: 0.06)) { shutterFlash = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    withAnimation(.easeOut(duration: 0.12)) { shutterFlash = false }
-                }
-            }
-        } label: {
+        Button(action: action) {
             ZStack {
-                Circle().stroke(camera.isVideoMode ? .red : .white, lineWidth: 3)
+                Circle().stroke(isCounting ? Theme.amber : (camera.isVideoMode ? .red : .white), lineWidth: 3)
                     .frame(width: 68, height: 68)
                 if camera.isRecording {
                     RoundedRectangle(cornerRadius: 6).fill(.red)
                         .frame(width: 30, height: 30)
+                } else if isCounting {
+                    RoundedRectangle(cornerRadius: 4).fill(Theme.amber)
+                        .frame(width: 24, height: 24)
                 } else {
                     Circle().fill(camera.isVideoMode ? .red
                                   : camera.isCapturing ? Theme.amber : .white)
@@ -542,6 +650,7 @@ struct ShutterButton: View {
     }
 
     private var shutterLabel: String {
+        if isCounting { return "Cancel self-timer" }
         if camera.isVideoMode { return camera.isRecording ? "Stop recording" : "Record video" }
         return "Take photo"
     }
@@ -578,5 +687,20 @@ struct FocusReticle: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Focus point")
             .accessibilityIdentifier("focusReticle")
+    }
+}
+
+/// The seven-segment date stamp as it will appear in the photo.
+struct DateStampPreview: View {
+    let text: String
+    let height: CGFloat
+    @Environment(\.displayScale) private var displayScale
+
+    var body: some View {
+        if let cg = SevenSegment.image(text, height: height * displayScale) {
+            Image(decorative: cg, scale: displayScale)
+                .shadow(color: Theme.amber.opacity(0.7), radius: height * 0.18)
+                .accessibilityHidden(true)
+        }
     }
 }

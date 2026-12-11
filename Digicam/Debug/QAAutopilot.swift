@@ -52,11 +52,11 @@ final class QAAutopilot {
             snapshot("02-look-\(look.name)")
         }
 
-        camera.look = Look.all.first { $0.id == "chr64" }!
+        camera.look = Look.all.first { $0.id == "golden" }!
         camera.monitor = MonitorState(zebra: true, peaking: true)
         camera.histogramEnabled = true
         await pause(3)
-        snapshot("03-chr64-all-monitors")
+        snapshot("03-golden-all-monitors")
         camera.monitor = MonitorState()
 
         // Dials must open on the live values (finding M1): prepare each as
@@ -69,7 +69,7 @@ final class QAAutopilot {
                    camera.currentLensPosition, camera.lensPosition))
 
         // Photo capture.
-        camera.look = Look.all.first { $0.id == "ccd03" }!
+        camera.look = Look.all.first { $0.id == "chroma" }!
         await pause(1.5)
         let previewSize = camera.videoDimensions
         let shutterTime = Date()
@@ -96,8 +96,8 @@ final class QAAutopilot {
         let thumbnails = await camera.lookThumbnails()
         log(String(format: "look thumbnails: %d of %d in %.2f s", thumbnails.count, Look.all.count,
                    Date().timeIntervalSince(thumbStart)))
-        if let nite = thumbnails["nite"]?.jpegData(compressionQuality: 0.8) {
-            try? nite.write(to: dir.appendingPathComponent("04b-thumbnail-NITE.jpg"))
+        if let nite = thumbnails["night"]?.jpegData(compressionQuality: 0.8) {
+            try? nite.write(to: dir.appendingPathComponent("04b-thumbnail-NIGHT.jpg"))
         }
 
         // Video.
@@ -110,7 +110,7 @@ final class QAAutopilot {
             await pause(2.2)
             log("video look \(look.name): \(camera.diagnostics)")
         }
-        camera.look = Look.all.first { $0.id == "ccd03" }!
+        camera.look = Look.all.first { $0.id == "chroma" }!
         await pause(1)
         camera.startRecording()
         await pause(5)
@@ -154,7 +154,7 @@ final class QAAutopilot {
     private func exerciseEditor(with jpeg: Data) async {
         let session = EditSession(initialJPEG: jpeg)
         log("editor: opens on \(session.look.name)")
-        session.look = Look.all.first { $0.id == "nite" }!
+        session.look = Look.all.first { $0.id == "night" }!
         session.adjustments.exposure = 0.5
         session.adjustments.crop = .square
         session.stampOn = true

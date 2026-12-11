@@ -1,13 +1,15 @@
 import CoreImage
 import CoreGraphics
 
-/// A film-emulation recipe, layered Chromagraph-style:
-/// low-light cleanup → white balance shift → color response → tone curve →
-/// bloom → halation → sharpen → grain → vignette.
-/// `intensity` scales every parameter toward neutral so the recipe weakens
-/// coherently instead of cross-fading with the original image.
-/// Looks are grouped by shooting condition: film stocks and sensors behave
-/// differently in the dark, so the drawer answers "what works right now?"
+/// A look: Digicam's film-print rendering (`FilmPrint`, one color table that
+/// carries the tone curve and per-hue color) plus texture, layered as
+/// low-light cleanup → white balance → film print → bloom → halation →
+/// grain → vignette.
+/// `intensity` weakens the whole look coherently: the print is mixed toward
+/// the original and every texture parameter is scaled toward neutral.
+/// Looks are grouped by shooting condition: the same signature look, tuned
+/// for the light you're in (what Chromagraph users ask for most; see
+/// docs/CHROMAGRAPH-RESEARCH.md).
 enum LookCategory: String, CaseIterable {
     case daylight = "DAYLIGHT"
     case lowLight = "LOW LIGHT"
@@ -15,18 +17,21 @@ enum LookCategory: String, CaseIterable {
 
 struct Look: Identifiable, Equatable {
     let id: String
-    let name: String          // chip label, e.g. "CCD03"
-    let subtitle: String      // era reference shown in the drawer
+    let name: String          // chip label, e.g. "CHROMA"
+    let subtitle: String      // the light it's tuned for, shown in the drawer
     var category: LookCategory = .daylight
 
-    // Tone curve: five (x, y) points for CIToneCurve. Identity = x == y.
-    var curve: [CGPoint]
-
-    // Color response
-    var saturation: CGFloat       // 1 = neutral
-    var temperature: CGFloat      // 6500 = neutral; lower = warmer output
-    var tint: CGFloat             // 0 = neutral; CITemperatureAndTint tint axis
+    // Legacy per-look tone and color, kept for looks without a film print.
+    var curve: [CGPoint] = Look.identityCurve   // five points for CIToneCurve
+    var saturation: CGFloat = 1                 // 1 = neutral
+    var temperature: CGFloat = 6500             // 6500 = neutral; lower = warmer output
+    var tint: CGFloat = 0                       // CITemperatureAndTint tint axis
     var isMono: Bool = false
+
+    /// The film-print color table; nil renders without one (CLEAN).
+    var print: FilmPrint?
+    /// How much of the print to apply, 0...1 (set by `scaled(by:)`).
+    var printMix: CGFloat = 1
 
     // Low-light help, applied first so the look works on a cleaner image.
     var noiseReduction: CGFloat = 0   // CINoiseReduction level; ~0.02 cleans high-ISO noise
@@ -34,19 +39,20 @@ struct Look: Identifiable, Equatable {
     var exposureBoost: CGFloat = 0    // stops of digital gain for dim scenes
 
     // Texture
-    var bloomIntensity: CGFloat = 0   // CCD highlight glow
+    var bloomIntensity: CGFloat = 0   // glow on light sources
     var bloomRadius: CGFloat = 8
-    var halationAmount: CGFloat = 0   // red-orange glow around bright lights
+    var halationAmount: CGFloat = 0   // red-orange glow around bright areas, like film
     var halationRadius: CGFloat = 24  // relative to a 2500px frame
-    var sharpness: CGFloat = 0        // early-digicam oversharpening
+    var sharpness: CGFloat = 0        // kept at 0 by the film looks: soft, natural edges
     var grainAmount: CGFloat = 0      // 0...1
     var vignetteIntensity: CGFloat = 0
     var vignetteRadius: CGFloat = 1.6
 
-    /// Linearly interpolate every parameter toward neutral by (1 - t).
+    /// Weaken the look by t (0 = no look, 1 = full).
     func scaled(by t: CGFloat) -> Look {
         func lerp(_ a: CGFloat, _ neutral: CGFloat) -> CGFloat { neutral + (a - neutral) * t }
         var l = self
+        l.printMix = printMix * t
         l.curve = curve.map { CGPoint(x: $0.x, y: lerp($0.y, $0.x)) }
         l.saturation = isMono ? lerp(saturation, 0) + (1 - t) : lerp(saturation, 1)
         l.temperature = lerp(temperature, 6500)
@@ -71,73 +77,75 @@ extension Look {
         .init(x: 0.75, y: 0.75), .init(x: 1, y: 1),
     ]
 
-    /// The launch looks. Order defines each category's row in the drawer.
+    /// The signature film print: darker midtones, deep shadows, soft
+    /// highlights, golden warmth, teal blues, olive greens, dense color.
+    static let signaturePrint = FilmPrint(saturation: 0.88, density: 0.45, blueToTeal: 0.5,
+                                          greenToOlive: 0.55, warmthHighlights: 0.05)
+
+    /// A gentler curve for flat light: midtones less low, same soft top.
+    static let softCurve: [ToneCurvePoint] = [
+        .init(0, 0.015), .init(0.10, 0.055), .init(0.25, 0.18), .init(0.46, 0.41),
+        .init(0.70, 0.67), .init(0.88, 0.85), .init(1, 0.95),
+    ]
+
+    /// The looks. Order defines each category's row in the drawer, and
+    /// `all[1]` (CHROMA) is the default.
     static let all: [Look] = [
-        // Straight-through reference
-        Look(id: "off", name: "CLEAN", subtitle: "no look",
-             curve: identityCurve, saturation: 1, temperature: 6500, tint: 0),
+        // Straight-through reference.
+        Look(id: "off", name: "CLEAN", subtitle: "no look"),
 
-        // Early-2000s CCD point-and-shoot: cool whites, punchy saturation,
-        // clipped highlights that bloom, oversharpened edges.
-        Look(id: "ccd03", name: "CCD03", subtitle: "2003 digicam",
-             curve: [.init(x: 0, y: 0.02), .init(x: 0.25, y: 0.22), .init(x: 0.5, y: 0.55),
-                     .init(x: 0.75, y: 0.86), .init(x: 1, y: 1)],
-             saturation: 1.18, temperature: 7100, tint: 2,
-             bloomIntensity: 0.35, bloomRadius: 6, sharpness: 0.55,
-             grainAmount: 0.06, vignetteIntensity: 0.12),
+        // The signature look, for daylight: everything in the research.
+        Look(id: "chroma", name: "CHROMA", subtitle: "signature",
+             temperature: 6250,   // the golden undertone through the midtones
+             print: signaturePrint,
+             halationAmount: 0.3, halationRadius: 26,
+             grainAmount: 0.07, vignetteIntensity: 0.05),
 
-        // Color negative stock: lifted blacks, soft highlight rolloff,
-        // muted greens / warm skin, mid-weighted grain.
-        Look(id: "n400", name: "N400", subtitle: "pushed negative", category: .lowLight,
-             curve: [.init(x: 0, y: 0.06), .init(x: 0.25, y: 0.26), .init(x: 0.5, y: 0.52),
-                     .init(x: 0.75, y: 0.76), .init(x: 1, y: 0.94)],
-             saturation: 0.88, temperature: 6100, tint: 6,
-             noiseReduction: 0.02, shadowLift: 0.35, exposureBoost: 0.3,
-             halationAmount: 0.35, halationRadius: 22,
-             grainAmount: 0.30, vignetteIntensity: 0.18),
+        // Low sun: warmer midtones and skin, longer glow; skies stay blue.
+        Look(id: "golden", name: "GOLDEN", subtitle: "golden hour",
+             temperature: 5850,
+             print: FilmPrint(saturation: 0.95, density: 0.45, blueToTeal: 0.5, greenToOlive: 0.55,
+                              warmthHighlights: 0.07, skinWarmth: 0.1),
+             halationAmount: 0.4, halationRadius: 30,
+             grainAmount: 0.07, vignetteIntensity: 0.07),
 
-        // Slide film: contrasty S-curve, warm, saturated, fine grain + halation.
-        Look(id: "chr64", name: "CHR64", subtitle: "slide film",
-             curve: [.init(x: 0, y: 0), .init(x: 0.25, y: 0.19), .init(x: 0.5, y: 0.52),
-                     .init(x: 0.75, y: 0.84), .init(x: 1, y: 1)],
-             saturation: 1.14, temperature: 5900, tint: -3,
-             halationAmount: 0.5, halationRadius: 28,
-             grainAmount: 0.14, vignetteIntensity: 0.14),
+        // Gray skies: Chromagraph turns these muddy brown (its most common
+        // complaint). Gentler curve, no added warmth, blues and greens kept.
+        Look(id: "overcast", name: "OVERCAST", subtitle: "gray days",
+             temperature: 6800,
+             print: FilmPrint(tonePoints: softCurve, saturation: 1.02, density: 0.3,
+                              blueToTeal: 0.3, greenToOlive: 0.3, warmthHighlights: 0,
+                              coolShadows: 0.02),
+             halationAmount: 0.15, halationRadius: 22,
+             grainAmount: 0.06),
 
-        // B&W pushed to 1600: strong S-curve, coarse grain, vignette.
-        Look(id: "mono", name: "MONO", subtitle: "b&w 1600", category: .lowLight,
-             curve: [.init(x: 0, y: 0.02), .init(x: 0.25, y: 0.18), .init(x: 0.5, y: 0.5),
-                     .init(x: 0.75, y: 0.83), .init(x: 1, y: 0.98)],
-             saturation: 0, temperature: 6500, tint: 0, isMono: true,
-             noiseReduction: 0.03, shadowLift: 0.3, exposureBoost: 0.4,
-             grainAmount: 0.45, vignetteIntensity: 0.28),
+        // Lamps and bulbs: cools the orange cast so skin doesn't turn
+        // "ghoulish" (the other common complaint), glow on light sources.
+        Look(id: "indoor", name: "INDOOR", subtitle: "warm lamps", category: .lowLight,
+             temperature: 7500, tint: -3,
+             print: FilmPrint(exposure: 0.35, saturation: 0.9, density: 0.4,
+                              greenToOlive: 0.4, warmthHighlights: 0.01, skinWarmth: 0),
+             noiseReduction: 0.02,
+             halationAmount: 0.35, halationRadius: 24,
+             grainAmount: 0.09),
 
-        // Instant film: lifted blacks, cyan shadows, cream highlights,
-        // heavy vignette, soft rendering.
-        Look(id: "instnt", name: "INSTNT", subtitle: "instant film",
-             curve: [.init(x: 0, y: 0.09), .init(x: 0.25, y: 0.3), .init(x: 0.5, y: 0.54),
-                     .init(x: 0.75, y: 0.74), .init(x: 1, y: 0.9)],
-             saturation: 0.8, temperature: 5700, tint: 10,
-             bloomIntensity: 0.25, bloomRadius: 14,
-             grainAmount: 0.12, vignetteIntensity: 0.45, vignetteRadius: 1.9),
+        // City at night: shadows lifted without blowing lights out, clean
+        // blacks, strong glow on lights.
+        Look(id: "night", name: "NIGHT", subtitle: "after dark", category: .lowLight,
+             temperature: 7000,
+             print: FilmPrint(exposure: 0.7, tonePoints: softCurve, saturation: 0.95, density: 0.35,
+                              blueToTeal: 0.55, greenToOlive: 0.4, warmthHighlights: 0.02,
+                              coolShadows: 0.05),
+             noiseReduction: 0.035,
+             halationAmount: 0.5, halationRadius: 30,
+             grainAmount: 0.1, vignetteIntensity: 0.07),
 
-        // Night CCD: what a 2003 point-and-shoot did in the dark — heavy
-        // grain, strong bloom on light sources, cool cast, soft detail.
-        Look(id: "nite", name: "NITE", subtitle: "night ccd", category: .lowLight,
-             curve: [.init(x: 0, y: 0.05), .init(x: 0.25, y: 0.3), .init(x: 0.5, y: 0.58),
-                     .init(x: 0.75, y: 0.82), .init(x: 1, y: 0.96)],
-             saturation: 0.92, temperature: 7400, tint: -4,
-             noiseReduction: 0.04, shadowLift: 0.5, exposureBoost: 0.5,
-             bloomIntensity: 0.6, bloomRadius: 10, sharpness: 0.2,
-             grainAmount: 0.4, vignetteIntensity: 0.3),
-
-        // Camcorder: crushed low contrast, blue-green shift, bloom, desat.
-        Look(id: "vhs", name: "VHS", subtitle: "camcorder", category: .lowLight,
-             curve: [.init(x: 0, y: 0.08), .init(x: 0.25, y: 0.28), .init(x: 0.5, y: 0.5),
-                     .init(x: 0.75, y: 0.72), .init(x: 1, y: 0.9)],
-             saturation: 0.72, temperature: 7600, tint: -8,
-             noiseReduction: 0.03, shadowLift: 0.25, exposureBoost: 0.3,
-             bloomIntensity: 0.5, bloomRadius: 12,
-             grainAmount: 0.22, vignetteIntensity: 0.35),
+        // Black-and-white print with the same tone curve and a warm paper tone.
+        Look(id: "mono", name: "MONO", subtitle: "b&w print", category: .lowLight,
+             isMono: true,
+             print: FilmPrint(exposure: 0.2, warmthHighlights: 0.03, monochrome: true),
+             noiseReduction: 0.02,
+             halationAmount: 0.1,
+             grainAmount: 0.14, vignetteIntensity: 0.08),
     ]
 }

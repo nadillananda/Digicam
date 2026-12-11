@@ -53,12 +53,12 @@ final class SmokeTests: XCTestCase {
         shot("02-drawer-open")
 
         // Pick a low-light look; the pill reflects it.
-        let nite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'NITE'")).firstMatch
+        let nite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'NIGHT'")).firstMatch
         XCTAssertTrue(nite.exists)
         nite.tap()
         let niteMentions = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS 'NITE'"))
-        XCTAssertTrue(niteMentions.count >= 2, "look pill did not switch to NITE (\(niteMentions.count) mentions)")
+            .matching(NSPredicate(format: "label CONTAINS 'NIGHT'"))
+        XCTAssertTrue(niteMentions.count >= 2, "look pill did not switch to NIGHT (\(niteMentions.count) mentions)")
 
         // Tapping the viewfinder (outside the drawer) should close it.
         app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
@@ -156,16 +156,16 @@ final class SmokeTests: XCTestCase {
         sleep(2) // first render
         shot("11-edit-loaded")
         app.buttons["LOW LIGHT"].tap()
-        let vhs = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'VHS'")).firstMatch
-        XCTAssertTrue(vhs.waitForExistence(timeout: 2))
-        vhs.tap()
+        let night = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'NIGHT'")).firstMatch
+        XCTAssertTrue(night.waitForExistence(timeout: 2))
+        night.tap()
         app.buttons["ADJUST"].tap()
         app.buttons["WARM"].tap()
         app.buttons["CROP"].tap()
         app.buttons["1:1"].tap()
         app.buttons["COMPARE"].tap()
         sleep(1)
-        shot("12-edit-vhs-square-compare")
+        shot("12-edit-night-square-compare")
         app.buttons["DONE"].tap()
         app.buttons["EXPORT"].tap()
         // First export asks for add-only Photos access via a system alert.

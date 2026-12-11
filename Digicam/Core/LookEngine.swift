@@ -6,6 +6,26 @@ import UIKit
 /// can serve a render path from any thread.
 final class LookEngine {
 
+    /// Each look's film-print color table, built once for the whole app
+    /// (a Swift static is initialized once, thread-safely) and keyed by look ID.
+    private static let cubes: [String: Data] = {
+        var tables: [String: Data] = [:]
+        for look in Look.all {
+            if let print = look.print { tables[look.id] = print.makeCube() }
+        }
+        return tables
+    }()
+
+    /// The table for a look: the shared one for a stock look, or built on
+    /// the spot for a look whose print was changed.
+    static func cube(for look: Look) -> Data? {
+        guard let print = look.print else { return nil }
+        if let stock = Look.all.first(where: { $0.id == look.id }), stock.print == print {
+            return cubes[look.id]
+        }
+        return print.makeCube()
+    }
+
     /// Grain source: endless random noise, desaturated so grain is
     /// luminance-only like silver halide. It is never tiled: a repeated tile
     /// showed its edges as faint straight lines across the picture (seen in
@@ -53,7 +73,22 @@ final class LookEngine {
             ])
         }
 
-        // 2. Color response
+        // 2. Film print: tone curve and per-hue color in one color-table
+        // pass, evaluated in sRGB-encoded space. Intensity mixes it with
+        // the unprinted image.
+        if let cube = Self.cube(for: look), look.printMix > 0 {
+            let printed = image.applyingFilter("CIColorCubeWithColorSpace", parameters: [
+                "inputCubeDimension": FilmPrint.cubeSize,
+                "inputCubeData": cube,
+                "inputColorSpace": CGColorSpace(name: CGColorSpace.sRGB)!,
+            ])
+            image = look.printMix >= 0.999 ? printed : printed.applyingFilter("CIDissolveTransition", parameters: [
+                kCIInputTargetImageKey: image,
+                kCIInputTimeKey: 1 - look.printMix,
+            ])
+        }
+
+        // 2b. Legacy color response, for looks without a print
         if look.saturation != 1 {
             image = image.applyingFilter("CIColorControls", parameters: [
                 kCIInputSaturationKey: look.saturation,

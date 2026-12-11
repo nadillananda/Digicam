@@ -3,7 +3,7 @@ import Foundation
 /// The user's camera choices, remembered between launches: the last look and
 /// its intensity, the date stamp, the monitoring tools, and photo or video.
 struct CameraPreferences: Codable, Equatable {
-    var lookID = "ccd03"
+    var lookID = "chroma"
     var intensity: Double = 1
     var dateStamp = true
     var histogram = true

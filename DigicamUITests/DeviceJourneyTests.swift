@@ -70,13 +70,13 @@ final class DeviceJourneyTests: XCTestCase {
         // 1. Live preview settles, default look.
         sleep(4)
         shot("01-home-portrait")
-        log("home CCD03")
+        log("home CHROMA")
 
         // 2. Every look, live, with frame-rate cost.
         app.buttons["Looks"].tap()
         XCTAssertTrue(app.staticTexts["LOOKS"].waitForExistence(timeout: 3))
         shot("02-drawer")
-        for name in ["CLEAN", "CCD03", "CHR64", "INSTNT", "N400", "MONO", "NITE", "VHS"] {
+        for name in ["CLEAN", "CHROMA", "GOLDEN", "OVERCAST", "INDOOR", "NIGHT", "MONO"] {
             let chip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
             guard chip.exists else { findings.append("look \(name): chip missing"); continue }
             chip.tap()
@@ -88,14 +88,14 @@ final class DeviceJourneyTests: XCTestCase {
 
         // 3. Heaviest look + all monitors: the worst-case preview load.
         app.buttons["Looks"].tap()
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'CHR64'")).firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'GOLDEN'")).firstMatch.tap()
         app.buttons["Close looks"].firstMatch.tap()
         for label in ["Grid", "Zebra stripes", "Focus peaking", "Level", "Histogram"] where app.buttons[label].exists {
             app.buttons[label].tap()
         }
         sleep(3)
         shot("04-all-monitors")
-        log("CHR64 + all monitors")
+        log("GOLDEN + all monitors")
         for label in ["Grid", "Zebra stripes", "Focus peaking", "Level"] where app.buttons[label].exists {
             app.buttons[label].tap()
         }

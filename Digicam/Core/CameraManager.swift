@@ -132,7 +132,7 @@ final class CameraManager: NSObject, ObservableObject {
     private var recorderArmed = false                // videoQueue only
 
     // Look state (drives both preview and capture render)
-    @Published var look: Look = Look.all[1] {        // CCD03 by default
+    @Published var look: Look = Look.all[1] {        // CHROMA by default
         didSet { previewFrame.setLook(look, intensity: lookIntensity); savePreferences() }
     }
     @Published var lookIntensity: CGFloat = 1.0 {

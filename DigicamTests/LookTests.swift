@@ -29,8 +29,9 @@ final class LookTests: XCTestCase {
 
     func testMonoAtZeroIntensityKeepsColor() {
         let mono = Look.all.first { $0.isMono }!
-        XCTAssertEqual(mono.scaled(by: 0).saturation, 1, accuracy: 0.0001)
-        XCTAssertEqual(mono.scaled(by: 1).saturation, 0, accuracy: 0.0001)
+        XCTAssertEqual(mono.print?.monochrome, true)
+        XCTAssertEqual(mono.scaled(by: 0).printMix, 0, accuracy: 0.0001)
+        XCTAssertEqual(mono.scaled(by: 1).printMix, 1, accuracy: 0.0001)
     }
 
     func testEveryLowLightLookCleansNoise() {
@@ -108,7 +109,7 @@ final class CameraPreferencesTests: XCTestCase {
     func testRoundTrip() {
         let defaults = UserDefaults(suiteName: "digicam.tests.\(UUID().uuidString)")!
         var prefs = CameraPreferences()
-        prefs.lookID = "nite"
+        prefs.lookID = "night"
         prefs.intensity = 0.6
         prefs.zebra = true
         prefs.videoMode = true

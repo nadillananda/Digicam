@@ -2,12 +2,14 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 import UIKit
 
-/// Applies a Look recipe to a CIImage. One instance per render path
-/// (preview / capture); not thread-safe across paths.
+/// Applies a Look recipe to a CIImage. Stateless after init, so one instance
+/// can serve a render path from any thread.
 final class LookEngine {
 
     /// Cached grain tile (expensive to generate, reused and tiled per frame).
-    private lazy var grainTile: CIImage = {
+    /// Built eagerly: AVFoundation's filter handler may call `apply` from
+    /// several threads at once, and a lazy var is not safe for that.
+    private let grainTile: CIImage = {
         let noise = CIFilter.randomGenerator().outputImage!
         // Desaturate so grain is luminance-only, like silver halide.
         let mono = noise.applyingFilter("CIColorControls", parameters: [

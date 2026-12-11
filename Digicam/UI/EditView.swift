@@ -13,6 +13,16 @@ struct EditView: View {
     @State private var sourceImage: CIImage?        // photo path
     @State private var sourceVideoURL: URL?         // video path
     @State private var videoPosterImage: CIImage?   // first frame, for preview
+    @State private var sourceToken = 0              // bumps per import, keys the render
+    @State private var preview: UIImage?            // cached render for the canvas
+
+    /// Opening from the camera's EDIT thumb starts on the last shot.
+    init(initialJPEG: Data? = nil) {
+        if let data = initialJPEG,
+           let image = CIImage(data: data, options: [.applyOrientationProperty: true]) {
+            _sourceImage = State(initialValue: image)
+        }
+    }
 
     @State private var look: Look = Look.all[1]
     @State private var intensity: CGFloat = 1.0
@@ -46,6 +56,22 @@ struct EditView: View {
             guard let item else { return }
             Task { await load(item) }
         }
+        // Render off the main thread whenever an input changes, instead of
+        // re-rendering a 1600px image inside every body evaluation.
+        .task(id: renderKey) {
+            let source = sourceImage ?? videoPosterImage
+            let request = (source, look.scaled(by: intensity), showOriginal,
+                           (stampOn && sourceVideoURL == nil) ? LookEngine.dateStampString() : nil)
+            let engine = engine, context = context
+            preview = await Task.detached(priority: .userInitiated) {
+                Self.render(request.0, look: request.1, original: request.2,
+                            stamp: request.3, engine: engine, context: context)
+            }.value
+        }
+    }
+
+    private var renderKey: String {
+        "\(sourceToken)|\(look.id)|\(intensity)|\(showOriginal)|\(stampOn)|\(sourceVideoURL != nil)"
     }
 
     // MARK: Import
@@ -81,6 +107,7 @@ struct EditView: View {
     private func load(_ item: PhotosPickerItem) async {
         sourceImage = nil; sourceVideoURL = nil; videoPosterImage = nil
         exportMessage = nil
+        sourceToken += 1
         if let movie = try? await item.loadTransferable(type: EditMovie.self) {
             sourceVideoURL = movie.url
             videoPosterImage = await Self.firstFrame(of: movie.url)
@@ -101,26 +128,21 @@ struct EditView: View {
 
     // MARK: Preview canvas
 
-    private var renderedPreview: UIImage? {
-        guard let base = sourceImage ?? videoPosterImage else { return nil }
-        // Downscale for interactive preview speed; export renders full-res.
+    /// Downscaled for interactive speed; export renders full-res.
+    private static func render(_ base: CIImage?, look: Look, original: Bool,
+                               stamp: String?, engine: LookEngine, context: CIContext) -> UIImage? {
+        guard let base else { return nil }
         let maxDim = max(base.extent.width, base.extent.height)
         let scale = min(1, 1600 / maxDim)
         let small = base.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
-        let out: CIImage
-        if showOriginal {
-            out = small
-        } else {
-            let stamp = (stampOn && sourceVideoURL == nil) ? LookEngine.dateStampString() : nil
-            out = engine.apply(look.scaled(by: intensity), to: small, dateStamp: stamp)
-        }
+        let out = original ? small : engine.apply(look, to: small, dateStamp: stamp)
         guard let cg = context.createCGImage(out, from: out.extent) else { return nil }
         return UIImage(cgImage: cg)
     }
 
     private var canvas: some View {
         ZStack(alignment: .topLeading) {
-            if let preview = renderedPreview {
+            if let preview {
                 Image(uiImage: preview)
                     .resizable().scaledToFit()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -270,6 +292,8 @@ struct EditView: View {
                 try? FileManager.default.removeItem(at: outURL)
             }
             exportMessage = "Saved a copy to Photos"
+        } catch let error as PHPhotosError where error.code == .accessUserDenied || error.code == .accessRestricted {
+            exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
         } catch {
             exportMessage = "Export failed: \(error.localizedDescription)"
         }

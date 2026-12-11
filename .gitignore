@@ -2,3 +2,6 @@ Digicam.xcodeproj/
 .DS_Store
 build/
 DerivedData/
+build-download.log
+qa-console.log
+qa-out/

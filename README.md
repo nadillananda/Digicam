@@ -68,6 +68,24 @@ open Digicam.xcodeproj
 
 Select your device, set your signing team, and run.
 
+### Tests
+
+`DigicamUITests` is an XCUITest smoke suite that runs on the Simulator (no
+camera there, so it covers the chrome, looks drawer, monitor toggles, dials,
+landscape layout, tap-to-focus, and edit-mode import/export). Grant the
+Simulator permissions first so the export step doesn't hit a denied prompt:
+
+```sh
+xcrun simctl boot "iPhone 17"
+for s in photos-add camera microphone; do
+  xcrun simctl privacy "iPhone 17" grant $s com.nadilla.digicam
+done
+xcodebuild test -project Digicam.xcodeproj -scheme Digicam \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+Capture, recording, rotation and exposure still need a physical iPhone.
+
 ## Design
 
 UI mockups in Figma: https://www.figma.com/design/7NVl2Kv310u11H6xfhD4Hh

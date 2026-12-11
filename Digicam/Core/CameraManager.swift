@@ -35,7 +35,10 @@ final class CameraManager: NSObject, ObservableObject {
 
     @Published var position: AVCaptureDevice.Position = .back
     @Published var isCapturing = false
-    @Published var lastCapture: UIImage?
+    @Published var lastCapture: UIImage?             // small thumbnail for the EDIT button
+    private(set) var lastCaptureJPEG: Data?          // full render, handed to the editor
+    @Published var videoDimensions = CGSize.zero     // actual recorded frame size
+    @Published var photoMegapixels = 12
     @Published var focusPoint: CGPoint?              // normalized, for the reticle
     @Published var zoomFactor: CGFloat = 1.0
 
@@ -93,8 +96,28 @@ final class CameraManager: NSObject, ObservableObject {
     private let monitorContext = CIContext(options: [.cacheIntermediates: false])
     private var frameCounter = 0 // videoQueue only
 
+    // One render per camera frame: the look recipe is rendered once into a
+    // pooled BGRA buffer on the video queue; the viewfinder blits it, the
+    // recorder appends it as-is, and the histogram samples it. Rendering the
+    // lazy CIImage in each consumer (the old design) ran the whole filter
+    // chain two to three times per frame and choked an A12.
+    private let renderContext = CIContext(options: [.cacheIntermediates: false]) // videoQueue only
+    private var renderPool: CVPixelBufferPool?       // videoQueue only
+    private var renderPoolSize = CGSize.zero         // videoQueue only
+
     /// Latest filtered preview frame, consumed by the Metal viewfinder.
     let previewFrame = FrameBox()
+
+    #if DEBUG
+    // QA instrumentation: frame rate, render cost, frame size, capture latency.
+    // Read by the UI tests through a hidden accessibility element.
+    @Published var diagnostics = ""
+    private var diagWindowStart = CFAbsoluteTimeGetCurrent() // videoQueue only
+    private var diagFrames = 0                                // videoQueue only
+    private var diagRenderTotal = 0.0                         // videoQueue only
+    private var diagShutterPressed: CFAbsoluteTime = 0        // main only
+    private var diagLastCaptureMs = 0                         // main only
+    #endif
 
     private func onMain(_ body: @escaping () -> Void) {
         if Thread.isMainThread { body() } else { DispatchQueue.main.async(execute: body) }
@@ -168,19 +191,31 @@ final class CameraManager: NSObject, ObservableObject {
         let minShutter = max(fmt.minExposureDuration.seconds, 1.0 / 8000)
         let maxShutter = min(fmt.maxExposureDuration.seconds, 1.0 / 3)
         let isoRange = fmt.minISO...fmt.maxISO
+        let dims = fmt.supportedMaxPhotoDimensions.last ?? fmt.formatDescription.dimensions
+        let megapixels = max(1, Int((Double(dims.width) * Double(dims.height) / 1_000_000).rounded()))
         onMain {
             self.isoRange = isoRange
             self.shutterRange = minShutter...maxShutter
+            self.photoMegapixels = megapixels
+            self.zoomFactor = 1
         }
     }
 
-    /// Current interface rotation in AVFoundation terms (90 = portrait).
-    /// Written on main, read on sessionQueue; worst case is one stale frame.
-    private var rotationAngle: CGFloat = 90
+    /// Rotation in AVFoundation terms (90 = portrait, 0/180 = landscape).
+    /// The preview/recording connection follows the *interface* orientation
+    /// so the viewfinder is upright on screen even with the orientation lock
+    /// on; the photo connection follows the *physical* orientation so stills
+    /// come out upright in the world, like the system camera. Written on
+    /// main, read on sessionQueue; worst case is one stale frame.
+    private var previewRotation: CGFloat = 90
+    private var captureRotation: CGFloat = 90
 
     private func orientConnections(position: AVCaptureDevice.Position) {
-        let angle = rotationAngle
-        for connection in [videoOutput.connection(with: .video), photoOutput.connection(with: .video)] {
+        let pairs: [(AVCaptureConnection?, CGFloat)] = [
+            (videoOutput.connection(with: .video), previewRotation),
+            (photoOutput.connection(with: .video), captureRotation),
+        ]
+        for (connection, angle) in pairs {
             guard let connection else { continue }
             if connection.isVideoRotationAngleSupported(angle) {
                 connection.videoRotationAngle = angle
@@ -192,12 +227,19 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
-    /// Called by the UI when the device rotates. Portrait = 90,
-    /// landscape = 0 or 180, upside down = 270. Locked while recording so
-    /// one clip keeps one orientation.
+    /// Called when the window's interface orientation changes. Locked while
+    /// recording so one clip keeps one orientation.
     func setInterfaceRotation(_ angle: CGFloat) {
-        guard !isRecording, angle != rotationAngle else { return }
-        rotationAngle = angle
+        guard !isRecording, angle != previewRotation else { return }
+        previewRotation = angle
+        let position = position
+        sessionQueue.async { [weak self] in self?.orientConnections(position: position) }
+    }
+
+    /// Called when the physical device orientation changes (gravity).
+    func setCaptureRotation(_ angle: CGFloat) {
+        guard angle != captureRotation else { return }
+        captureRotation = angle
         let position = position
         sessionQueue.async { [weak self] in self?.orientConnections(position: position) }
     }
@@ -356,11 +398,18 @@ final class CameraManager: NSObject, ObservableObject {
     func capturePhoto() {
         guard !isCapturing else { return }
         isCapturing = true
-        let settings = AVCapturePhotoSettings(format: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
-        ])
+        #if DEBUG
+        diagShutterPressed = CFAbsoluteTimeGetCurrent()
+        #endif
         sessionQueue.async { [weak self] in
             guard let self else { return }
+            // Uncompressed BGRA lets us filter the sensor data directly; fall
+            // back to the default (compressed) format rather than trip the
+            // AVFoundation exception on devices that don't offer it.
+            let bgra = kCVPixelFormatType_32BGRA
+            let settings = self.photoOutput.availablePhotoPixelFormatTypes.contains(bgra)
+                ? AVCapturePhotoSettings(format: [kCVPixelBufferPixelFormatTypeKey as String: bgra])
+                : AVCapturePhotoSettings()
             self.photoOutput.capturePhoto(with: settings, delegate: self)
         }
     }
@@ -381,11 +430,20 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
             return
         }
 
-        // Video frames (videoQueue): filter once, feed both preview and recorder.
+        // Video frames (videoQueue): filter once, render once, feed everyone.
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let image = CIImage(cvPixelBuffer: pixelBuffer)
         let (look, intensity) = previewFrame.lookState
-        let filtered = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
+        #if DEBUG
+        let renderStart = CFAbsoluteTimeGetCurrent()
+        #endif
+        let recipe = previewFrame.engine.apply(look.scaled(by: intensity), to: image)
+        guard let rendered = render(recipe) else { return }
+        let filtered = CIImage(cvPixelBuffer: rendered)
+        #if DEBUG
+        recordDiagnostics(renderSeconds: CFAbsoluteTimeGetCurrent() - renderStart,
+                          size: filtered.extent.size)
+        #endif
 
         // Recorder gets the clean look — monitoring overlays are preview-only.
         if recorderArmed {
@@ -393,7 +451,7 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
                 recorder = try? VideoRecorder(videoSize: filtered.extent.size)
             }
             let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
-            recorder?.appendVideo(filtered, at: time)
+            recorder?.appendVideo(rendered, at: time)
         }
 
         var preview = filtered
@@ -402,13 +460,69 @@ extension CameraManager: AVCaptureVideoDataOutputSampleBufferDelegate {
         if m.peaking { preview = MonitorRender.peaking(over: preview) }
         previewFrame.store(preview)
 
-        // Histogram: a small extra render, throttled to every 6th frame.
         frameCounter += 1
+        if frameCounter == 1 || filtered.extent.size != previewFrame.lastSize {
+            previewFrame.lastSize = filtered.extent.size
+            let size = filtered.extent.size
+            onMain { self.videoDimensions = size }
+        }
+
+        // Histogram: a small extra render, throttled to every 6th frame.
         if previewFrame.histogramOn, frameCounter % 6 == 0 {
             let small = filtered.transformed(by: CGAffineTransform(scaleX: 0.2, y: 0.2))
             let bins = MonitorRender.histogram(of: small, context: monitorContext)
             onMain { self.histogramBins = bins }
         }
+    }
+
+    #if DEBUG
+    /// videoQueue only. Publishes a once-per-second summary for QA.
+    private func recordDiagnostics(renderSeconds: Double, size: CGSize) {
+        diagFrames += 1
+        diagRenderTotal += renderSeconds
+        let now = CFAbsoluteTimeGetCurrent()
+        guard now - diagWindowStart >= 1 else { return }
+        let fps = Double(diagFrames) / (now - diagWindowStart)
+        let renderMs = diagRenderTotal / Double(diagFrames) * 1000
+        diagWindowStart = now; diagFrames = 0; diagRenderTotal = 0
+        let summary = String(format: "fps=%.1f renderMs=%.1f frame=%dx%d",
+                             fps, renderMs, Int(size.width), Int(size.height))
+        onMain {
+            self.diagnostics = summary + " captureMs=\(self.diagLastCaptureMs)"
+                + " thermal=\(ProcessInfo.processInfo.thermalState.rawValue)"
+        }
+    }
+    #endif
+
+    /// videoQueue only. Renders a recipe into a pooled BGRA/sRGB buffer.
+    private func render(_ image: CIImage) -> CVPixelBuffer? {
+        let width = Int(image.extent.width.rounded())
+        let height = Int(image.extent.height.rounded())
+        guard width > 0, height > 0 else { return nil }
+        let size = CGSize(width: width, height: height)
+        if renderPool == nil || renderPoolSize != size {
+            let attrs: [String: Any] = [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+                kCVPixelBufferWidthKey as String: width,
+                kCVPixelBufferHeightKey as String: height,
+                kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
+                kCVPixelBufferMetalCompatibilityKey as String: true,
+            ]
+            var pool: CVPixelBufferPool?
+            CVPixelBufferPoolCreate(nil,
+                                    [kCVPixelBufferPoolMinimumBufferCountKey as String: 4] as CFDictionary,
+                                    attrs as CFDictionary, &pool)
+            renderPool = pool
+            renderPoolSize = size
+        }
+        guard let pool = renderPool else { return nil }
+        var buffer: CVPixelBuffer?
+        CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
+        guard let buffer else { return nil }
+        let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
+        renderContext.render(image, to: buffer, bounds: image.extent, colorSpace: srgb)
+        CVBufferSetAttachment(buffer, kCVImageBufferCGColorSpaceKey, srgb, .shouldPropagate)
+        return buffer
     }
 }
 
@@ -418,7 +532,13 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto,
                      error: Error?) {
-        guard error == nil, let pixelBuffer = photo.pixelBuffer else {
+        var image: CIImage
+        if error == nil, let pixelBuffer = photo.pixelBuffer {
+            image = CIImage(cvPixelBuffer: pixelBuffer)
+        } else if error == nil, let cg = photo.cgImageRepresentation() {
+            image = CIImage(cgImage: cg)
+        } else {
+            print("Digicam: capture failed: \(String(describing: error))")
             onMain { self.isCapturing = false }
             return
         }
@@ -435,7 +555,6 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
             stampEnabled = self.dateStampEnabled
         }
 
-        var image = CIImage(cvPixelBuffer: pixelBuffer)
         // Photo buffers arrive sensor-oriented; the capture metadata carries
         // the upright orientation for whatever rotation was active.
         if let raw = photo.metadata[String(kCGImagePropertyOrientation)] as? UInt32,
@@ -457,10 +576,17 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
             return
         }
 
-        let thumbnail = UIImage(data: jpeg)
+        // The EDIT button only needs a small thumbnail; keep the full JPEG
+        // separately so the editor can open the shot without a re-decode of
+        // 12MP into the view hierarchy.
+        let thumbnail = UIImage(data: jpeg)?.preparingThumbnail(of: CGSize(width: 180, height: 180))
         onMain {
+            self.lastCaptureJPEG = jpeg
             self.lastCapture = thumbnail
             self.isCapturing = false
+            #if DEBUG
+            self.diagLastCaptureMs = Int((CFAbsoluteTimeGetCurrent() - self.diagShutterPressed) * 1000)
+            #endif
         }
         PHPhotoLibrary.shared().performChanges({
             let request = PHAssetCreationRequest.forAsset()
@@ -479,6 +605,7 @@ final class FrameBox: @unchecked Sendable {
     private var _look: Look = Look.all[1]
     private var _intensity: CGFloat = 1
     let engine = LookEngine() // only ever used on the video queue
+    var lastSize = CGSize.zero // videoQueue only
 
     func store(_ image: CIImage) {
         lock.lock(); frame = image; lock.unlock()

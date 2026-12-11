@@ -1,0 +1,165 @@
+#if DEBUG
+import SwiftUI
+import AVFoundation
+import Photos
+import CoreImage
+
+/// Debug-only QA walk-through, started with the `-qaJourney` launch argument.
+/// It drives the camera the way a user would (every look, monitors, a photo,
+/// a short video, the front camera, landscape) and writes a log, preview
+/// frames, UI snapshots and the captured photo to Documents/qa so they can be
+/// copied off the device with `devicectl device copy from`.
+@MainActor
+final class QAAutopilot {
+    static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-qaJourney") }
+
+    private let camera: CameraManager
+    private let dir: URL
+    private var lines: [String] = []
+    private let context = CIContext()
+
+    init(camera: CameraManager) {
+        self.camera = camera
+        dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("qa", isDirectory: true)
+        try? FileManager.default.removeItem(at: dir)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    }
+
+    func run() async {
+        log("start: camera=\(AVCaptureDevice.authorizationStatus(for: .video).rawValue) "
+            + "mic=\(AVCaptureDevice.authorizationStatus(for: .audio).rawValue) "
+            + "photosAdd=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue) "
+            + "(0=not asked 1=restricted 2=denied 3=allowed 4=limited)")
+
+        // Does the session start without anyone answering prompts?
+        let started = await wait(seconds: 15) { self.camera.isSessionRunning }
+        log("session running after launch: \(started)")
+        await pause(4)
+        snapshot("01-home")
+
+        for look in Look.all {
+            camera.look = look
+            await pause(2.5)
+            snapshot("02-look-\(look.name)")
+        }
+
+        camera.look = Look.all.first { $0.id == "chr64" }!
+        camera.monitor = MonitorState(zebra: true, peaking: true)
+        camera.histogramEnabled = true
+        await pause(3)
+        snapshot("03-chr64-all-monitors")
+        camera.monitor = MonitorState()
+
+        // Dial start values versus what the chip shows (finding M1).
+        log(String(format: "dials: chip ISO=%.0f dial ISO=%.0f | chip shutter=1/%.0f dial shutter=1/%.0f | WB dial=%.0fK | focus dial=%.2f",
+                   camera.currentISO, camera.iso,
+                   1 / max(camera.currentShutterSeconds, 0.0001), 1 / camera.shutterSeconds,
+                   camera.wbTemperature, camera.lensPosition))
+
+        // Photo capture.
+        camera.look = Look.all.first { $0.id == "ccd03" }!
+        await pause(1.5)
+        let previewSize = camera.videoDimensions
+        let shutterTime = Date()
+        camera.capturePhoto()
+        let captured = await wait(seconds: 25) { self.camera.lastCapture != nil }
+        log(String(format: "photo: captured=%@ seconds=%.2f preview frame=%dx%d",
+                   captured ? "yes" : "no", Date().timeIntervalSince(shutterTime),
+                   Int(previewSize.width), Int(previewSize.height)))
+        if let jpeg = camera.lastCaptureJPEG {
+            try? jpeg.write(to: dir.appendingPathComponent("04-photo.jpg"))
+            if let image = CIImage(data: jpeg) {
+                log("photo size=\(Int(image.extent.width))x\(Int(image.extent.height)) bytes=\(jpeg.count)")
+                reproduceEditor(on: jpeg)
+            }
+        }
+        await pause(3)
+        log("photosAdd after capture=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
+
+        // Video.
+        camera.isVideoMode = true
+        await pause(2)
+        snapshot("05-video-idle")
+        camera.startRecording()
+        await pause(5)
+        snapshot("06-recording")
+        camera.stopRecording()
+        await pause(4)
+        log("video: stopped, see console for save result")
+        camera.isVideoMode = false
+
+        // Front camera.
+        camera.flipCamera()
+        await pause(4)
+        snapshot("07-front")
+        camera.flipCamera()
+        await pause(3)
+
+        // Landscape.
+        if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { error in
+                print("QA: landscape request failed: \(error)")
+            }
+            await pause(4)
+            snapshot("08-landscape")
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) { _ in }
+            await pause(3)
+        }
+
+        snapshot("09-end")
+        log("done")
+        try? lines.joined(separator: "\n").write(to: dir.appendingPathComponent("journey.txt"),
+                                                  atomically: true, encoding: .utf8)
+    }
+
+    /// What EditView shows when opened from the thumbnail: CCD03 at 100% over
+    /// the already-processed shot (finding C6), plus the export render time on
+    /// the main thread (finding E1).
+    private func reproduceEditor(on jpeg: Data) {
+        guard let image = CIImage(data: jpeg, options: [.applyOrientationProperty: true]) else { return }
+        let engine = LookEngine()
+        let doubled = engine.apply(Look.all[1], to: image)
+        let start = Date()
+        if let data = context.jpegRepresentation(of: doubled, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!) {
+            try? data.write(to: dir.appendingPathComponent("04-photo-as-editor-shows.jpg"))
+        }
+        log(String(format: "editor full-res render on main thread: %.2f s", Date().timeIntervalSince(start)))
+    }
+
+    // MARK: Helpers
+
+    private func log(_ line: String) {
+        let stamped = "[\(String(format: "%.1f", ProcessInfo.processInfo.systemUptime))] \(line)"
+        lines.append(stamped)
+        print("QA: \(stamped)")
+    }
+
+    /// Logs diagnostics and saves the current preview frame plus the UI.
+    private func snapshot(_ name: String) {
+        log("\(name): \(camera.diagnostics) look=\(camera.look.name)")
+        if let frame = camera.previewFrame.take(),
+           let data = context.jpegRepresentation(of: frame, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!) {
+            try? data.write(to: dir.appendingPathComponent("\(name)-frame.jpg"))
+        }
+        if let window = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.keyWindow {
+            let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
+            let image = renderer.image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
+            try? image.jpegData(compressionQuality: 0.8)?.write(to: dir.appendingPathComponent("\(name)-ui.jpg"))
+        }
+    }
+
+    private func pause(_ seconds: Double) async {
+        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+    }
+
+    private func wait(seconds: Double, until condition: @escaping () -> Bool) async -> Bool {
+        let deadline = Date().addingTimeInterval(seconds)
+        while Date() < deadline {
+            if condition() { return true }
+            await pause(0.2)
+        }
+        return condition()
+    }
+}
+#endif

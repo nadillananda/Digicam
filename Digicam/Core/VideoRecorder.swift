@@ -2,9 +2,9 @@ import AVFoundation
 import CoreImage
 
 /// Writes filtered camera frames plus microphone audio to an H.264 .mov file.
-/// Video frames arrive on the camera's video queue, audio on the audio queue;
-/// a lock guards the writer state. The recorded file shows exactly what the
-/// viewfinder showed — the look is baked in, like the photos.
+/// Video frames arrive on the camera's video queue (already rendered), audio
+/// on the audio queue; a lock guards the writer state. The recorded file
+/// shows exactly what the viewfinder showed — the look is baked in.
 final class VideoRecorder {
 
     let url: URL
@@ -12,7 +12,6 @@ final class VideoRecorder {
     private let videoInput: AVAssetWriterInput
     private let audioInput: AVAssetWriterInput
     private let adaptor: AVAssetWriterInputPixelBufferAdaptor
-    private let context = CIContext(options: [.cacheIntermediates: false])
     private let lock = NSLock()
     private var sessionStarted = false
     private var finished = false
@@ -53,20 +52,16 @@ final class VideoRecorder {
         }
     }
 
-    /// Camera video queue. The first frame starts the writer's timeline.
-    func appendVideo(_ image: CIImage, at time: CMTime) {
+    /// Camera video queue. Takes the already-rendered BGRA frame the
+    /// viewfinder shows. The first frame starts the writer's timeline.
+    func appendVideo(_ buffer: CVPixelBuffer, at time: CMTime) {
         lock.lock(); defer { lock.unlock() }
         guard !finished else { return }
         if !sessionStarted {
             writer.startSession(atSourceTime: time)
             sessionStarted = true
         }
-        guard videoInput.isReadyForMoreMediaData,
-              let pool = adaptor.pixelBufferPool else { return }
-        var buffer: CVPixelBuffer?
-        CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer)
-        guard let buffer else { return }
-        context.render(image, to: buffer)
+        guard videoInput.isReadyForMoreMediaData else { return }
         adaptor.append(buffer, withPresentationTime: time)
     }
 

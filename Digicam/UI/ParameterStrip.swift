@@ -201,6 +201,7 @@ struct DetentDial<V: BinaryFloatingPoint>: View {
                 .gesture(
                     DragGesture(minimumDistance: 1)
                         .onChanged { drag in
+                            guard !values.isEmpty else { return }
                             let start = dragStartIndex ?? selectedIndex
                             dragStartIndex = start
                             let delta = Int((-drag.translation.width / tickSpacing).rounded())

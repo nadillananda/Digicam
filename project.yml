@@ -4,7 +4,34 @@ options:
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
+settings:
+  base:
+    # Personal team, so regenerating the project keeps device signing working.
+    DEVELOPMENT_TEAM: N2JNY8WJ42
+    CODE_SIGN_STYLE: Automatic
+schemes:
+  Digicam:
+    build:
+      targets:
+        Digicam: all
+    test:
+      targets:
+        - DigicamUITests
+    run:
+      config: Debug
 targets:
+  DigicamUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - DigicamUITests
+    dependencies:
+      - target: Digicam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.nadilla.digicam.uitests
+        TEST_TARGET_NAME: Digicam
   Digicam:
     type: application
     platform: iOS

@@ -32,29 +32,55 @@ struct ContentView: View {
                     drawerOverlay
                 }
                 if shutterFlash {
-                    Color.black.ignoresSafeArea().transition(.opacity)
+                    Color.black.ignoresSafeArea().allowsHitTesting(false).transition(.opacity)
                 }
+                #if DEBUG
+                // Invisible QA readout for the UI tests (see CameraManager.diagnostics).
+                Text(camera.diagnostics)
+                    .font(.system(size: 1))
+                    .opacity(0.01)
+                    .allowsHitTesting(false)
+                    .accessibilityIdentifier("diagnostics")
+                    .accessibilityLabel(camera.diagnostics)
+                #endif
             }
+            .onChange(of: isLandscape) { _, _ in syncInterfaceRotation() }
         }
         .statusBarHidden()
         .task {
-            await camera.start()
             UIDevice.current.isBatteryMonitoringEnabled = true
             UIDevice.current.beginGeneratingDeviceOrientationNotifications()
             freeGigabytes = Self.freeDiskGigabytes()
+            syncInterfaceRotation()
+            #if DEBUG
+            if QAAutopilot.isRequested {
+                let autopilot = QAAutopilot(camera: camera)
+                Task { await autopilot.run() }
+            }
+            #endif
+            await camera.start()
         }
         .onAppear { if levelOn { motion.start() } }
         .onChange(of: levelOn) { _, on in on ? motion.start() : motion.stop() }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
-            // Face-up/face-down are not interface orientations; reacting to
-            // them would snap a landscape shot back to portrait mid-frame.
+            // Photos follow gravity, like the system camera, even when the
+            // orientation lock keeps the UI in portrait. Face-up/face-down are
+            // ignored so a landscape shot doesn't snap back mid-frame.
             let orientation = UIDevice.current.orientation
             guard orientation.isValidInterfaceOrientation else { return }
-            camera.setInterfaceRotation(Self.rotationAngle(for: orientation))
+            camera.setCaptureRotation(Self.rotationAngle(for: orientation))
+            // The window may or may not have rotated with it (orientation
+            // lock); the preview must follow the window, not the device.
+            syncInterfaceRotation()
         }
         .fullScreenCover(isPresented: $showEditor) {
-            EditView()
+            EditView(initialJPEG: camera.lastCaptureJPEG)
         }
+    }
+
+    /// Preview/recording rotation follows the window's interface orientation.
+    private func syncInterfaceRotation() {
+        camera.setInterfaceRotation(Self.interfaceRotationAngle())
     }
 
     // MARK: Viewfinder + overlays
@@ -83,6 +109,7 @@ struct ContentView: View {
             }
         }
         .contentShape(Rectangle())
+        .accessibilityIdentifier("viewfinder")
         .onTapGesture { location in
             if drawerOpen {
                 withAnimation(.snappy(duration: 0.22)) { drawerOpen = false }
@@ -113,14 +140,17 @@ struct ContentView: View {
     private func portraitChrome(size: CGSize) -> some View {
         VStack(spacing: 0) {
             statusBar
+            // Only real controls live in this layer; decorative overlays opt
+            // out of hit-testing so taps and pinches fall through to the
+            // viewfinder underneath.
             ZStack(alignment: .topTrailing) {
-                Color.clear
                 VStack(alignment: .trailing, spacing: 0) {
                     ToolRail(camera: camera, drawerOpen: $drawerOpen, gridOn: $gridOn, levelOn: $levelOn)
                         .padding(.trailing, 12)
                         .padding(.top, 56)
                     Spacer()
                 }
+                .frame(maxWidth: .infinity, alignment: .trailing)
                 VStack {
                     ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
                         .padding(.top, 12)
@@ -144,8 +174,9 @@ struct ContentView: View {
                     .padding(.horizontal, 14)
                     .padding(.bottom, 10)
                 }
+                .allowsHitTesting(false)
             }
-            .allowsHitTesting(true)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             bottomPanel
         }
     }
@@ -162,7 +193,7 @@ struct ContentView: View {
                 }
             }
             Spacer()
-            Text(camera.isVideoMode ? "4K • 30FPS" : "4:3 • 12MP")
+            Text(camera.isVideoMode ? videoFormatText : "4:3 • \(camera.photoMegapixels)MP")
                 .font(Theme.label(9)).foregroundStyle(Theme.textDim)
             if freeGigabytes > 0 {
                 Text("\(freeGigabytes)GB")
@@ -171,7 +202,7 @@ struct ContentView: View {
             Text(batteryText)
                 .font(Theme.label(9)).foregroundStyle(Theme.textDim)
             Button { camera.dateStampEnabled.toggle() } label: {
-                Text("'26")
+                Text(String(LookEngine.dateStampString().prefix(3)))
                     .font(Theme.label(10))
                     .foregroundStyle(camera.dateStampEnabled ? Theme.amber : Theme.textDim)
             }
@@ -179,6 +210,12 @@ struct ContentView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Theme.surface)
+    }
+
+    /// Recording happens at the preview frame size, not a fixed "4K".
+    private var videoFormatText: String {
+        let lines = Int(min(camera.videoDimensions.width, camera.videoDimensions.height))
+        return lines > 0 ? "\(lines)P • 30FPS" : "30FPS"
     }
 
     private var batteryText: String {
@@ -242,7 +279,7 @@ struct ContentView: View {
                 Spacer()
                 HStack(alignment: .bottom) {
                     if camera.histogramEnabled {
-                        HistogramView(bins: camera.histogramBins)
+                        HistogramView(bins: camera.histogramBins).allowsHitTesting(false)
                     }
                     Spacer()
                     ParameterStrip(camera: camera, active: $activeParameter)
@@ -284,6 +321,7 @@ struct ContentView: View {
                 Group {
                     if let image = camera.lastCapture {
                         Image(uiImage: image).resizable().scaledToFill()
+                            .accessibilityIdentifier("lastCaptureThumb")
                     } else {
                         Image(systemName: "photo.on.rectangle")
                             .foregroundStyle(Theme.textDim)
@@ -315,6 +353,22 @@ struct ContentView: View {
         switch orientation {
         case .landscapeLeft: return 0
         case .landscapeRight: return 180
+        case .portraitUpsideDown: return 270
+        default: return 90
+        }
+    }
+
+    /// The window's current interface orientation as an AVFoundation angle.
+    /// Interface landscapeRight is the device held landscapeLeft, hence the
+    /// swap relative to `rotationAngle(for:)`.
+    static func interfaceRotationAngle() -> CGFloat {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive } ??
+            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        switch scene?.effectiveGeometry.interfaceOrientation {
+        case .landscapeRight: return 0
+        case .landscapeLeft: return 180
         case .portraitUpsideDown: return 270
         default: return 90
         }
@@ -393,5 +447,8 @@ struct FocusReticle: View {
             .animation(.snappy(duration: 0.2), value: appeared)
             .onAppear { appeared = true }
             .allowsHitTesting(false)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Focus point")
+            .accessibilityIdentifier("focusReticle")
     }
 }

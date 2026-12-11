@@ -16,11 +16,14 @@ struct EditView: View {
     @State private var sourceToken = 0              // bumps per import, keys the render
     @State private var preview: UIImage?            // cached render for the canvas
 
-    /// Opening from the camera's EDIT thumb starts on the last shot.
+    /// Opening from the camera's EDIT thumb starts on the last shot. That
+    /// shot already has its look baked in, so the editor starts on CLEAN
+    /// instead of stacking a second look on top.
     init(initialJPEG: Data? = nil) {
         if let data = initialJPEG,
            let image = CIImage(data: data, options: [.applyOrientationProperty: true]) {
             _sourceImage = State(initialValue: image)
+            _look = State(initialValue: Look.all[0])
         }
     }
 
@@ -272,7 +275,12 @@ struct EditView: View {
         isExporting = true
         defer { isExporting = false }
         exportMessage = nil
+        guard await PhotoSaver.requestAccess() else {
+            exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
+            return
+        }
         do {
+            let outcome: PhotoSaver.Outcome
             if let image = sourceImage {
                 let stamp = stampOn ? LookEngine.dateStampString() : nil
                 let rendered = engine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)
@@ -281,19 +289,18 @@ struct EditView: View {
                     colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
                     options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.92]
                 ) else { throw VideoExporter.ExportError.exportFailed("render failed") }
-                try await PHPhotoLibrary.shared().performChanges {
-                    PHAssetCreationRequest.forAsset().addResource(with: .photo, data: jpeg, options: nil)
-                }
+                outcome = await PhotoSaver.savePhoto(jpeg)
             } else if let url = sourceVideoURL {
                 let outURL = try await VideoExporter.export(url: url, look: look, intensity: intensity)
-                try await PHPhotoLibrary.shared().performChanges {
-                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: outURL)
-                }
-                try? FileManager.default.removeItem(at: outURL)
+                outcome = await PhotoSaver.saveVideo(at: outURL)
+            } else {
+                return
             }
-            exportMessage = "Saved a copy to Photos"
-        } catch let error as PHPhotosError where error.code == .accessUserDenied || error.code == .accessRestricted {
-            exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
+            switch outcome {
+            case .saved: exportMessage = "Saved a copy to Photos"
+            case .denied: exportMessage = "Photos access is off. Allow it in Settings → Digicam → Photos."
+            case .failed(let reason): exportMessage = "Export failed: \(reason)"
+            }
         } catch {
             exportMessage = "Export failed: \(error.localizedDescription)"
         }

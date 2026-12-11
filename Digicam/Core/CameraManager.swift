@@ -13,13 +13,27 @@ struct ManualState {
     var focus = false
 }
 
+/// Camera access as the UI needs it: unknown until the user answers.
+enum CameraAccess {
+    case unknown, granted, denied
+}
+
+/// Everything a photo needs from the moment the shutter is pressed, so
+/// changing the look while the photo is still processing doesn't change it.
+struct CaptureRequest {
+    let look: Look                 // already scaled by intensity
+    let dateStamp: String?
+    let position: AVCaptureDevice.Position
+}
+
 /// Session work runs on `sessionQueue`; all @Published state is written on the
 /// main thread (UI bindings also mutate it there). Preview frames flow through
-/// `previewFrame`, a lock-guarded mailbox, to the Metal viewfinder.
+/// `previewFrame`, a lock-guarded mailbox, to the Metal viewfinder. No queue
+/// ever waits synchronously on the main thread.
 final class CameraManager: NSObject, ObservableObject {
 
     // MARK: Published state (drives the parameter chips)
-    @Published var isAuthorized = false
+    @Published private(set) var access = CameraAccess.unknown
     @Published var isSessionRunning = false
     @Published var manual = ManualState()
 
@@ -33,17 +47,25 @@ final class CameraManager: NSObject, ObservableObject {
     @Published var currentISO: Float = 100
     @Published var currentShutterSeconds: Double = 1.0 / 60
 
-    @Published var position: AVCaptureDevice.Position = .back
+    @Published private(set) var position: AVCaptureDevice.Position = .back
     @Published var isCapturing = false
     @Published var lastCapture: UIImage?             // small thumbnail for the EDIT button
     private(set) var lastCaptureJPEG: Data?          // full render, handed to the editor
     @Published var videoDimensions = CGSize.zero     // actual recorded frame size
     @Published var photoMegapixels = 12
-    @Published var focusPoint: CGPoint?              // normalized, for the reticle
+    @Published var focusPoint: CGPoint?              // normalized display point, for the reticle
     @Published var zoomFactor: CGFloat = 1.0
 
+    /// The preview connection's rotation (90 = portrait). The viewfinder
+    /// needs it to map taps back to the sensor.
+    @Published private(set) var previewRotation: CGFloat = 90
+    private var captureRotation: CGFloat = 90        // main only; follows gravity
+
+    /// Short message for the user: saved, not saved and why, camera not ready.
+    @Published var notice: Notice?
+
     // Video recording
-    @Published var isVideoMode = false
+    @Published private(set) var isVideoMode = false
     @Published var isRecording = false
     @Published var recordingSeconds = 0
     // Recorder is created on the video queue but also read from the audio
@@ -83,18 +105,21 @@ final class CameraManager: NSObject, ObservableObject {
     let session = AVCaptureSession()
     private let sessionQueue = DispatchQueue(label: "digicam.session")
     private let videoQueue = DispatchQueue(label: "digicam.video")
-    private var device: AVCaptureDevice?
-    private var videoInput: AVCaptureDeviceInput?
+    private var device: AVCaptureDevice?             // sessionQueue only
+    private var videoInput: AVCaptureDeviceInput?    // sessionQueue only
     private let photoOutput = AVCapturePhotoOutput()
     private let videoOutput = AVCaptureVideoDataOutput()
     private let audioOutput = AVCaptureAudioDataOutput()
-    private var audioInput: AVCaptureDeviceInput?
+    private var audioInput: AVCaptureDeviceInput?    // sessionQueue only
     private let audioQueue = DispatchQueue(label: "digicam.audio")
     private var kvoObservations: [NSKeyValueObservation] = []
     private let captureEngine = LookEngine()
     private let captureContext = CIContext(options: [.cacheIntermediates: false])
     private let monitorContext = CIContext(options: [.cacheIntermediates: false])
     private var frameCounter = 0 // videoQueue only
+    private let pendingCaptures = PendingCaptures()
+    private var noticeDismissal: DispatchWorkItem?   // main only
+    private var focusDismissal: DispatchWorkItem?    // main only
 
     // One render per camera frame: the look recipe is rendered once into a
     // pooled BGRA buffer on the video queue; the viewfinder blits it, the
@@ -123,24 +148,41 @@ final class CameraManager: NSObject, ObservableObject {
         if Thread.isMainThread { body() } else { DispatchQueue.main.async(execute: body) }
     }
 
+    // MARK: Notices
+
+    /// Shows a notice and hides it after its duration. Main thread.
+    func post(_ notice: Notice) {
+        onMain {
+            self.noticeDismissal?.cancel()
+            self.notice = notice
+            let dismissal = DispatchWorkItem { [weak self] in
+                if self?.notice?.id == notice.id { self?.notice = nil }
+            }
+            self.noticeDismissal = dismissal
+            DispatchQueue.main.asyncAfter(deadline: .now() + notice.duration, execute: dismissal)
+        }
+    }
+
     // MARK: Lifecycle
 
+    /// Asks for camera access only; the microphone is requested the first
+    /// time the user switches to video, so the preview never waits on it.
+    @MainActor
     func start() async {
         let granted = await AVCaptureDevice.requestAccess(for: .video)
-        onMain { self.isAuthorized = granted }
+        access = granted ? .granted : .denied
         guard granted else { return }
-        _ = await AVCaptureDevice.requestAccess(for: .audio) // for video sound
+        let position = position, preview = previewRotation, capture = captureRotation
         sessionQueue.async { [weak self] in
             guard let self else { return }
-            self.configureSession()
+            self.configureSession(position: position, preview: preview, capture: capture)
             self.session.startRunning()
-            self.onMain { self.isSessionRunning = true }
+            self.onMain { self.isSessionRunning = self.session.isRunning }
         }
     }
 
     /// sessionQueue only.
-    private func configureSession() {
-        let position = DispatchQueue.main.sync { self.position }
+    private func configureSession(position: AVCaptureDevice.Position, preview: CGFloat, capture: CGFloat) {
         session.beginConfiguration()
         session.sessionPreset = .photo
 
@@ -148,6 +190,7 @@ final class CameraManager: NSObject, ObservableObject {
               let input = try? AVCaptureDeviceInput(device: device)
         else {
             session.commitConfiguration()
+            post(Notice(message: "Camera unavailable.", isError: true))
             return
         }
         self.device = device
@@ -168,22 +211,8 @@ final class CameraManager: NSObject, ObservableObject {
             videoOutput.setSampleBufferDelegate(self, queue: videoQueue)
             session.addOutput(videoOutput)
         }
-        // Microphone (for video). If permission was denied, video records silent.
-        if audioInput == nil,
-           AVCaptureDevice.authorizationStatus(for: .audio) == .authorized,
-           let mic = AVCaptureDevice.default(for: .audio),
-           let micInput = try? AVCaptureDeviceInput(device: mic),
-           session.canAddInput(micInput) {
-            session.addInput(micInput)
-            audioInput = micInput
-        }
-        if audioInput != nil, !session.outputs.contains(audioOutput),
-           session.canAddOutput(audioOutput) {
-            audioOutput.setSampleBufferDelegate(self, queue: audioQueue)
-            session.addOutput(audioOutput)
-        }
 
-        orientConnections(position: position)
+        orientConnections(position: position, preview: preview, capture: capture)
         session.commitConfiguration()
         observeDevice(device)
 
@@ -201,19 +230,44 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
+    /// sessionQueue only. Adds or removes the microphone. It is attached only
+    /// in video mode, so photo mode never shows the orange microphone dot and
+    /// never interrupts music the user is playing.
+    private func configureAudio(enabled: Bool) {
+        session.beginConfiguration()
+        defer { session.commitConfiguration() }
+        if enabled {
+            guard audioInput == nil,
+                  let mic = AVCaptureDevice.default(for: .audio),
+                  let input = try? AVCaptureDeviceInput(device: mic),
+                  session.canAddInput(input) else { return }
+            session.addInput(input)
+            audioInput = input
+            if !session.outputs.contains(audioOutput), session.canAddOutput(audioOutput) {
+                audioOutput.setSampleBufferDelegate(self, queue: audioQueue)
+                session.addOutput(audioOutput)
+            }
+        } else {
+            if let input = audioInput {
+                session.removeInput(input)
+                audioInput = nil
+            }
+            if session.outputs.contains(audioOutput) {
+                session.removeOutput(audioOutput)
+            }
+        }
+    }
+
     /// Rotation in AVFoundation terms (90 = portrait, 0/180 = landscape).
     /// The preview/recording connection follows the *interface* orientation
     /// so the viewfinder is upright on screen even with the orientation lock
     /// on; the photo connection follows the *physical* orientation so stills
-    /// come out upright in the world, like the system camera. Written on
-    /// main, read on sessionQueue; worst case is one stale frame.
-    private var previewRotation: CGFloat = 90
-    private var captureRotation: CGFloat = 90
-
-    private func orientConnections(position: AVCaptureDevice.Position) {
+    /// come out upright in the world, like the system camera.
+    /// sessionQueue only.
+    private func orientConnections(position: AVCaptureDevice.Position, preview: CGFloat, capture: CGFloat) {
         let pairs: [(AVCaptureConnection?, CGFloat)] = [
-            (videoOutput.connection(with: .video), previewRotation),
-            (photoOutput.connection(with: .video), captureRotation),
+            (videoOutput.connection(with: .video), preview),
+            (photoOutput.connection(with: .video), capture),
         ]
         for (connection, angle) in pairs {
             guard let connection else { continue }
@@ -228,20 +282,25 @@ final class CameraManager: NSObject, ObservableObject {
     }
 
     /// Called when the window's interface orientation changes. Locked while
-    /// recording so one clip keeps one orientation.
+    /// recording so one clip keeps one orientation. Main thread.
     func setInterfaceRotation(_ angle: CGFloat) {
         guard !isRecording, angle != previewRotation else { return }
         previewRotation = angle
-        let position = position
-        sessionQueue.async { [weak self] in self?.orientConnections(position: position) }
+        reorient()
     }
 
-    /// Called when the physical device orientation changes (gravity).
+    /// Called when the physical device orientation changes (gravity). Main thread.
     func setCaptureRotation(_ angle: CGFloat) {
         guard angle != captureRotation else { return }
         captureRotation = angle
-        let position = position
-        sessionQueue.async { [weak self] in self?.orientConnections(position: position) }
+        reorient()
+    }
+
+    private func reorient() {
+        let position = position, preview = previewRotation, capture = captureRotation
+        sessionQueue.async { [weak self] in
+            self?.orientConnections(position: position, preview: preview, capture: capture)
+        }
     }
 
     /// Surface the device's live auto values so chips show real state in A mode.
@@ -257,11 +316,35 @@ final class CameraManager: NSObject, ObservableObject {
         })
     }
 
+    /// Main thread.
     func flipCamera() {
         guard !isRecording else { return } // can't swap sensors mid-file
         position = (position == .back) ? .front : .back
         manual = ManualState() // new sensor, back to full auto
-        sessionQueue.async { [weak self] in self?.configureSession() }
+        let position = position, preview = previewRotation, capture = captureRotation
+        sessionQueue.async { [weak self] in
+            self?.configureSession(position: position, preview: preview, capture: capture)
+        }
+    }
+
+    /// Switches between photo and video. Entering video asks for the
+    /// microphone the first time, without holding up the preview.
+    @MainActor
+    func setVideoMode(_ on: Bool) {
+        guard !isRecording, on != isVideoMode else { return }
+        isVideoMode = on
+        guard on else {
+            sessionQueue.async { [weak self] in self?.configureAudio(enabled: false) }
+            return
+        }
+        Task { @MainActor in
+            var allowed = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
+            if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
+                allowed = await AVCaptureDevice.requestAccess(for: .audio)
+            }
+            guard self.isVideoMode, allowed else { return }
+            self.sessionQueue.async { [weak self] in self?.configureAudio(enabled: true) }
+        }
     }
 
     // MARK: Manual control application (called from the main thread / UI)
@@ -331,9 +414,15 @@ final class CameraManager: NSObject, ObservableObject {
         }
     }
 
-    /// Tap-to-focus/expose with reticle feedback; drops focus back to auto.
-    func focusAndExpose(at devicePoint: CGPoint) {
+    /// Tap-to-focus/expose. `displayPoint` is where the user tapped on the
+    /// picture (0...1); the reticle is drawn there and the camera focuses on
+    /// the matching sensor point. Drops focus back to auto. Main thread.
+    func focusAndExpose(atDisplayPoint displayPoint: CGPoint) {
         manual.focus = false
+        focusPoint = displayPoint
+        let devicePoint = FrameGeometry.devicePoint(fromDisplay: displayPoint,
+                                                    rotationAngle: previewRotation,
+                                                    mirrored: position == .front)
         withDevice { device in
             if device.isFocusPointOfInterestSupported {
                 device.focusPointOfInterest = devicePoint
@@ -344,9 +433,11 @@ final class CameraManager: NSObject, ObservableObject {
                 device.exposureMode = .continuousAutoExposure
             }
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
-            self?.focusPoint = nil
-        }
+        // Each tap restarts the timer, so a quick second tap keeps its reticle.
+        focusDismissal?.cancel()
+        let dismissal = DispatchWorkItem { [weak self] in self?.focusPoint = nil }
+        focusDismissal = dismissal
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2, execute: dismissal)
     }
 
     func setZoom(_ factor: CGFloat) {
@@ -361,14 +452,28 @@ final class CameraManager: NSObject, ObservableObject {
     // The recorder consumes the already-filtered frames from the preview path,
     // so the file matches the viewfinder exactly.
 
+    /// Main thread. Checks Photos access first: a clip that cannot be saved
+    /// is not worth recording.
+    @MainActor
     func startRecording() {
         guard !isRecording else { return }
-        isRecording = true
-        recordingSeconds = 0
-        recordingTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            self?.recordingSeconds += 1
+        Task { @MainActor in
+            guard await PhotoSaver.requestAccess() else {
+                self.post(.photosDenied)
+                return
+            }
+            guard !self.isRecording, self.isVideoMode else { return }
+            self.isRecording = true
+            self.recordingSeconds = 0
+            self.recordingTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+                self?.recordingSeconds += 1
+            }
+            self.videoQueue.async { [weak self] in self?.recorderArmed = true }
+            if AVCaptureDevice.authorizationStatus(for: .audio) != .authorized {
+                self.post(Notice(message: "Recording without sound: microphone access is off.",
+                                 action: .openSettings, isError: true))
+            }
         }
-        videoQueue.async { [weak self] in self?.recorderArmed = true }
     }
 
     func stopRecording() {
@@ -382,36 +487,61 @@ final class CameraManager: NSObject, ObservableObject {
             guard let recorder = self.recorder else { return }
             self.recorder = nil
             Task {
-                guard let url = await recorder.finish() else { return }
-                PHPhotoLibrary.shared().performChanges({
-                    PHAssetChangeRequest.creationRequestForAssetFromVideo(atFileURL: url)
-                }, completionHandler: { success, error in
-                    if !success { print("Digicam: video save failed: \(String(describing: error))") }
-                    try? FileManager.default.removeItem(at: url)
-                })
+                guard let url = await recorder.finish() else {
+                    self.post(.saveFailed("the video could not be written."))
+                    return
+                }
+                let outcome = await PhotoSaver.saveVideo(at: url)
+                self.post(.forOutcome(outcome, savedMessage: "Video saved to Photos"))
             }
         }
     }
 
     // MARK: Photo capture
 
+    /// Main thread. The look and date stamp are fixed at the moment the
+    /// shutter is pressed.
+    @MainActor
     func capturePhoto() {
         guard !isCapturing else { return }
         isCapturing = true
         #if DEBUG
         diagShutterPressed = CFAbsoluteTimeGetCurrent()
         #endif
-        sessionQueue.async { [weak self] in
-            guard let self else { return }
-            // Uncompressed BGRA lets us filter the sensor data directly; fall
-            // back to the default (compressed) format rather than trip the
-            // AVFoundation exception on devices that don't offer it.
-            let bgra = kCVPixelFormatType_32BGRA
-            let settings = self.photoOutput.availablePhotoPixelFormatTypes.contains(bgra)
-                ? AVCapturePhotoSettings(format: [kCVPixelBufferPixelFormatTypeKey as String: bgra])
-                : AVCapturePhotoSettings()
-            self.photoOutput.capturePhoto(with: settings, delegate: self)
+        let request = CaptureRequest(look: look.scaled(by: lookIntensity),
+                                     dateStamp: dateStampEnabled ? LookEngine.dateStampString() : nil,
+                                     position: position)
+        Task { @MainActor in
+            guard await PhotoSaver.requestAccess() else {
+                self.isCapturing = false
+                self.post(.photosDenied)
+                return
+            }
+            self.sessionQueue.async { [weak self] in self?.startCapture(request) }
         }
+    }
+
+    /// sessionQueue only.
+    private func startCapture(_ request: CaptureRequest) {
+        // Capturing without an active video connection throws an exception
+        // and crashes, for example while the camera is still starting.
+        guard let connection = photoOutput.connection(with: .video),
+              connection.isEnabled, connection.isActive else {
+            onMain {
+                self.isCapturing = false
+                self.post(Notice(message: "Camera not ready. Try again.", isError: true))
+            }
+            return
+        }
+        // Uncompressed BGRA lets us filter the sensor data directly; fall
+        // back to the default (compressed) format rather than trip the
+        // AVFoundation exception on devices that don't offer it.
+        let bgra = kCVPixelFormatType_32BGRA
+        let settings = photoOutput.availablePhotoPixelFormatTypes.contains(bgra)
+            ? AVCapturePhotoSettings(format: [kCVPixelBufferPixelFormatTypeKey as String: bgra])
+            : AVCapturePhotoSettings()
+        pendingCaptures.insert(request, for: settings.uniqueID)
+        photoOutput.capturePhoto(with: settings, delegate: self)
     }
 }
 
@@ -532,6 +662,9 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
     func photoOutput(_ output: AVCapturePhotoOutput,
                      didFinishProcessingPhoto photo: AVCapturePhoto,
                      error: Error?) {
+        let request = pendingCaptures.remove(photo.resolvedSettings.uniqueID)
+            ?? CaptureRequest(look: Look.all[0], dateStamp: nil, position: .back)
+
         var image: CIImage
         if error == nil, let pixelBuffer = photo.pixelBuffer {
             image = CIImage(cvPixelBuffer: pixelBuffer)
@@ -539,20 +672,11 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
             image = CIImage(cgImage: cg)
         } else {
             print("Digicam: capture failed: \(String(describing: error))")
-            onMain { self.isCapturing = false }
+            onMain {
+                self.isCapturing = false
+                self.post(Notice(message: "Capture failed. Try again.", isError: true))
+            }
             return
-        }
-
-        // Snapshot render inputs, then do the heavy render off the main thread.
-        var position: AVCaptureDevice.Position = .back
-        var look = self.look
-        var intensity: CGFloat = 1
-        var stampEnabled = true
-        DispatchQueue.main.sync {
-            position = self.position
-            look = self.look
-            intensity = self.lookIntensity
-            stampEnabled = self.dateStampEnabled
         }
 
         // Photo buffers arrive sensor-oriented; the capture metadata carries
@@ -561,18 +685,20 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
            let orientation = CGImagePropertyOrientation(rawValue: raw) {
             image = image.oriented(orientation)
         } else {
-            image = image.oriented(position == .front ? .leftMirrored : .right)
+            image = image.oriented(request.position == .front ? .leftMirrored : .right)
         }
 
-        let stamp = stampEnabled ? LookEngine.dateStampString() : nil
-        let rendered = captureEngine.apply(look.scaled(by: intensity), to: image, dateStamp: stamp)
+        let rendered = captureEngine.apply(request.look, to: image, dateStamp: request.dateStamp)
 
         guard let jpeg = captureContext.jpegRepresentation(
             of: rendered,
             colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!,
             options: [kCGImageDestinationLossyCompressionQuality as CIImageRepresentationOption: 0.92]
         ) else {
-            onMain { self.isCapturing = false }
+            onMain {
+                self.isCapturing = false
+                self.post(.saveFailed("the photo could not be processed."))
+            }
             return
         }
 
@@ -588,12 +714,41 @@ extension CameraManager: AVCapturePhotoCaptureDelegate {
             self.diagLastCaptureMs = Int((CFAbsoluteTimeGetCurrent() - self.diagShutterPressed) * 1000)
             #endif
         }
-        PHPhotoLibrary.shared().performChanges({
-            let request = PHAssetCreationRequest.forAsset()
-            request.addResource(with: .photo, data: jpeg, options: nil)
-        }, completionHandler: { success, error in
-            if !success { print("Digicam: save failed: \(String(describing: error))") }
-        })
+        Task {
+            let outcome = await PhotoSaver.savePhoto(jpeg)
+            self.post(.forOutcome(outcome, savedMessage: "Saved to Photos"))
+        }
+    }
+
+    /// Called for every capture, including ones that failed before a photo
+    /// was delivered, so the shutter never stays stuck in the busy state.
+    func photoOutput(_ output: AVCapturePhotoOutput,
+                     didFinishCaptureFor resolvedSettings: AVCaptureResolvedPhotoSettings,
+                     error: Error?) {
+        guard let error else { return }
+        _ = pendingCaptures.remove(resolvedSettings.uniqueID)
+        print("Digicam: capture did not finish: \(error)")
+        onMain {
+            guard self.isCapturing else { return }
+            self.isCapturing = false
+            self.post(Notice(message: "Capture failed. Try again.", isError: true))
+        }
+    }
+}
+
+/// Capture requests waiting for their photo, keyed by settings ID. Written
+/// on the session queue, read on the photo delegate's queue.
+final class PendingCaptures: @unchecked Sendable {
+    private let lock = NSLock()
+    private var requests: [Int64: CaptureRequest] = [:]
+
+    func insert(_ request: CaptureRequest, for id: Int64) {
+        lock.lock(); requests[id] = request; lock.unlock()
+    }
+
+    func remove(_ id: Int64) -> CaptureRequest? {
+        lock.lock(); defer { lock.unlock() }
+        return requests.removeValue(forKey: id)
     }
 }
 

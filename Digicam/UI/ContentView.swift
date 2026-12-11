@@ -1,10 +1,11 @@
 import SwiftUI
 import AVFoundation
 
-/// Single-surface camera screen. The viewfinder is full-bleed; chrome overlays
-/// it and rearranges between portrait (status top, rail right, controls
-/// bottom) and landscape (rail left, record cluster right) — the HUD rotates,
-/// not the world.
+/// Single-surface camera screen. The viewfinder shows the whole frame that
+/// will be captured (fitted, never cropped); the grid, focus square and date
+/// stamp are drawn inside that frame. Chrome rearranges between portrait
+/// (status top, rail right, controls bottom) and landscape (rail left,
+/// record cluster right) — the HUD rotates, not the world.
 struct ContentView: View {
     @StateObject private var camera = CameraManager()
     @StateObject private var motion = MotionLevel()
@@ -22,11 +23,12 @@ struct ContentView: View {
             let isLandscape = geo.size.width > geo.size.height
             ZStack {
                 Color.black.ignoresSafeArea()
-                viewfinder(size: geo.size)
-                if isLandscape {
-                    landscapeChrome(size: geo.size)
+                if camera.access == .denied {
+                    CameraAccessView(openEditor: { showEditor = true })
+                } else if isLandscape {
+                    landscapeLayout(size: geo.size)
                 } else {
-                    portraitChrome(size: geo.size)
+                    portraitLayout
                 }
                 if drawerOpen {
                     drawerOverlay
@@ -44,6 +46,16 @@ struct ContentView: View {
                     .accessibilityLabel(camera.diagnostics)
                 #endif
             }
+            .overlay(alignment: .top) {
+                if let notice = camera.notice {
+                    NoticeView(notice: notice)
+                        .padding(.top, 52)
+                        .padding(.horizontal, 16)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .id(notice.id)
+                }
+            }
+            .animation(.snappy(duration: 0.2), value: camera.notice)
             .onChange(of: isLandscape) { _, _ in syncInterfaceRotation() }
         }
         .statusBarHidden()
@@ -62,6 +74,10 @@ struct ContentView: View {
         }
         .onAppear { if levelOn { motion.start() } }
         .onChange(of: levelOn) { _, on in on ? motion.start() : motion.stop() }
+        .onChange(of: camera.zoomFactor) { _, zoom in
+            // Flipping cameras resets zoom; keep the next pinch in step.
+            if zoom == 1 { pinchStartZoom = 1 }
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.orientationDidChangeNotification)) { _ in
             // Photos follow gravity, like the system camera, even when the
             // orientation lock keeps the UI in portrait. Face-up/face-down are
@@ -83,44 +99,40 @@ struct ContentView: View {
         camera.setInterfaceRotation(Self.interfaceRotationAngle())
     }
 
-    // MARK: Viewfinder + overlays
+    // MARK: Viewfinder
 
-    private func viewfinder(size: CGSize) -> some View {
-        ZStack {
-            if camera.isAuthorized {
-                ViewfinderView(frames: camera.previewFrame)
-                    .ignoresSafeArea()
-            } else {
-                VStack(spacing: 8) {
-                    Image(systemName: "camera.fill").font(.largeTitle)
-                    Text("Camera access needed").font(Theme.value())
-                    Text("Enable it in Settings → Digicam")
-                        .font(Theme.label()).foregroundStyle(Theme.textDim)
-                }
-                .foregroundStyle(.white)
-            }
-
-            if gridOn { GridOverlay().ignoresSafeArea() }
-            if levelOn { LevelOverlay(motion: motion) }
-
-            if let point = camera.focusPoint {
-                FocusReticle()
-                    .position(x: point.x * size.width, y: point.y * size.height)
-            }
+    /// Width / height of the frame being captured, as displayed. Before the
+    /// first frame arrives, assume the photo format (4:3) in this orientation.
+    private func frameAspect(landscape: Bool) -> CGFloat {
+        let dims = camera.videoDimensions
+        if dims.width > 0, dims.height > 0 {
+            let aspect = dims.width / dims.height
+            // Frames can lag a rotation by a moment; follow the screen.
+            return (aspect > 1) == landscape ? aspect : 1 / aspect
         }
+        return landscape ? 4.0 / 3.0 : 3.0 / 4.0
+    }
+
+    /// The picture and everything drawn on it, fitted inside `size`. Taps on
+    /// the picture focus there; pinches zoom.
+    private func viewfinder(size: CGSize, landscape: Bool) -> some View {
+        let rect = FrameGeometry.fit(aspect: frameAspect(landscape: landscape), in: size)
+        return ZStack(alignment: .topLeading) {
+            Color.black
+            if camera.access == .granted {
+                ViewfinderView(frames: camera.previewFrame)
+                    .frame(width: rect.width, height: rect.height)
+                    .position(x: rect.midX, y: rect.midY)
+            }
+            frameOverlays(in: rect)
+                .frame(width: rect.width, height: rect.height)
+                .position(x: rect.midX, y: rect.midY)
+                .allowsHitTesting(false)
+        }
+        .frame(width: size.width, height: size.height)
         .contentShape(Rectangle())
         .accessibilityIdentifier("viewfinder")
-        .onTapGesture { location in
-            if drawerOpen {
-                withAnimation(.snappy(duration: 0.22)) { drawerOpen = false }
-                return
-            }
-            withAnimation(.snappy) { activeParameter = nil }
-            let normalized = CGPoint(x: location.x / size.width,
-                                     y: location.y / size.height)
-            camera.focusAndExpose(at: devicePoint(from: normalized, landscape: size.width > size.height))
-            camera.focusPoint = normalized
-        }
+        .onTapGesture { location in handleTap(at: location, frame: rect) }
         .gesture(
             MagnificationGesture()
                 .onChanged { camera.setZoom(pinchStartZoom * $0) }
@@ -128,56 +140,73 @@ struct ContentView: View {
         )
     }
 
-    /// View-space tap → sensor-space point of interest. The sensor is
-    /// landscape with (0,0) top-left; aspect-fill crop is ignored, which is
-    /// close enough for a focus point.
-    private func devicePoint(from p: CGPoint, landscape: Bool) -> CGPoint {
-        landscape ? p : CGPoint(x: p.y, y: 1 - p.x)
+    /// Overlays positioned in the picture's own coordinates.
+    private func frameOverlays(in rect: CGRect) -> some View {
+        ZStack {
+            if gridOn { GridOverlay() }
+            if levelOn { LevelOverlay(motion: motion) }
+            if let point = camera.focusPoint {
+                FocusReticle()
+                    .position(x: point.x * rect.width, y: point.y * rect.height)
+            }
+            // Same size and margin as the stamp baked into photos. Videos
+            // carry no stamp, so neither does the video preview.
+            if camera.dateStampEnabled && !camera.isVideoMode {
+                let fontSize = max(rect.width, rect.height) * 0.028
+                Text(LookEngine.dateStampString())
+                    .font(.custom("Menlo-Bold", size: fontSize))
+                    .foregroundStyle(Theme.amber)
+                    .shadow(color: Theme.amber.opacity(0.8), radius: fontSize * 0.2)
+                    .padding(fontSize * 1.2)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            }
+        }
     }
 
-    // MARK: Portrait chrome
+    private func handleTap(at location: CGPoint, frame rect: CGRect) {
+        if drawerOpen {
+            withAnimation(.snappy(duration: 0.22)) { drawerOpen = false }
+            return
+        }
+        withAnimation(.snappy) { activeParameter = nil }
+        guard rect.contains(location), camera.access == .granted else { return }
+        let point = CGPoint(x: (location.x - rect.minX) / rect.width,
+                            y: (location.y - rect.minY) / rect.height)
+        camera.focusAndExpose(atDisplayPoint: point)
+    }
 
-    private func portraitChrome(size: CGSize) -> some View {
+    // MARK: Portrait
+
+    private var portraitLayout: some View {
         VStack(spacing: 0) {
             statusBar
-            // Only real controls live in this layer; decorative overlays opt
-            // out of hit-testing so taps and pinches fall through to the
-            // viewfinder underneath.
-            ZStack(alignment: .topTrailing) {
-                VStack(alignment: .trailing, spacing: 0) {
-                    ToolRail(camera: camera, drawerOpen: $drawerOpen, gridOn: $gridOn, levelOn: $levelOn)
-                        .padding(.trailing, 12)
-                        .padding(.top, 56)
-                    Spacer()
+            GeometryReader { geo in
+                ZStack(alignment: .topTrailing) {
+                    viewfinder(size: geo.size, landscape: false)
+                    portraitControls
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                VStack {
-                    ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
-                        .padding(.top, 12)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity)
-                VStack {
-                    Spacer()
-                    HStack(alignment: .bottom) {
-                        if camera.histogramEnabled {
-                            HistogramView(bins: camera.histogramBins)
-                        }
-                        Spacer()
-                        if camera.dateStampEnabled {
-                            Text(LookEngine.dateStampString())
-                                .font(Theme.value(14))
-                                .foregroundStyle(Theme.amber)
-                                .shadow(color: Theme.amber.opacity(0.8), radius: 3)
-                        }
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.bottom, 10)
-                }
-                .allowsHitTesting(false)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             bottomPanel
+        }
+    }
+
+    /// Controls over the picture. Only real controls take touches; empty
+    /// space falls through to the viewfinder.
+    private var portraitControls: some View {
+        ZStack(alignment: .topTrailing) {
+            ToolRail(camera: camera, drawerOpen: $drawerOpen, gridOn: $gridOn, levelOn: $levelOn)
+                .padding(.trailing, 12)
+                .padding(.top, 52)
+            ActiveLookPill(camera: camera, drawerOpen: $drawerOpen)
+                .padding(.top, 12)
+                .frame(maxWidth: .infinity, alignment: .top)
+            if camera.histogramEnabled {
+                HistogramView(bins: camera.histogramBins)
+                    .allowsHitTesting(false)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    .allowsHitTesting(false)
+            }
         }
     }
 
@@ -191,6 +220,8 @@ struct ContentView: View {
                     Text(Format.timecode(camera.recordingSeconds))
                         .font(Theme.value(12)).foregroundStyle(.red)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Recording, \(camera.recordingSeconds) seconds")
             }
             Spacer()
             Text(camera.isVideoMode ? videoFormatText : "4:3 • \(camera.photoMegapixels)MP")
@@ -206,6 +237,8 @@ struct ContentView: View {
                     .font(Theme.label(10))
                     .foregroundStyle(camera.dateStampEnabled ? Theme.amber : Theme.textDim)
             }
+            .accessibilityLabel("Date stamp")
+            .accessibilityValue(camera.dateStampEnabled ? "On" : "Off")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -223,22 +256,24 @@ struct ContentView: View {
         return level < 0 ? "--%" : "\(Int(level * 100))%"
     }
 
+    private var modeSwitch: some View {
+        HStack(spacing: 18) {
+            ForEach([false, true], id: \.self) { video in
+                Button(video ? "VIDEO" : "PHOTO") { camera.setVideoMode(video) }
+                    .font(Theme.label(10))
+                    .foregroundStyle(camera.isVideoMode == video ? Theme.amber : Theme.textDim)
+                    .accessibilityAddTraits(camera.isVideoMode == video ? .isSelected : [])
+            }
+        }
+    }
+
     private var bottomPanel: some View {
         VStack(spacing: 10) {
             if let parameter = activeParameter {
                 ParameterDial(camera: camera, parameter: parameter)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
-            HStack(spacing: 18) {
-                ForEach([false, true], id: \.self) { video in
-                    Button(video ? "VIDEO" : "PHOTO") {
-                        guard !camera.isRecording else { return }
-                        camera.isVideoMode = video
-                    }
-                    .font(Theme.label(10))
-                    .foregroundStyle(camera.isVideoMode == video ? Theme.amber : Theme.textDim)
-                }
-            }
+            modeSwitch
             HStack {
                 editEntry
                 Spacer()
@@ -254,10 +289,11 @@ struct ContentView: View {
         .background(Theme.surface)
     }
 
-    // MARK: Landscape chrome
+    // MARK: Landscape
 
-    private func landscapeChrome(size: CGSize) -> some View {
+    private func landscapeLayout(size: CGSize) -> some View {
         ZStack {
+            viewfinder(size: size, landscape: true)
             VStack {
                 statusBar
                 Spacer()
@@ -270,6 +306,7 @@ struct ContentView: View {
                     flipButton
                     ShutterButton(camera: camera, shutterFlash: $shutterFlash)
                     editEntry
+                    modeSwitch
                 }
                 .padding(.trailing, 20)
             }
@@ -285,12 +322,6 @@ struct ContentView: View {
                     ParameterStrip(camera: camera, active: $activeParameter)
                         .frame(maxWidth: size.width * 0.62)
                     Spacer()
-                    if camera.dateStampEnabled {
-                        Text(LookEngine.dateStampString())
-                            .font(Theme.value(13))
-                            .foregroundStyle(Theme.amber)
-                            .shadow(color: Theme.amber.opacity(0.8), radius: 3)
-                    }
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 8)
@@ -335,6 +366,8 @@ struct ContentView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Edit")
+        .accessibilityHint(camera.lastCapture == nil ? "Opens the editor" : "Opens your last shot in the editor")
     }
 
     private var flipButton: some View {
@@ -345,6 +378,8 @@ struct ContentView: View {
                 .frame(width: 44, height: 44)
                 .background(Circle().fill(Theme.chip))
         }
+        .accessibilityLabel("Switch camera")
+        .accessibilityIdentifier("flipCamera")
     }
 
     // MARK: Helpers
@@ -382,6 +417,38 @@ struct ContentView: View {
     }
 }
 
+/// Shown when camera access is off: explains why, offers Settings, and
+/// keeps edit mode reachable, since editing needs no camera.
+struct CameraAccessView: View {
+    let openEditor: () -> Void
+
+    var body: some View {
+        VStack(spacing: 14) {
+            Image(systemName: "camera.fill")
+                .font(.system(size: 34))
+                .foregroundStyle(Theme.amber)
+            Text("Camera access is off")
+                .font(Theme.value(15)).foregroundStyle(.white)
+            Text("Digicam needs the camera to shoot.\nYou can still edit photos from your library.")
+                .font(Theme.label(11)).foregroundStyle(Theme.textDim)
+                .multilineTextAlignment(.center)
+            Button("OPEN SETTINGS") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            .font(Theme.label(12))
+            .foregroundStyle(.black)
+            .padding(.horizontal, 18).padding(.vertical, 10)
+            .background(Capsule().fill(Theme.amber))
+            Button("EDIT A PHOTO", action: openEditor)
+                .font(Theme.label(11))
+                .foregroundStyle(Theme.amber)
+        }
+        .padding(24)
+    }
+}
+
 /// Capture button: white for photo, red for video, red stop square while
 /// recording. Haptic + full-screen blink on photo capture.
 struct ShutterButton: View {
@@ -416,6 +483,13 @@ struct ShutterButton: View {
         }
         .buttonStyle(.plain)
         .disabled(!camera.isSessionRunning)
+        .accessibilityIdentifier("shutter")
+        .accessibilityLabel(shutterLabel)
+    }
+
+    private var shutterLabel: String {
+        if camera.isVideoMode { return camera.isRecording ? "Stop recording" : "Record video" }
+        return "Take photo"
     }
 }
 

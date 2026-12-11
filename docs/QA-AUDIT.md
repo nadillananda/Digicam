@@ -247,3 +247,9 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 3. Look thumbnails in the drawer.
 4. Save the signing team in `project.yml`. Unit tests for the look math and
    formatting. Keep the device walk-through as the release check.
+
+## Progress
+
+| Phase | Status | Findings fixed |
+|---|---|---|
+| 1. Trust | Done; full Debug and Release device builds pass | P1–P7, V1, V5, V6, V11, F1, F2, F4, C2, C4, C5, C6, R1, S2 |

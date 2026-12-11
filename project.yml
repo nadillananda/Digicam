@@ -48,7 +48,7 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Digicam records audio when you shoot video."
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_NSCameraUsageDescription: "Digicam uses the camera to shoot photos with film looks."
-        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Digicam saves your photos to your photo library."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Digicam saves the photos and videos you shoot and edit to your library."
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UIStatusBarHidden: YES

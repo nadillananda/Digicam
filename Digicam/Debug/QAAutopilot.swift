@@ -78,7 +78,7 @@ final class QAAutopilot {
         log("photosAdd after capture=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
 
         // Video.
-        camera.isVideoMode = true
+        camera.setVideoMode(true)
         await pause(2)
         snapshot("05-video-idle")
         camera.startRecording()
@@ -87,7 +87,7 @@ final class QAAutopilot {
         camera.stopRecording()
         await pause(4)
         log("video: stopped, see console for save result")
-        camera.isVideoMode = false
+        camera.setVideoMode(false)
 
         // Front camera.
         camera.flipCamera()

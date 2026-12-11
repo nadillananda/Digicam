@@ -166,7 +166,11 @@ final class DeviceJourneyTests: XCTestCase {
         sleep(2)
 
         // 10. Edit the last shot, then export.
-        app.staticTexts["EDIT"].firstMatch.tap()
+        // The thumbnail opens the last-shot viewer; EDIT there opens the editor.
+        app.buttons["Last shot"].tap()
+        sleep(2)
+        shot("15a-last-shot-viewer")
+        app.buttons["EDIT"].tap()
         sleep(3)
         shot("15-edit-last-shot")
         if app.buttons["EXPORT"].exists {

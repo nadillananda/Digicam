@@ -91,6 +91,10 @@ struct ContentView: View {
         }
         .onAppear { if levelOn { motion.start() } }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refreshDeviceStatus() } }
+        .onChange(of: presented == nil) { _, cameraVisible in
+            // The camera pauses while the editor or viewer covers it.
+            if cameraVisible { camera.resume() } else { camera.suspend() }
+        }
         .onChange(of: camera.lastCapture) { _, _ in refreshDeviceStatus() }
         .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
             batteryLevel = UIDevice.current.batteryLevel

@@ -175,6 +175,7 @@ final class CameraManager: NSObject, ObservableObject {
     private let pendingCaptures = PendingCaptures()
     private var noticeDismissal: DispatchWorkItem?   // main only
     private var focusDismissal: DispatchWorkItem?    // main only
+    private var wantsSuspended = false               // main only
 
     // One render per camera frame: the look recipe is rendered once into a
     // pooled BGRA buffer on the video queue; the viewfinder blits it, the
@@ -276,6 +277,39 @@ final class CameraManager: NSObject, ObservableObject {
     private func currentSetup() -> SessionSetup {
         SessionSetup(position: position, preview: previewRotation,
                      capture: captureRotation, video: isVideoMode)
+    }
+
+    /// Stops the camera while another screen covers it (the editor, the
+    /// last-shot viewer): no battery, heat or processing spent on frames
+    /// nobody sees. Main thread.
+    func suspend() {
+        guard access == .granted, !isRecording else { return }
+        wantsSuspended = true
+        // A photo still being captured would be lost if the camera stopped
+        // now; wait for it to arrive first.
+        guard !isCapturing else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                if self?.wantsSuspended == true { self?.suspend() }
+            }
+            return
+        }
+        sessionQueue.async { [weak self] in
+            guard let self, self.session.isRunning else { return }
+            self.session.stopRunning()
+            self.onMain { self.isSessionRunning = false }
+        }
+    }
+
+    /// Restarts the camera after `suspend()`. Main thread.
+    func resume() {
+        wantsSuspended = false
+        guard access == .granted else { return }
+        sessionQueue.async { [weak self] in
+            guard let self, !self.session.isRunning else { return }
+            self.session.startRunning()
+            let running = self.session.isRunning
+            self.onMain { self.isSessionRunning = running }
+        }
     }
 
     /// sessionQueue only. Photo mode uses the full 4:3 sensor; video mode
@@ -603,6 +637,8 @@ final class CameraManager: NSObject, ObservableObject {
         let error = note.userInfo?[AVCaptureSessionErrorKey] as? AVError
         if isRecording { stopRecording() }
         print("Digicam: session runtime error: \(String(describing: error))")
+        // Paused behind the editor: it restarts on its own when the editor closes.
+        guard !wantsSuspended else { return }
         sessionQueue.async { [weak self] in
             guard let self else { return }
             if !self.session.isRunning { self.session.startRunning() }

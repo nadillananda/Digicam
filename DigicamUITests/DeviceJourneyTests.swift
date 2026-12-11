@@ -73,11 +73,11 @@ final class DeviceJourneyTests: XCTestCase {
         log("home CCD03")
 
         // 2. Every look, live, with frame-rate cost.
-        app.buttons["FX"].tap()
+        app.buttons["Looks"].tap()
         XCTAssertTrue(app.staticTexts["LOOKS"].waitForExistence(timeout: 3))
         shot("02-drawer")
         for name in ["CLEAN", "CCD03", "CHR64", "INSTNT", "N400", "MONO", "NITE", "VHS"] {
-            let chip = app.staticTexts[name]
+            let chip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
             guard chip.exists else { findings.append("look \(name): chip missing"); continue }
             chip.tap()
             sleep(2)
@@ -87,27 +87,27 @@ final class DeviceJourneyTests: XCTestCase {
         app.buttons["Close looks"].firstMatch.tap()
 
         // 3. Heaviest look + all monitors: the worst-case preview load.
-        app.buttons["FX"].tap()
-        app.staticTexts["CHR64"].tap()
+        app.buttons["Looks"].tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'CHR64'")).firstMatch.tap()
         app.buttons["Close looks"].firstMatch.tap()
-        for label in ["GRID", "ZBRA", "PEAK", "LVL", "HIST"] where app.buttons[label].exists {
+        for label in ["Grid", "Zebra stripes", "Focus peaking", "Level", "Histogram"] where app.buttons[label].exists {
             app.buttons[label].tap()
         }
         sleep(3)
         shot("04-all-monitors")
         log("CHR64 + all monitors")
-        for label in ["GRID", "ZBRA", "PEAK", "LVL"] where app.buttons[label].exists {
+        for label in ["Grid", "Zebra stripes", "Focus peaking", "Level"] where app.buttons[label].exists {
             app.buttons[label].tap()
         }
 
         // 4. Each manual dial: does the dial open on the value the chip shows?
-        for chip in ["ISO", "SHTR", "EV", "WB", "FOCUS"] {
+        for chip in ["ISO", "Shutter", "Exposure compensation", "White balance", "Focus"] {
             let chipValueBefore = chipValue(chip)
-            app.staticTexts[chip].tap()
+            app.buttons[chip].tap()
             sleep(1)
             shot("05-dial-\(chip)")
             findings.append("dial \(chip): chip showed \(chipValueBefore)")
-            app.staticTexts[chip].tap()
+            app.buttons[chip].tap()
         }
 
         // 5. Photo capture latency and Photos permission prompt.
@@ -154,14 +154,14 @@ final class DeviceJourneyTests: XCTestCase {
         sleep(3)
         shot("12-landscape")
         log("landscape")
-        app.buttons["FX"].tap()
+        app.buttons["Looks"].tap()
         sleep(1)
         shot("13-landscape-drawer")
         if app.buttons["Close looks"].exists { app.buttons["Close looks"].firstMatch.tap() }
-        app.staticTexts["ISO"].tap()
+        app.buttons["ISO"].tap()
         sleep(1)
         shot("14-landscape-dial")
-        app.staticTexts["ISO"].tap()
+        app.buttons["ISO"].tap()
         XCUIDevice.shared.orientation = .portrait
         sleep(2)
 
@@ -197,8 +197,8 @@ final class DeviceJourneyTests: XCTestCase {
 
     private func chipValue(_ label: String) -> String {
         // The chip is a button whose label joins the parameter name and value.
-        let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
-        return button.exists ? button.label : "?"
+        let button = app.buttons[label]
+        return button.exists ? (button.value as? String ?? button.label) : "?"
     }
 
     /// The shutter has no accessibility label yet; it is the largest button

@@ -42,19 +42,20 @@ final class SmokeTests: XCTestCase {
     func testChromeRendersAndDrawerOpens() throws {
         XCTAssertTrue(app.buttons["PHOTO"].exists)
         XCTAssertTrue(app.buttons["VIDEO"].exists)
-        XCTAssertTrue(app.staticTexts["ISO"].exists)
+        XCTAssertTrue(app.buttons["ISO"].exists)
         shot("01-portrait-home")
 
         // FX opens the looks drawer with both categories.
-        app.buttons["FX"].tap()
+        app.buttons["Looks"].tap()
         XCTAssertTrue(app.staticTexts["LOOKS"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.staticTexts["DAYLIGHT"].exists)
         XCTAssertTrue(app.staticTexts["LOW LIGHT"].exists)
         shot("02-drawer-open")
 
         // Pick a low-light look; the pill reflects it.
-        XCTAssertTrue(app.staticTexts["NITE"].exists)
-        app.staticTexts["NITE"].tap()
+        let nite = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'NITE'")).firstMatch
+        XCTAssertTrue(nite.exists)
+        nite.tap()
         let niteMentions = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS 'NITE'"))
         XCTAssertTrue(niteMentions.count >= 2, "look pill did not switch to NITE (\(niteMentions.count) mentions)")
@@ -72,31 +73,31 @@ final class SmokeTests: XCTestCase {
     func testModeSwitchAndMonitorToggles() throws {
         app.buttons["VIDEO"].tap()
         // Video mode shows FPS chip and shutter as an angle.
-        XCTAssertTrue(app.staticTexts["FPS"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["Frame rate"].waitForExistence(timeout: 3))
         
         app.buttons["PHOTO"].tap()
 
         // Monitor toggles flip without crashing.
-        for label in ["GRID", "ZBRA", "PEAK", "LVL", "HIST"] {
+        for label in ["Grid", "Zebra stripes", "Focus peaking", "Level", "Histogram"] {
             let button = app.buttons[label]
             XCTAssertTrue(button.exists, "\(label) rail button missing")
             button.tap()
         }
         shot("05-all-monitors-on")
-        for label in ["GRID", "ZBRA", "PEAK", "LVL", "HIST"] { app.buttons[label].tap() }
+        for label in ["Grid", "Zebra stripes", "Focus peaking", "Level", "Histogram"] { app.buttons[label].tap() }
 
         // Parameter dials open and close.
-        for chip in ["ISO", "SHTR", "EV", "WB", "FOCUS"] {
-            app.staticTexts[chip].tap()
-            XCTAssertTrue(app.buttons["AUTO"].waitForExistence(timeout: 2) || chip == "EV",
+        for chip in ["ISO", "Shutter", "Exposure compensation", "White balance", "Focus"] {
+            app.buttons[chip].tap()
+            let reset = chip == "Exposure compensation" ? "Reset exposure compensation" : "Automatic \(chip.lowercased())"
+            XCTAssertTrue(app.buttons[reset].waitForExistence(timeout: 2),
                           "\(chip) dial did not open")
-            if chip == "WB" {  }
-            app.staticTexts[chip].tap()
+            app.buttons[chip].tap()
         }
     }
 
     func testEditModeOpens() throws {
-        app.staticTexts["EDIT"].firstMatch.tap()
+        app.buttons["Edit"].tap()
         // Library grid with the instructions above it.
         let intro = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Pick a photo or video'")).firstMatch
         XCTAssertTrue(intro.waitForExistence(timeout: 4))
@@ -141,7 +142,7 @@ final class SmokeTests: XCTestCase {
 
     /// Edit mode: pick a library photo, switch look, adjust, crop, compare, export.
     func testEditImportAndExport() throws {
-        app.staticTexts["EDIT"].firstMatch.tap()
+        app.buttons["Edit"].tap()
         // The library grid is the system picker shown inline: pick the first image.
         let anyImage = app.images.firstMatch
         XCTAssertTrue(anyImage.waitForExistence(timeout: 10), "library grid showed no images")
@@ -185,9 +186,9 @@ final class SmokeTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["DIGICAM"].waitForExistence(timeout: 3))
         sleep(1)
         shot("09-landscape")
-        XCTAssertTrue(app.buttons["FX"].exists)
-        XCTAssertTrue(app.staticTexts["ISO"].exists)
-        app.buttons["FX"].tap()
+        XCTAssertTrue(app.buttons["Looks"].exists)
+        XCTAssertTrue(app.buttons["ISO"].exists)
+        app.buttons["Looks"].tap()
         XCTAssertTrue(app.staticTexts["LOOKS"].waitForExistence(timeout: 3))
         
         app.buttons["Close looks"].firstMatch.tap()

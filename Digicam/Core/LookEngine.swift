@@ -131,8 +131,12 @@ final class LookEngine {
             .applyingFilter("CISubtractBlendMode", parameters: [kCIInputBackgroundImageKey: bloomed])
             .transformed(by: half.inverted())
             .cropped(to: extent)
+        // Linear dodge adds the glow's color but keeps the picture opaque.
+        // (CIAdditionCompositing also added the alpha, making it 2; the grain
+        // blend after it then produced negative values, which turned dark
+        // scenes black — caught by the dark-gradient check on the iPhone.)
         return glow
-            .applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: image])
+            .applyingFilter("CILinearDodgeBlendMode", parameters: [kCIInputBackgroundImageKey: image])
             .cropped(to: extent)
     }
 

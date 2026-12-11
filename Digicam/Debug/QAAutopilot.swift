@@ -36,6 +36,10 @@ final class QAAutopilot {
             + "photosAdd=\(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue) "
             + "(0=not asked 1=restricted 2=denied 3=allowed 4=limited)")
 
+        // Every look on a fixed gradient, rendered on this device's GPU, so
+        // looks can be checked regardless of what the camera is pointed at.
+        logSyntheticLooks()
+
         // Does the session start without anyone answering prompts?
         let started = await wait(seconds: 15) { self.camera.isSessionRunning }
         log("session running after launch: \(started)")
@@ -193,6 +197,31 @@ final class QAAutopilot {
             + " taken=\(exif[kCGImagePropertyExifDateTimeOriginal as String] ?? "none")"
             + " iso=\(iso.map(String.init) ?? "none")"
             + " exposure=\(exposure.map { String(format: "1/%.0f", 1 / $0) } ?? "none")"
+    }
+
+    /// Mean brightness (0-255) of each look applied to a dark and a bright
+    /// gray gradient. A look that crushes everything to black shows ~0.
+    private func logSyntheticLooks() {
+        func gradient(from a: CGFloat, to b: CGFloat) -> CIImage {
+            CIFilter(name: "CILinearGradient", parameters: [
+                "inputPoint0": CIVector(x: 0, y: 0), "inputPoint1": CIVector(x: 1080, y: 0),
+                "inputColor0": CIColor(red: a, green: a, blue: a),
+                "inputColor1": CIColor(red: b, green: b, blue: b),
+            ])!.outputImage!.cropped(to: CGRect(x: 0, y: 0, width: 1080, height: 1440))
+        }
+        let engine = LookEngine()
+        for (name, input) in [("dark", gradient(from: 0.0, to: 0.15)), ("bright", gradient(from: 0.2, to: 0.9))] {
+            var parts: [String] = []
+            for look in Look.all {
+                let out = engine.apply(look, to: input)
+                let mean = out.applyingFilter("CIAreaAverage", parameters: [kCIInputExtentKey: CIVector(cgRect: out.extent)])
+                var px = [UInt8](repeating: 0, count: 4)
+                context.render(mean, toBitmap: &px, rowBytes: 4, bounds: CGRect(x: 0, y: 0, width: 1, height: 1),
+                               format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB))
+                parts.append("\(look.name)=\(px[0])/\(px[1])/\(px[2])")
+            }
+            log("synthetic \(name): " + parts.joined(separator: " "))
+        }
     }
 
     // MARK: Helpers

@@ -192,3 +192,41 @@ final class EditRecipeTests: XCTestCase {
         XCTAssertLessThanOrEqual(maxDiff, 1, "CLEAN changed pixels by up to \(maxDiff)")
     }
 }
+
+/// Every look must keep a dark scene visible and the picture opaque. A
+/// compositing bug once made every bloom look render dark scenes pure black
+/// (alpha summed to 2, then the grain blend went negative); bright test
+/// photos didn't show it.
+final class LookRenderingTests: XCTestCase {
+
+    private func gradient(from a: CGFloat, to b: CGFloat) -> CIImage {
+        CIFilter(name: "CILinearGradient", parameters: [
+            "inputPoint0": CIVector(x: 0, y: 0), "inputPoint1": CIVector(x: 1080, y: 0),
+            "inputColor0": CIColor(red: a, green: a, blue: a),
+            "inputColor1": CIColor(red: b, green: b, blue: b),
+        ])!.outputImage!.cropped(to: CGRect(x: 0, y: 0, width: 1080, height: 1440))
+    }
+
+    /// Mean RGBA as floats (no clamping, so negatives and NaN show).
+    private func mean(_ image: CIImage) -> [Float] {
+        let avg = image.applyingFilter("CIAreaAverage", parameters: [kCIInputExtentKey: CIVector(cgRect: image.extent)])
+        var px = [Float](repeating: 0, count: 4)
+        CIContext().render(avg, toBitmap: &px, rowBytes: 16, bounds: CGRect(x: 0, y: 0, width: 1, height: 1),
+                           format: .RGBAf, colorSpace: nil)
+        return px
+    }
+
+    func testEveryLookKeepsDarkScenesVisibleAndOpaque() {
+        let engine = LookEngine()
+        for (name, input) in [("dark", gradient(from: 0, to: 0.15)), ("bright", gradient(from: 0.2, to: 0.9))] {
+            for look in Look.all {
+                for offset in [CGPoint.zero, CGPoint(x: 137, y: 291)] {
+                    let m = mean(engine.apply(look, to: input, dateStamp: nil, grainOffset: offset))
+                    XCTAssert(m[0...2].allSatisfy { $0.isFinite && $0 > 0.001 },
+                              "\(look.name) on \(name) gradient rendered \(m)")
+                    XCTAssertEqual(m[3], 1, accuracy: 0.001, "\(look.name) on \(name) gradient alpha \(m[3])")
+                }
+            }
+        }
+    }
+}

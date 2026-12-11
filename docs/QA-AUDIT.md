@@ -173,8 +173,9 @@ These came from running the app on the iPhone, not from reading the code.
 | T2 | High | Film grain showed faint straight lines across pictures: the grain texture was a repeated tile and its edges were visible. | Fixed: grain comes from endless noise, never tiled |
 | T3 | Low | In the editor's compare view, BEFORE printed on top of the look name. | Fixed: BEFORE moved to the bottom corner |
 | T4 | Low | The look name over the editor picture was hard to read on bright photos. | Fixed: dark backing |
+| T5 | Critical | Regression from the speed fix for D3: CCD03, INSTNT, NITE and VHS rendered dark scenes pure black. The half-resolution bloom was composited with a filter that also summed opacity (alpha 2), and the grain blend after it went negative. Speed checks and bright test photos didn't show it; a fixed dark-gradient check on the iPhone did. | Fixed: opacity-preserving blend; a unit test now renders every look on dark and bright gradients, and the device walk-through logs the same check |
 
-Simulator results: 28 unit tests and 6 UI smoke tests pass (the device
+Simulator results: 29 unit tests and 6 UI smoke tests pass (the device
 walk-through test skips itself there).
 
 ### Measurements after the fixes (iPhone XR)
@@ -298,3 +299,4 @@ Fixes C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6.
 | 5. Polish and safety net | Done; app and unit-test bundle build for the device | C7–C11, A1–A3, L3, S4–S6, V12, V13, R8, P3, P6 |
 | Device fixes | Done; verified on the iPhone XR with `scripts/device-qa.sh` | D1–D7 (D8 is iOS behavior) |
 | Simulator test fixes | Done; all unit and UI tests pass | T1–T4 |
+| Bloom regression | Fixed and verified on the iPhone | T5 |

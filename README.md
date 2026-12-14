@@ -3,9 +3,7 @@
 **A retro point-and-shoot with a pro's hands.**
 
 Digicam is an iOS camera app that pairs a film-emulation rendering pipeline with
-real manual camera controls — live, at capture time, WYSIWYG. The design synthesis
-behind it (a reverse-engineering analysis of Blackmagic Camera, Chromagraph, and
-Dazz Cam) lives in [`docs/REA.md`](docs/REA.md); the UI spec is
+real manual camera controls — live, at capture time, WYSIWYG. The UI spec is
 [`docs/UI-V2.md`](docs/UI-V2.md); the QA audit, its fixes and the on-device
 measurements are in [`docs/QA-AUDIT.md`](docs/QA-AUDIT.md).
 
